@@ -1,5 +1,5 @@
 // Service worker: кэширует прототип целиком, чтобы игра работала офлайн.
-const CACHE = 'era-chasov-v2';
+const CACHE = 'era-chasov-v3';
 const ASSETS = [
   './',
   './index.html',
