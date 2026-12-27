@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b2e29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Эра Часов">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Эра Забытых Часов — прототип главы 1</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b2e29; overflow: hidden; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; user-select: none; }
+  #viewport { position: fixed; inset: 0; overflow: hidden; }
+  #stage { position: absolute; width: 540px; height: 960px; transform-origin: top left; overflow: hidden; background: #123f3a; box-shadow: 0 0 60px rgba(0,0,0,0.5); }
+  #cv { position: absolute; left: 0; top: 0; width: 540px; height: 960px; display: block; touch-action: none; }
+
+  .hidden { display: none !important; }
+
+  /* ── общие элементы интерфейса ── */
+  .panel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+  .btn { border: none; cursor: pointer; font-family: inherit; font-weight: 800; color: #fff; border-radius: 30px; padding: 16px 26px; font-size: 22px; letter-spacing: .3px;
+         background: linear-gradient(180deg, #ffc46b 0%, #ff9800 45%, #ef8a00 100%); box-shadow: 0 6px 0 #b26500, 0 10px 22px rgba(0,0,0,.35); text-shadow: 0 2px 3px rgba(0,0,0,.35); transition: transform .08s; min-height: 56px; }
+  .btn:active { transform: translateY(3px) scale(.98); }
+  .btn.teal { background: linear-gradient(180deg, #4bd0b0 0%, #1d9678 50%, #157a62 100%); box-shadow: 0 6px 0 #0e5344, 0 10px 22px rgba(0,0,0,.35); }
+  .btn.ghost { background: linear-gradient(180deg, #ffffff 0%, #f3ead6 100%); color: #5b2c0e; box-shadow: 0 5px 0 #c9b089, 0 8px 16px rgba(0,0,0,.25); text-shadow: none; }
+  .btn.small { font-size: 17px; padding: 10px 18px; border-radius: 22px; min-height: 44px; }
+
+  /* ── заглавный экран ── */
+  #panel-title { justify-content: flex-end; background: #0d3a34; }
+  #panel-title .title-bg { position: absolute; left: 0; top: 0; width: 100%; height: 122%; object-fit: cover; object-position: top center; }
+  #panel-title .title-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,28,25,0) 55%, rgba(6,28,25,.82) 100%); }
+  #panel-title .title-box { position: relative; width: 100%; padding: 0 34px 34px; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+  #panel-title .proto-note { text-align: center; color: #ffe9b8; font-size: 15px; font-weight: 600; text-shadow: 0 2px 3px rgba(0,0,0,.6); letter-spacing: .4px; }
+
+  /* ── пролог ── */
+  #panel-intro { background: linear-gradient(180deg, #0d3a34 0%, #155a4e 55%, #1f6e5c 100%); justify-content: center; padding: 30px; }
+  .intro-card { background: linear-gradient(180deg, #fffdf4, #f6ecd2); border-radius: 28px; border: 4px solid #e2a83c; padding: 26px 24px; width: 100%; box-shadow: 0 12px 0 rgba(0,0,0,.18), 0 22px 40px rgba(0,0,0,.4); text-align: center; }
+  .intro-emoji { font-size: 72px; line-height: 1; margin-bottom: 8px; }
+  .intro-title { font-size: 26px; font-weight: 900; color: #6a1b9a; margin: 0 0 10px; }
+  .intro-text { font-size: 19px; line-height: 1.45; color: #4e342e; font-weight: 600; margin: 0 0 16px; }
+  .intro-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .intro-dots i { width: 12px; height: 12px; border-radius: 50%; background: #d8c7a4; display: block; }
+  .intro-dots i.on { background: #f2a93b; transform: scale(1.2); }
+
+  /* ── игровая сцена (HUD) ── */
+  #hud-loc { position: absolute; inset: 0; pointer-events: none; }
+  #hud-loc .hud-top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; align-items: center; gap: 8px; }
+  .round-btn { pointer-events: auto; width: 54px; height: 54px; flex: 0 0 54px; border-radius: 50%; border: 3px solid #b26500; cursor: pointer; font-size: 26px; display: flex; align-items: center; justify-content: center;
+               background: radial-gradient(circle at 35% 28%, #fff2c4 0%, #ffd166 45%, #ffb020 100%); box-shadow: 0 4px 0 #b26500, 0 8px 14px rgba(0,0,0,.35); }
+  .round-btn.sky { border-color: #01579b; background: radial-gradient(circle at 35% 28%, #c9f0ff 0%, #55c4f5 50%, #1e9de0 100%); box-shadow: 0 4px 0 #01579b, 0 8px 14px rgba(0,0,0,.35); }
+  .round-btn.dark { border-color: #0d3a34; background: radial-gradient(circle at 35% 28%, #e9fff8 0%, #7fd9c4 50%, #2aa48c 100%); box-shadow: 0 4px 0 #0d3a34, 0 8px 14px rgba(0,0,0,.35); }
+  .round-btn:active { transform: translateY(2px) scale(.96); }
+  .hud-top .loc-title { flex: 1; text-align: center; background: rgba(12,42,36,.78); border: 2px solid rgba(255,220,150,.55); border-radius: 18px; padding: 5px 8px; }
+  .hud-top .loc-name { color: #fff4d6; font-weight: 900; font-size: 18px; line-height: 1.15; text-shadow: 0 2px 3px rgba(0,0,0,.6); }
+  .hud-top .loc-sub { color: #ffe0a3; font-weight: 700; font-size: 13px; }
+
+  #hud-loc .hud-tray { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(10,34,30,.92), rgba(8,26,23,.97)); border-top: 3px solid #e2a83c; border-radius: 22px 22px 0 0; padding: 8px 10px 12px; pointer-events: auto; }
+  .tray-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; padding: 0 4px; }
+  #tray-count { color: #ffe9b8; font-weight: 800; font-size: 16px; }
+  .mini-btn { border: none; cursor: pointer; background: linear-gradient(180deg, #ffffff, #f3ead6); color: #5b2c0e; font-weight: 800; font-size: 15px; padding: 8px 14px; border-radius: 18px; box-shadow: 0 3px 0 #c9b089; font-family: inherit; }
+  .tray-items { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+  .chip { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,220,150,.35); color: #fff4d6; font-weight: 700; font-size: 13px; padding: 4px 8px; border-radius: 14px; transition: all .25s; white-space: nowrap; }
+  .chip .chip-emo { font-size: 15px; }
+  .chip .tick { display: none; color: #7dffb0; font-weight: 900; }
+  .chip.done { background: rgba(46,158,79,.35); border-color: #6fe39a; color: #b9f5cf; text-decoration: line-through; opacity: .85; }
+  .chip.done .tick { display: inline; }
+
+  /* ── диалоги ── */
+  #dlg { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 12px 14px; z-index: 30; }
+  .dlg-box { background: linear-gradient(180deg, #fffdf4, #f3e8cc); border: 4px solid #e2a83c; border-radius: 26px; box-shadow: 0 10px 0 rgba(0,0,0,.22), 0 18px 34px rgba(0,0,0,.45); padding: 14px 16px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .dlg-avatar { width: 62px; height: 62px; flex: 0 0 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 34px; border: 3px solid rgba(0,0,0,.2); }
+  .dlg-main { flex: 1; min-width: 0; }
+  .dlg-name { font-size: 16px; font-weight: 900; color: #6a1b9a; margin-bottom: 3px; }
+  .dlg-text { font-size: 18px; line-height: 1.36; font-weight: 600; color: #4e342e; }
+  .dlg-next { margin-top: 10px; width: 100%; }
+  .dlg-narrator { font-style: italic; color: #5d4037; }
+
+  /* ── награда ── */
+  #reward { position: absolute; inset: 0; background: rgba(5,26,23,.72); display: flex; align-items: center; justify-content: center; padding: 26px; z-index: 35; }
+  .reward-card { background: linear-gradient(180deg, #fffdf4, #f6ecd2); border: 5px solid #f2a93b; border-radius: 30px; padding: 26px 22px; width: 100%; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.2), 0 24px 50px rgba(0,0,0,.5); }
+  .reward-icon { width: 120px; height: 120px; margin: 0 auto 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 64px; background: radial-gradient(circle at 40% 32%, #fff9dd, #ffd166 60%, #f2a93b); box-shadow: 0 0 34px rgba(255,214,120,.95), inset 0 -6px 0 rgba(0,0,0,.12); border: 4px solid #b26500; }
+  .reward-title { font-size: 26px; font-weight: 900; color: #6a1b9a; margin: 6px 0 8px; }
+  .reward-text { font-size: 18px; line-height: 1.4; font-weight: 600; color: #4e342e; margin-bottom: 18px; }
+
+  /* ── мини-игры HUD ── */
+  #hud-mini { position: absolute; inset: 0; pointer-events: none; }
+  #hud-mini .hud-top { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; align-items: center; gap: 8px; }
+  .mini-rule { position: absolute; left: 12px; right: 12px; top: 72px; text-align: center; color: #eafff9; font-weight: 700; font-size: 16px; line-height: 1.3; background: rgba(8,34,30,.68); border: 2px solid rgba(160,240,225,.4); border-radius: 16px; padding: 7px 10px; }
+
+  /* ── карта ── */
+  #panel-map { background: linear-gradient(180deg, #0f3a35 0%, #175a4e 55%, #1d6b59 100%); overflow: hidden; }
+  .map-head { width: 100%; display: flex; align-items: center; gap: 8px; padding: 14px 12px 6px; }
+  .map-title { flex: 1; text-align: center; color: #ffe9b8; font-size: 25px; font-weight: 900; text-shadow: 0 3px 4px rgba(0,0,0,.5); }
+  .map-scroll { flex: 1; width: 100%; overflow-y: auto; padding: 6px 18px 12px; }
+  .map-path { position: relative; padding: 4px 0 10px; }
+  .map-node { display: flex; align-items: center; gap: 10px; margin: 9px 0; }
+  .map-node.left { flex-direction: row; }
+  .map-node.right { flex-direction: row-reverse; text-align: right; }
+  .map-dot { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; color: #fff; border: 3px solid rgba(0,0,0,.25); cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.3), 0 8px 14px rgba(0,0,0,.3); }
+  .map-dot.active { background: radial-gradient(circle at 35% 28%, #fff2c4, #ffd166 45%, #ffb020); color: #5b2c0e; border-color: #b26500; }
+  .map-dot.done { background: radial-gradient(circle at 35% 28%, #d9ffe2, #62d986 45%, #2e9e4f); border-color: #1d6b34; }
+  .map-dot.soon { background: radial-gradient(circle at 35% 28%, #c9f0ff, #55c4f5 50%, #1e9de0); border-color: #01579b; }
+  .map-dot.locked { background: #2c4a44; color: #8fb0a8; border-color: #1b3330; cursor: default; }
+  .map-info { background: rgba(10,34,30,.72); border: 2px solid rgba(160,240,225,.3); border-radius: 16px; padding: 6px 12px; max-width: 330px; }
+  .map-ep { color: #fff4d6; font-weight: 800; font-size: 16px; line-height: 1.2; }
+  .map-status { color: #9fe6d2; font-weight: 700; font-size: 13px; }
+  .map-node.done .map-ep { color: #b9f5cf; }
+  .map-foot { width: 100%; display: flex; gap: 10px; padding: 8px 16px 16px; }
+  .map-foot .btn { flex: 1; }
+
+  /* ── дневник ── */
+  #panel-diary { background: linear-gradient(180deg, #143f39 0%, #1c5d50 100%); z-index: 40; }
+  .diary-head { width: 100%; display: flex; align-items: center; gap: 8px; padding: 14px 12px 4px; }
+  .diary-title { flex: 1; text-align: center; color: #ffe9b8; font-size: 25px; font-weight: 900; text-shadow: 0 3px 4px rgba(0,0,0,.5); }
+  .diary-tabs { display: flex; gap: 6px; padding: 8px 12px 4px; width: 100%; }
+  .tab { flex: 1; border: none; cursor: pointer; font-family: inherit; font-weight: 800; font-size: 15px; padding: 10px 4px; border-radius: 16px 16px 0 0; background: rgba(255,255,255,.12); color: #cfe9e0; }
+  .tab.on { background: #f6ecd2; color: #5b2c0e; box-shadow: 0 -3px 0 #f2a93b inset; }
+  .diary-body { flex: 1; width: 100%; overflow-y: auto; background: #f6ecd2; border-top: 4px solid #f2a93b; padding: 12px 14px 18px; }
+  .diary-card { background: #fffdf4; border: 3px solid #e2c98f; border-radius: 18px; padding: 10px 12px; margin-bottom: 10px; display: flex; gap: 12px; align-items: center; }
+  .diary-emoji { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 14px; background: radial-gradient(circle at 35% 28%, #ffffff, #ffedbd); display: flex; align-items: center; justify-content: center; font-size: 32px; border: 2px solid #e2c98f; }
+  .diary-card h4 { margin: 0 0 3px; font-size: 18px; color: #6a1b9a; }
+  .diary-card p { margin: 0; font-size: 15px; line-height: 1.35; color: #4e342e; font-weight: 600; }
+  .diary-empty { text-align: center; color: #8a6a40; font-weight: 700; font-size: 17px; padding: 30px 10px; }
+
+  /* ── финал главы ── */
+  #panel-end { background: rgba(5,26,23,.78); justify-content: center; padding: 26px; z-index: 36; }
+  .end-card { background: linear-gradient(180deg, #fffdf4, #f6ecd2); border: 5px solid #f2a93b; border-radius: 30px; padding: 24px 22px; width: 100%; text-align: center; box-shadow: 0 14px 0 rgba(0,0,0,.2), 0 24px 50px rgba(0,0,0,.5); }
+  .end-card h2 { margin: 6px 0 8px; color: #6a1b9a; font-size: 27px; }
+  .end-card p { margin: 0 0 10px; color: #4e342e; font-weight: 600; font-size: 17px; line-height: 1.4; }
+  .end-card .btn { width: 100%; margin-top: 10px; }
+
+  /* ── тост ── */
+  #toast { position: absolute; left: 50%; top: 154px; transform: translateX(-50%); max-width: 460px; width: calc(100% - 40px); background: rgba(12,42,36,.92); color: #fff4d6; border: 2px solid #f2a93b; border-radius: 18px; padding: 10px 14px; font-weight: 700; font-size: 16px; text-align: center; z-index: 50; box-shadow: 0 8px 22px rgba(0,0,0,.45); pointer-events: none; opacity: 0; transition: opacity .25s, transform .25s; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(4px); }
+  #fade { position: absolute; inset: 0; background: #071f1c; opacity: 0; pointer-events: none; transition: opacity .35s; z-index: 60; }
+  #fade.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="cv" width="540" height="960"></canvas>
+    <div id="ui">
+
+      <!-- Заглавный экран -->
+      <div id="panel-title" class="panel">
+        <img class="title-bg" src="keyart.png" alt="" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../keyart/keyart-1080x1920.png';}else{this.style.display='none';}">
+        <div class="title-shade"></div>
+        <div class="title-box">
+          <button class="btn" id="btn-play">▶ Играть</button>
+          <button class="btn teal hidden" id="btn-continue">Продолжить</button>
+          <button class="btn ghost small" id="btn-title-diary">📓 Дневник Ники</button>
+          <div class="proto-note">Прототип • Глава 1 • работает офлайн</div>
+        </div>
+      </div>
+
+      <!-- Пролог -->
+      <div id="panel-intro" class="panel hidden">
+        <div class="intro-card">
+          <div class="intro-emoji" id="intro-emoji">🕰️</div>
+          <h2 class="intro-title" id="intro-title"></h2>
+          <p class="intro-text" id="intro-text"></p>
+          <div class="intro-dots" id="intro-dots"></div>
+          <button class="btn teal" id="btn-intro-next" style="width:100%">Далее ▸</button>
+        </div>
+      </div>
+
+      <!-- HUD локации -->
+      <div id="hud-loc" class="hidden">
+        <div class="hud-top">
+          <button class="round-btn dark" id="btn-loc-map" title="Карта разломов">🗺️</button>
+          <div class="loc-title">
+            <div class="loc-name" id="loc-name"></div>
+            <div class="loc-sub" id="loc-sub"></div>
+          </div>
+          <button class="round-btn" id="btn-loc-hint" title="Подсказка">💡</button>
+        </div>
+        <div class="hud-tray">
+          <div class="tray-head">
+            <span id="tray-count"></span>
+            <button class="mini-btn" id="btn-loc-diary">📓 Дневник</button>
+          </div>
+          <div class="tray-items" id="tray-items"></div>
+        </div>
+      </div>
+
+      <!-- HUD мини-игры -->
+      <div id="hud-mini" class="hidden">
+        <div class="hud-top">
+          <button class="round-btn dark" id="btn-mini-map" title="Карта разломов">🗺️</button>
+          <div class="loc-title">
+            <div class="loc-name" id="mini-title"></div>
+            <div class="loc-sub" id="mini-sub"></div>
+          </div>
+          <button class="round-btn" id="btn-mini-hint" title="Подсказка">💡</button>
+        </div>
+        <div class="mini-rule" id="mini-rule"></div>
+      </div>
+
+      <!-- Диалог -->
+      <div id="dlg" class="hidden">
+        <div class="dlg-box">
+          <div class="dlg-avatar" id="dlg-avatar">👩</div>
+          <div class="dlg-main">
+            <div class="dlg-name" id="dlg-name"></div>
+            <div class="dlg-text" id="dlg-text"></div>
+            <button class="btn teal small dlg-next" id="btn-dlg-next">Далее ▸</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Награда -->
+      <div id="reward" class="hidden">
+        <div class="reward-card">
+          <div class="reward-icon" id="reward-icon">⏳</div>
+          <h2 class="reward-title" id="reward-title"></h2>
+          <p class="reward-text" id="reward-text"></p>
+          <button class="btn" id="btn-reward-next" style="width:100%">Дальше ▸</button>
+        </div>
+      </div>
+
+      <!-- Финал главы -->
+      <div id="panel-end" class="panel hidden">
+        <div class="end-card">
+          <div style="font-size:64px">🏅</div>
+          <h2>Глава 1 пройдена!</h2>
+          <p id="end-text"></p>
+          <p>Эпизод 2 «Полночный садовник» уже ждёт на карте разломов — в полной версии игры.</p>
+          <button class="btn" id="btn-end-map">🗺️ На карту разломов</button>
+          <button class="btn ghost small" id="btn-end-diary">📓 Открыть дневник</button>
+        </div>
+      </div>
+
+      <!-- Карта разломов -->
+      <div id="panel-map" class="panel hidden">
+        <div class="map-head">
+          <button class="round-btn dark" id="btn-map-home" title="На главную">🏠</button>
+          <div class="map-title">Карта разломов</div>
+          <button class="round-btn sky" id="btn-map-diary" title="Дневник">📓</button>
+        </div>
+        <div class="map-scroll"><div class="map-path" id="map-path"></div></div>
+        <div class="map-foot">
+          <button class="btn teal" id="btn-map-play">▶ Продолжить путь</button>
+        </div>
+      </div>
+
+      <!-- Дневник -->
+      <div id="panel-diary" class="panel hidden">
+        <div class="diary-head">
+          <button class="round-btn dark" id="btn-diary-close" title="Закрыть">←</button>
+          <div class="diary-title">Дневник Ники</div>
+          <div style="width:54px"></div>
+        </div>
+        <div class="diary-tabs">
+          <button class="tab on" data-tab="fungi">🍄 Грибы</button>
+          <button class="tab" data-tab="epochs">🕰️ Эпохи</button>
+          <button class="tab" data-tab="notes">✉️ Записки Веха</button>
+        </div>
+        <div class="diary-body" id="diary-body"></div>
+      </div>
+
+      <div id="toast"></div>
+      <div id="fade"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+// ════════════════════════════ БАЗОВЫЕ ХЕЛПЕРЫ ════════════════════════════
+const W = 540, H = 960, TAU = Math.PI * 2;
+const $ = (s) => document.querySelector(s);
+const stage = $('#stage');
+const cv = $('#cv');
+const ctx = cv.getContext('2d');
+const show = (el) => el.classList.remove('hidden');
+const hide = (el) => el.classList.add('hidden');
+
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    const rr = Math.min(typeof r === 'number' ? r : 0, w / 2, h / 2);
+    this.moveTo(x + rr, y); this.arcTo(x + w, y, x + w, y + h, rr); this.arcTo(x + w, y + h, x, y + h, rr);
+    this.arcTo(x, y + h, x, y, rr); this.arcTo(x, y, x + w, y, rr); this.closePath(); return this;
+  };
+}
+function fit() {
+  const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+  const ox = (window.innerWidth - W * s) / 2, oy = (window.innerHeight - H * s) / 2;
+  stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+}
+window.addEventListener('resize', fit); fit();
+
+function rs(seed) {
+  let a = seed >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+// рисование с параметром контекста
+function linC(c, x0, y0, x1, y1, stops) { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+function radC(c, x, y, r0, r1, stops) { const g = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; }
+function ellC(c, x, y, rx, ry, rot, fill, stroke, lw) { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 3; c.stroke(); } }
+function circC(c, x, y, r, fill, stroke, lw) { c.beginPath(); c.arc(x, y, r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 3; c.stroke(); } }
+function polyC(c, pts, fill, stroke, lw, close) { c.beginPath(); pts.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1])); if (close !== false) c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 3; c.lineJoin = 'round'; c.lineCap = 'round'; c.stroke(); } }
+function lineC(c, x1, y1, x2, y2, col, w) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.stroke(); }
+function rrC(c, x, y, w, h, r, fill, stroke, lw) { c.beginPath(); c.roundRect(x, y, w, h, r); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 3; c.lineJoin = 'round'; c.stroke(); } }
+function glowC(c, x, y, r, inner, outer) { c.fillStyle = radC(c, x, y, 0, r, [[0, inner], [1, outer]]); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+function qpt(p0, p1, p2, t) { const u = 1 - t; return [u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0], u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1]]; }
+function frondC(c, x0, y0, cx, cy, x1, y1, stemCol, leafCol, size) {
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, x1, y1); c.strokeStyle = stemCol; c.lineWidth = 6 * size; c.lineCap = 'round'; c.stroke();
+  for (let t = 0.1; t <= 0.96; t += 0.08) {
+    const p = qpt([x0, y0], [cx, cy], [x1, y1], t);
+    const p2 = qpt([x0, y0], [cx, cy], [x1, y1], Math.min(1, t + 0.02));
+    const ang = Math.atan2(p2[1] - p[1], p2[0] - p[0]);
+    const len = (1 - t * 0.8) * 42 * size + 8;
+    for (const side of [-1, 1]) { c.save(); c.translate(p[0], p[1]); c.rotate(ang + side * 1.05); ellC(c, len * 0.62, 0, len * 0.62, len * 0.22, 0, leafCol); c.restore(); }
+  }
+}
+
+// ════════════════════════════ АУДИО (мини-синтез) ════════════════════════════
+let actx = null;
+function beep(freq, dur = 0.12, type = 'sine', vol = 0.07, when = 0) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    const t0 = actx.currentTime + when;
+    g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch (e) { /* без звука — не страшно */ }
+}
+const sfxPick = () => { beep(660, 0.1, 'triangle', 0.09); beep(990, 0.14, 'triangle', 0.09, 0.08); };
+const sfxWrong = () => beep(150, 0.18, 'sawtooth', 0.05);
+const sfxHint = () => { beep(880, 0.09, 'sine', 0.07); beep(1175, 0.12, 'sine', 0.07, 0.07); };
+const sfxWin = () => { [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.16, 'triangle', 0.09, i * 0.1)); };
+const sfxStep = () => beep(520, 0.07, 'sine', 0.06);
+
+// ════════════════════════════ ДАННЫЕ ════════════════════════════
+const EPISODES = [
+  'Подвал, которого не было', 'Полночный садовник', 'Легенда о Тихом лесу', 'Рецепт туманного дня',
+  'Ветка «Завтра»', 'Эра Спор', 'Сердце оранжереи', 'Часы, которые идут назад',
+  'Последний опыт', 'Депо разломов', 'Рассвет Эры Спор', 'Свадьба вне времени',
+];
+
+const CHARACTERS = {
+  nika:    { name: 'Ника',            emoji: '👩', color: '#2E8B6E' },
+  mark:    { name: 'Марк',            emoji: '👨‍🔬', color: '#3E7CB1' },
+  timosha: { name: 'Тимоша',          emoji: '🍄', color: '#1FA99A' },
+  vek:     { name: 'Проф. Вех',       emoji: '👨‍🏫', color: '#B07A2A' },
+  curator: { name: 'Куратор Мицелия', emoji: '🌀', color: '#6A4E9C' },
+};
+
+const DIARY = {
+  fungi: [
+    { id: 'timosha',     name: 'Тимоша',            emoji: '🍄', desc: 'Биолюминесцентный гриб-компаньон. Светится, когда доволен (почти всегда). Сарказм — защитная реакция.' },
+    { id: 'glow_moss',   name: 'Светящийся мох',    emoji: '🌿', desc: 'Растёт там, где время «зависает». В оранжерее XIX века светился в банке у садовника.' },
+    { id: 'spore_beacon',name: 'Спора-маяк',        emoji: '✨', desc: 'Первый фрагмент Хронографа принял её форму. Указывает путь к споровому разлому.' },
+    { id: 'clock_fungus',name: 'Гриб-часы',         emoji: '🕰️', desc: 'Растёт в лесу гигантских грибов. Его кольца показывают не возраст, а эпоху.' },
+  ],
+  epochs: [
+    { id: 'archive',    name: 'Архивный подвал',        emoji: '🗄️', desc: 'Наши дни. Пахнет пылью и старыми этикетками. Здесь всё началось.' },
+    { id: 'greenhouse', name: 'Оранжерея XIX века',     emoji: '🌺', desc: 'Утро, янтарный свет, папоротники. Время здесь растёт, как плющ.' },
+    { id: 'forest',     name: 'Лес гигантских грибов',  emoji: '🌲', desc: 'Эра Спор. Грибницы — основа мира. Куратор говорит, что просто охраняет.' },
+  ],
+  notes: [
+    { id: 'vek1', name: 'Записка Веха №1', emoji: '✉️', desc: '«Если читаешь это — значит, разлом открылся снова. Не трогай синюю колбу. И красную. И, пожалуй, зелёную».' },
+    { id: 'vek2', name: 'Записка Веха №2', emoji: '✉️', desc: '«Хронограф — не машина времени. Это договор со временем. А договоры, как известно, любят соблюдать обе стороны».' },
+    { id: 'vek3', name: 'Записка Веха №3', emoji: '✉️', desc: '«Где я оставил ключи? Ах да. В кармане. Всегда в кармане».' },
+  ],
+};
+
+const INTRO = [
+  { emoji: '🕰️', title: 'За день до свадьбы', text: 'Ника, реставратор ботанических альбомов, и её жених Марк спустились в архивный подвал — сдать старые гербарии.' },
+  { emoji: '🪨', title: 'Окаменевшая спора', text: 'Марк коснулся странной споры в ящике с этикетками… Свет погас. Марка нет. Только телефон на полу звонит сам.' },
+  { emoji: '📞', title: 'Звонок', text: '«Ника… не трогай спору…» — и гудки. На экране — бирюзовая спираль. Ника делает шаг — и подвал исчезает.' },
+  { emoji: '🌿', title: '2147 год', text: 'Грибницы стали городами, транспортом и памятью. Время расколото на споровые разломы. Кто-то держит Марка — и Ника выяснит, кто.' },
+];
+
+const SCRIPTS = {
+  archiveFound: [
+    { who: 'mark', text: 'Ника, гляди — спора в янтаре! Кажется, ей лет двести.' },
+    { who: 'nika', text: 'Марк, не трогай руками. Мы реставраторы, а не…' },
+    { who: 'mark', text: 'Да я только пальцем…' },
+    { who: '', text: 'Свет в подвале гаснет. Телефон Марка на полу звонит сам.' },
+    { who: 'mark', text: '«Ника… не трогай спору…»' },
+    { who: 'nika', text: 'Марк?! Так. Спокойно. Я реставратор. Я видела вещи и страннее.' },
+    { who: 'nika', text: 'Телефон звонит — значит, он где-то есть. А раз есть разлом — я в него войду.' },
+  ],
+  greenhouseMeet: [
+    { who: 'timosha', text: 'О! Живая! Слушай, ты не из этих… как их… людей из-за разлома?' },
+    { who: 'nika', text: 'Из-за разлома. Я ищу жениха. Он высокий, в очках, всё трогает руками.' },
+    { who: 'timosha', text: 'Ха! Значит, это он теперь «якорь». Я Тимоша. Светиться — моя работа, сарказм — хобби.' },
+    { who: 'timosha', text: 'Видишь, мицелий засох? Проведи ниточку от ростка к сердцу леса. Я подсвечу, если запутаешься.' },
+  ],
+  forestCurator: [
+    { who: 'curator', text: 'Ты пришла за ним, дитя разлома.' },
+    { who: 'nika', text: 'За Марком. Вы его держите?' },
+    { who: 'curator', text: 'Я держу время. Он — якорь, без которого всё это рассыплется в споры. Я не враг тебе. Я — сторож.' },
+    { who: 'timosha', text: 'Он всегда так: трагично и туманно. Но шляпки-часы и правда вразнобой — настрой их, и разлом откроет дорогу.' },
+  ],
+  chapterEnd: [
+    { who: 'vek', text: 'Ага! Голограмма на связи! Профессор Вех, будущее. Вы из прошлого? Или я? Не важно!' },
+    { who: 'vek', text: 'Вы собрали два фрагмента Хронографа! Осталось… э-э-э… много. Не трогайте синюю колбу. И красную.' },
+    { who: 'nika', text: 'Профессор, где Марк?' },
+    { who: 'vek', text: 'Якорь в Эре Спор. Но держит его не Куратор… а страх, что время рассыплется. Спросите у него самого!' },
+    { who: 'timosha', text: 'В общем, идём дальше. Оранжерея, потом лес, потом… ой, сколько всего!' },
+  ],
+};
+
+// ════════════════════════════ ПРЕДМЕТЫ И СЦЕНЫ ════════════════════════════
+function drawItem(c, id, x, y) {
+  c.save();
+  c.translate(x, y);
+  switch (id) {
+    case 'labels': {
+      rrC(c, -27, -26, 54, 46, 6, '#F2D7B0', '#8A6A40', 3);
+      c.fillStyle = '#D96A5A'; c.fillRect(-27, -13, 54, 9);
+      rrC(c, -20, -1, 18, 12, 2, '#FFFFFF', '#B99B6C', 1.5);
+      rrC(c, 2, 6, 18, 10, 2, '#FFF2C8', '#B99B6C', 1.5);
+      lineC(c, -17, 5, -6, 5, '#B99B6C', 1.6);
+      break;
+    }
+    case 'fossil': {
+      glowC(c, 0, 0, 30, 'rgba(255,214,120,0.35)', 'rgba(255,214,120,0)');
+      ellC(c, 0, 2, 28, 21, 0, '#C99A56', '#7A521E', 3.5);
+      ellC(c, -6, -5, 16, 9, -0.4, 'rgba(255,240,200,0.4)');
+      c.strokeStyle = '#8A5E26'; c.lineWidth = 2.6; c.lineCap = 'round';
+      c.beginPath();
+      for (let a = 0; a < TAU * 2.2; a += 0.25) { const r = 1.5 + a * 2.1; const px = Math.cos(a) * r, py = Math.sin(a) * r * 0.78; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.stroke();
+      break;
+    }
+    case 'flashlight': {
+      c.rotate(-0.2);
+      rrC(c, -27, -9, 44, 18, 8, '#E8A33D', '#7A4E14', 3);
+      rrC(c, -8, -9, 8, 18, 2, '#5C4632', '#33261A', 2);
+      rrC(c, 13, -12, 15, 24, 5, '#5C4632', '#33261A', 3);
+      ellC(c, 28, 0, 4.5, 10, 0, '#FFF3B0', '#7A4E14', 2.5);
+      glowC(c, 32, 0, 22, 'rgba(255,243,176,0.55)', 'rgba(255,243,176,0)');
+      break;
+    }
+    case 'key': {
+      glowC(c, 0, 4, 28, 'rgba(255,224,150,0.35)', 'rgba(255,224,150,0)');
+      c.strokeStyle = '#6E4E1E'; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.arc(0, -12, 9, 0, TAU); c.stroke();
+      c.strokeStyle = '#E0B04A'; c.lineWidth = 4.5; c.beginPath(); c.arc(0, -12, 9, 0, TAU); c.stroke();
+      lineC(c, 0, -3, 0, 18, '#6E4E1E', 8); lineC(c, 0, -3, 0, 18, '#E0B04A', 4.5);
+      rrC(c, 0, 6, 10, 5, 2, '#E0B04A', '#6E4E1E', 2);
+      rrC(c, 0, 14, 8, 5, 2, '#E0B04A', '#6E4E1E', 2);
+      break;
+    }
+    case 'phone': {
+      glowC(c, 0, 0, 34, 'rgba(127,232,255,0.45)', 'rgba(127,232,255,0)');
+      rrC(c, -15, -25, 30, 50, 8, '#1E2430', '#0A0E18', 3);
+      rrC(c, -11, -19, 22, 34, 4, '#7FE8FF');
+      // сердечко на экране
+      c.fillStyle = '#FF6F91';
+      c.beginPath(); c.moveTo(0, -2); c.bezierCurveTo(-7, -8, -10, 0, 0, 6); c.bezierCurveTo(10, 0, 7, -8, 0, -2); c.fill();
+      lineC(c, -5, 21, 5, 21, '#5C7A8A', 2.2);
+      break;
+    }
+    case 'beacon': {
+      glowC(c, 0, -12, 46, 'rgba(110,245,225,0.6)', 'rgba(110,245,225,0)');
+      polyC(c, [[-16, 22], [16, 22], [12, 40], [-12, 40]], '#C06A3A', '#8A4422', 3);
+      rrC(c, -18, 18, 36, 8, 3, '#D07A48', '#8A4422', 2.5);
+      rrC(c, -6, -2, 12, 22, 5, '#FFF6DC', '#A98A58', 2.5);
+      c.beginPath(); c.moveTo(-22, 0); c.bezierCurveTo(-24, -30, 24, -30, 22, 0); c.quadraticCurveTo(0, 8, -22, 0); c.closePath();
+      c.fillStyle = radC(c, -5, -14, 2, 30, [[0, '#F2FFFC'], [0.5, '#8FF5E4'], [1, '#22B3A2']]); c.fill();
+      c.strokeStyle = '#0F7A6E'; c.lineWidth = 3; c.stroke();
+      for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + 0.3; lineC(c, Math.cos(a) * 26, -12 + Math.sin(a) * 26, Math.cos(a) * 34, -12 + Math.sin(a) * 34, 'rgba(180,255,240,0.9)', 3); }
+      break;
+    }
+    case 'watering': {
+      glowC(c, 0, 0, 34, 'rgba(255,220,140,0.3)', 'rgba(255,220,140,0)');
+      rrC(c, -26, -14, 42, 32, 8, '#D2A24A', '#8A6420', 3.5);
+      polyC(c, [[14, -2], [40, -18], [44, -10], [20, 10]], '#D2A24A', '#8A6420', 3);
+      ellC(c, 42, -16, 10, 6, -0.5, '#D2A24A', '#8A6420', 2.5);
+      c.beginPath(); c.arc(-26, 2, 13, -1.3, 1.3); c.strokeStyle = '#B98A33'; c.lineWidth = 6; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,0.35)'; c.fillRect(-18, -9, 26, 5);
+      break;
+    }
+    case 'herbarium': {
+      rrC(c, -30, 4, 60, 16, 4, '#B5462F', '#6E2618', 3);
+      rrC(c, -26, -10, 54, 14, 4, '#3F7A52', '#22503A', 3);
+      rrC(c, -28, -24, 52, 14, 4, '#D9A441', '#8A6420', 3);
+      // закладка-лента
+      lineC(c, 16, -22, 20, 24, '#D9304A', 4);
+      polyC(c, [[20, 22], [26, 22], [23, 30]], '#D9304A');
+      glowC(c, 20, 8, 20, 'rgba(255,120,130,0.3)', 'rgba(255,120,130,0)');
+      break;
+    }
+    case 'moss': {
+      glowC(c, 0, 0, 42, 'rgba(110,240,210,0.5)', 'rgba(110,240,210,0)');
+      ellC(c, -12, 6, 22, 14, 0, '#5EC9A8'); ellC(c, 12, 8, 20, 12, 0, '#8FE3C8'); ellC(c, 0, -4, 18, 12, 0, '#7BD9BC');
+      [[-16, -2], [6, -8], [18, 0], [-4, 8], [14, 12]].forEach(([dx, dy]) => circC(c, dx, dy, 2.6, '#E8FFF8'));
+      break;
+    }
+    case 'gear': {
+      c.save(); c.rotate(0.3);
+      for (let i = 0; i < 8; i++) { const a = i * TAU / 8; c.save(); c.rotate(a); rrC(c, -4.5, -24, 9, 10, 2, '#E0B04A', '#7A5418', 2.5); c.restore(); }
+      circC(c, 0, 0, 17, '#E0B04A', '#7A5418', 3.5);
+      circC(c, 0, 0, 6.5, '#6E4E1E', '#7A5418', 2);
+      c.restore();
+      glowC(c, 0, 0, 30, 'rgba(255,224,150,0.3)', 'rgba(255,224,150,0)');
+      break;
+    }
+    case 'lantern': {
+      glowC(c, 0, 0, 46, 'rgba(255,220,130,0.6)', 'rgba(255,220,130,0)');
+      c.beginPath(); c.arc(0, -22, 7, Math.PI, TAU); c.strokeStyle = '#5C4632'; c.lineWidth = 4; c.stroke();
+      rrC(c, -15, -16, 30, 38, 11, radC(c, -4, -4, 2, 26, [[0, '#FFFBE0'], [0.5, '#FFD166'], [1, '#F29A2E']]), '#6E4E1E', 3.5);
+      lineC(c, -7, -16, -7, 22, 'rgba(110,78,30,0.7)', 2.4); lineC(c, 7, -16, 7, 22, 'rgba(110,78,30,0.7)', 2.4);
+      rrC(c, -19, -22, 38, 9, 4, '#8A6238', '#4E3216', 3);
+      rrC(c, -17, 20, 34, 8, 4, '#8A6238', '#4E3216', 3);
+      break;
+    }
+    case 'clock': {
+      glowC(c, 0, -8, 40, 'rgba(255,224,150,0.45)', 'rgba(255,224,150,0)');
+      // ножка
+      rrC(c, -8, 2, 16, 26, 6, linC(c, -8, 0, 8, 0, [[0, '#FFF8E6'], [1, '#D9C49A']]), '#A98A58', 3);
+      ellC(c, 0, 6, 11, 4, 0, 'rgba(255,255,255,0.6)');
+      // шляпка-циферблат
+      circC(c, 0, -12, 22, '#E8A33D', '#7A4E14', 3.5);
+      circC(c, 0, -12, 16, '#FFF8E6', '#B98A33', 2.5);
+      lineC(c, 0, -12, 0, -23, '#5B2C0E', 3);
+      lineC(c, 0, -12, 8, -7, '#5B2C0E', 3);
+      circC(c, 0, -12, 2.6, '#7A4E14');
+      for (let i = 0; i < 4; i++) { const a = i * TAU / 4; circC(c, Math.cos(a) * 19, -12 + Math.sin(a) * 19, 2, 'rgba(255,240,200,0.9)'); }
+      break;
+    }
+    case 'compass': {
+      glowC(c, 0, 0, 32, 'rgba(255,224,150,0.35)', 'rgba(255,224,150,0)');
+      circC(c, 0, 4, 19, '#B88A4A', '#5E4218', 3.5);
+      circC(c, 0, 4, 13.5, '#F5E6C0', '#8A6A40', 2);
+      polyC(c, [[0, -6], [5, 4], [-5, 4]], '#D9304A');
+      polyC(c, [[0, 14], [5, 4], [-5, 4]], '#5E7A8A');
+      circC(c, 0, 4, 2.4, '#5E4218');
+      c.beginPath(); c.arc(0, -17, 5, 0, TAU); c.strokeStyle = '#5E4218'; c.lineWidth = 3.5; c.stroke();
+      break;
+    }
+    case 'feather': {
+      c.rotate(-0.5);
+      ellC(c, 0, 0, 24, 9, 0, '#5FE3D0', '#1B7A70', 3);
+      ellC(c, 6, -2, 13, 4, 0.15, 'rgba(255,255,255,0.45)');
+      lineC(c, -26, 4, 26, -4, '#FFFFFF', 2.6);
+      glowC(c, 0, 0, 30, 'rgba(150,250,235,0.4)', 'rgba(150,250,235,0)');
+      break;
+    }
+    case 'mirror': {
+      glowC(c, 0, 0, 34, 'rgba(170,250,245,0.5)', 'rgba(170,250,245,0)');
+      polyC(c, [[0, -24], [14, -6], [8, 22], [-10, 14], [-14, -8]], linC(c, -14, -24, 14, 22, [[0, 'rgba(235,255,252,0.95)'], [1, 'rgba(110,215,225,0.9)']]), '#FFFFFF', 3);
+      lineC(c, -6, -14, 6, 4, 'rgba(255,255,255,0.9)', 4);
+      circC(c, 4, 12, 2.4, '#FFFFFF');
+      break;
+    }
+  }
+  c.restore();
+}
+
+function giantMushroom(c, cx, capY, w, h, glowCol, deepCol, spotCol, scale = 1, stemBottom = capY + 320) {
+  const sw = 60 * scale;
+  // ножка
+  c.beginPath();
+  c.moveTo(cx - sw * 0.42, capY + 8);
+  c.quadraticCurveTo(cx - sw * 0.62, (capY + stemBottom) / 2, cx - sw * 0.72, stemBottom);
+  c.lineTo(cx + sw * 0.72, stemBottom);
+  c.quadraticCurveTo(cx + sw * 0.62, (capY + stemBottom) / 2, cx + sw * 0.42, capY + 8);
+  c.closePath();
+  c.fillStyle = linC(c, cx - sw * 0.7, 0, cx + sw * 0.7, 0, [[0, '#E9FFF8'], [0.45, '#BFE9DC'], [1, '#6FB8A8']]);
+  c.fill();
+  c.strokeStyle = 'rgba(20,90,80,0.45)'; c.lineWidth = 3; c.stroke();
+  // кольцо
+  ellC(c, cx, capY + (stemBottom - capY) * 0.24, sw * 0.62, sw * 0.16, 0, 'rgba(255,255,255,0.55)');
+  // шляпка
+  c.beginPath();
+  c.moveTo(cx - w / 2, capY);
+  c.bezierCurveTo(cx - w / 2, capY - h * 1.45, cx + w / 2, capY - h * 1.45, cx + w / 2, capY);
+  c.quadraticCurveTo(cx, capY + h * 0.28, cx - w / 2, capY);
+  c.closePath();
+  c.fillStyle = linC(c, cx - w / 2, capY - h * 1.2, cx + w / 2, capY + 10, [[0, glowCol], [0.55, deepCol], [1, '#0C3A36']]);
+  c.fill();
+  c.strokeStyle = 'rgba(190,255,246,0.75)'; c.lineWidth = Math.max(3.5, w * 0.022); c.stroke();
+  // пятна
+  const rnd = rs(Math.floor(cx * 7 + capY));
+  const spots = Math.max(4, Math.floor(w / 46));
+  for (let i = 0; i < spots; i++) {
+    const t = (i + 0.5) / spots;
+    const sx = cx - w * 0.34 + t * w * 0.68;
+    const sy = capY - h * (0.28 + 0.42 * Math.sin(Math.PI * t)) + (rnd() - 0.5) * h * 0.22;
+    const sr = w * (0.03 + rnd() * 0.032);
+    glowC(c, sx, sy, sr * 2.6, 'rgba(210,255,250,0.5)', 'rgba(210,255,250,0)');
+    ellC(c, sx, sy, sr, sr * 0.8, 0, spotCol);
+  }
+  // низ шляпки
+  c.beginPath();
+  c.moveTo(cx - w / 2, capY);
+  c.quadraticCurveTo(cx, capY + h * 0.28, cx + w / 2, capY);
+  c.quadraticCurveTo(cx, capY + h * 0.1, cx - w / 2, capY);
+  c.fillStyle = 'rgba(10,52,48,0.72)'; c.fill();
+  for (let i = -3; i <= 3; i++) lineC(c, cx + i * w * 0.1, capY + 4, cx + i * w * 0.16, capY + h * 0.16, 'rgba(120,220,205,0.35)', 2.5);
+}
+function miniGlowMush(c, x, baseY, w, col) {
+  glowC(c, x, baseY - w * 0.5, w * 2.2, 'rgba(120,240,220,0.35)', 'rgba(120,240,220,0)');
+  c.beginPath(); c.moveTo(x - w * 0.16, baseY - w * 0.4); c.quadraticCurveTo(x - w * 0.22, baseY - w * 0.1, x - w * 0.26, baseY); c.lineTo(x + w * 0.26, baseY); c.quadraticCurveTo(x + w * 0.22, baseY - w * 0.1, x + w * 0.16, baseY - w * 0.4); c.closePath();
+  c.fillStyle = linC(c, x - w * 0.25, 0, x + w * 0.25, 0, [[0, '#F2FFF9'], [1, '#B9E8D8']]); c.fill(); c.strokeStyle = 'rgba(20,90,80,0.4)'; c.lineWidth = 2.5; c.stroke();
+  c.beginPath(); c.moveTo(x - w * 0.55, baseY - w * 0.38); c.bezierCurveTo(x - w * 0.6, baseY - w * 1.0, x + w * 0.6, baseY - w * 1.0, x + w * 0.55, baseY - w * 0.38); c.quadraticCurveTo(x, baseY - w * 0.28, x - w * 0.55, baseY - w * 0.38); c.closePath();
+  c.fillStyle = radC(c, x - w * 0.12, baseY - w * 0.75, 2, w * 0.7, [[0, '#F2FFFC'], [0.5, col], [1, '#1C8A7B']]); c.fill(); c.strokeStyle = '#0F7A6E'; c.lineWidth = 3; c.stroke();
+}
+function potFern(c, cx, potTopY, potW, potCol, leafCol) {
+  const fr = [[0, -120, -70, -220, -110, -310], [0, -120, -10, -260, 10, -350], [0, -120, 70, -230, 120, -300], [0, -120, 110, -150, 170, -190], [0, -120, -110, -160, -170, -200]];
+  for (const [ox, oy, dx1, dy1, dx2, dy2] of fr) frondC(c, cx + ox, potTopY + oy + 110, cx + dx1, potTopY + dy1 + 110, cx + dx2, potTopY + dy2 + 110, '#3E6B33', leafCol, 1.0);
+  polyC(c, [[cx - potW / 2, potTopY], [cx + potW / 2, potTopY], [cx + potW / 2 - 14, potTopY + 84], [cx - potW / 2 + 14, potTopY + 84]], potCol, '#7A4422', 4);
+  rrC(c, cx - potW / 2 - 5, potTopY - 8, potW + 10, 16, 6, potCol, '#7A4422', 4);
+}
+function hangingBasket(c, x, topY, len) {
+  lineC(c, x, topY, x, topY + len, '#6B5A40', 4);
+  for (let i = 0; i < 4; i++) lineC(c, x, topY + len, x - 30 + i * 20, topY + len + 40, '#8A6A45', 3);
+  ellC(c, x, topY + len + 42, 42, 17, 0, '#B5763F', '#7A4A24', 4);
+  c.beginPath(); c.moveTo(x, topY + len + 42); c.quadraticCurveTo(x - 34, topY + len + 110, x - 16, topY + len + 170); c.strokeStyle = '#4D7A3A'; c.lineWidth = 6; c.stroke();
+  c.beginPath(); c.moveTo(x, topY + len + 42); c.quadraticCurveTo(x + 34, topY + len + 120, x + 20, topY + len + 190); c.strokeStyle = '#4D7A3A'; c.lineWidth = 6; c.stroke();
+  [[-26, 86, 0.4], [-22, 130, -0.5], [-18, 168, 0.4], [28, 96, -0.4], [30, 140, 0.5], [24, 182, -0.3]].forEach(([dx, dy, rot]) => { ellC(c, x + dx, topY + len + dy, 17, 9, rot, '#5E9B45'); ellC(c, x + dx - 4, topY + len + dy - 2, 8, 4, rot, '#7FBC62'); });
+}
+
+// ── Сцена 1: Архивный подвал ──
+function paintArchive(c) {
+  c.fillStyle = linC(c, 0, 0, 0, 960, [[0, '#3B2A1B'], [0.5, '#4E3825'], [1, '#2B1D13']]);
+  c.fillRect(0, 0, 540, 960);
+  // кладка
+  c.save(); c.globalAlpha = 0.1; c.strokeStyle = '#160E08'; c.lineWidth = 2;
+  for (let row = 0; row < 19; row++) {
+    const y = row * 32; c.beginPath(); c.moveTo(0, y); c.lineTo(540, y); c.stroke();
+    for (let x = (row % 2 ? 0 : 46); x < 540; x += 92) { c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 32); c.stroke(); }
+  }
+  c.restore();
+  // нижние панели
+  c.fillStyle = '#2A1C12'; c.fillRect(0, 600, 540, 220);
+  for (let x = 0; x < 540; x += 54) lineC(c, x, 600, x, 820, 'rgba(0,0,0,0.22)', 3);
+  lineC(c, 0, 600, 540, 600, '#5A3F28', 6);
+
+  // окно-арка справа сверху
+  const wx = 332, wy = 64, ww = 168, wh = 214;
+  const winPath = () => { c.beginPath(); c.moveTo(wx, wy + wh); c.lineTo(wx, wy + 70); c.quadraticCurveTo(wx + ww / 2, wy - 26, wx + ww, wy + 70); c.lineTo(wx + ww, wy + wh); c.closePath(); };
+  winPath(); c.fillStyle = linC(c, 0, wy, 0, wy + wh, [[0, '#1B2D52'], [1, '#3C5A8C']]); c.fill();
+  c.save(); winPath(); c.clip();
+  circC(c, wx + 116, wy + 66, 24, '#F2E8C4'); circC(c, wx + 125, wy + 58, 21, '#1B2D52');
+  const rwin = rs(5); for (let i = 0; i < 26; i++) circC(c, wx + rwin() * ww, wy + rwin() * wh, 1 + rwin() * 1.5, 'rgba(255,255,230,0.85)');
+  lineC(c, wx + ww / 2, wy - 10, wx + ww / 2, wy + wh, '#3A2917', 7);
+  lineC(c, wx, wy + 98, wx + ww, wy + 98, '#3A2917', 7);
+  lineC(c, wx, wy + 154, wx + ww, wy + 154, '#3A2917', 5);
+  c.restore();
+  winPath(); c.strokeStyle = '#6E4E2F'; c.lineWidth = 12; c.stroke();
+  winPath(); c.strokeStyle = '#3E2A18'; c.lineWidth = 4; c.stroke();
+  // лунный луч
+  c.save(); c.globalAlpha = 0.1; polyC(c, [[332, 286], [500, 286], [250, 860], [30, 860]], '#BFD8FF'); c.restore();
+
+  // стеллаж слева
+  const shelfLeft = 22, shelfRight = 360;
+  c.fillStyle = '#22160D'; c.fillRect(shelfLeft, 250, shelfRight - shelfLeft, 372);
+  const drawBox = (x, bottomY, w, hgt, col) => {
+    rrC(c, x, bottomY - hgt, w, hgt, 3, col, 'rgba(40,24,12,0.75)', 2.5);
+    rrC(c, x + w * 0.22, bottomY - hgt + 10, w * 0.56, hgt * 0.3, 2, 'rgba(245,232,205,0.85)');
+    lineC(c, x + w * 0.3, bottomY - hgt + 10 + hgt * 0.15, x + w * 0.68, bottomY - hgt + 10 + hgt * 0.15, 'rgba(110,80,40,0.7)', 2);
+    c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(x, bottomY - hgt, 4, hgt);
+  };
+  const row = (baseY, spec, startX) => { let x = startX; for (const b of spec) { drawBox(x, baseY, b[0], b[1], b[2]); x += b[0] + 6; } };
+  row(322, [[52, 58, '#8E5E3A'], [44, 52, '#6F4A30'], [56, 60, '#A97B4F'], [40, 48, '#7A5233'], [54, 58, '#97704A'], [44, 52, '#66452E']], shelfLeft + 14);
+  row(402, [[44, 52, '#7A5233'], [58, 58, '#A97B4F'], [42, 50, '#8E5E3A'], [50, 56, '#5F4636'], [54, 60, '#97704A'], [40, 48, '#6F4A30']], shelfLeft + 78);
+  row(482, [[56, 58, '#6F4A30'], [42, 50, '#A97B4F'], [52, 56, '#8E5E3A'], [48, 54, '#7A5233'], [58, 60, '#5F4636']], shelfLeft + 14);
+  row(562, [[50, 54, '#97704A'], [46, 52, '#66452E'], [58, 58, '#8E5E3A'], [42, 50, '#A97B4F'], [52, 56, '#6F4A30'], [40, 46, '#7A5233']], shelfLeft + 14);
+  for (const y of [322, 402, 482, 562]) rrC(c, shelfLeft - 6, y, shelfRight - shelfLeft + 12, 12, 4, '#7A5734', '#4A3018', 3);
+  rrC(c, shelfLeft - 12, 244, 14, 380, 4, '#5E4126', '#3A2612', 3);
+  rrC(c, shelfRight - 2, 244, 14, 380, 4, '#5E4126', '#3A2612', 3);
+
+  // картотека
+  rrC(c, 378, 548, 126, 246, 8, '#5E4832', '#332416', 4);
+  for (let i = 0; i < 3; i++) {
+    const dy = 558 + i * 78;
+    rrC(c, 386, dy, 110, 68, 6, '#72583C', '#42301E', 3);
+    rrC(c, 432, dy + 12, 18, 10, 3, '#C9963F', '#6E4E1E', 2);
+    rrC(c, 406, dy + 44, 46, 14, 3, '#E8D7B8', '#8A6A40', 1.5);
+    lineC(c, 412, dy + 51, 446, dy + 51, 'rgba(110,80,40,0.6)', 2);
+  }
+  rrC(c, 396, 520, 44, 30, 4, '#E9DFC8', '#8A6A40', 2.5);
+  rrC(c, 452, 518, 26, 30, 5, '#D96A5A', '#8A3A2E', 3);
+  c.beginPath(); c.arc(478, 533, 8, -1.4, 1.4); c.strokeStyle = '#D96A5A'; c.lineWidth = 4; c.stroke();
+
+  // стол
+  rrC(c, 24, 716, 318, 30, 6, '#7E5632', '#422916', 4);
+  rrC(c, 40, 746, 20, 120, 4, '#5A3A20', '#33200F', 3);
+  rrC(c, 306, 746, 20, 120, 4, '#5A3A20', '#33200F', 3);
+  rrC(c, 70, 760, 236, 66, 5, '#4A311B', '#2C1B0C', 3);
+  rrC(c, 86, 774, 204, 18, 4, '#5E4126', '#33200F', 2);
+  rrC(c, 86, 800, 204, 18, 4, '#5E4126', '#33200F', 2);
+  // лампа
+  rrC(c, 52, 706, 40, 12, 5, '#3A2C1C', '#1E140C', 3);
+  lineC(c, 72, 706, 72, 630, '#3A2C1C', 6);
+  lineC(c, 72, 630, 118, 614, '#3A2C1C', 6);
+  polyC(c, [[102, 600], [150, 616], [144, 642], [96, 628]], '#C9903A', '#7A5418', 4);
+  c.fillStyle = radC(c, 150, 690, 10, 190, [[0, 'rgba(255,214,120,0.5)'], [0.6, 'rgba(255,200,100,0.18)'], [1, 'rgba(255,200,100,0)']]);
+  c.fillRect(0, 520, 420, 440);
+  // альбомы на столе
+  rrC(c, 226, 700, 84, 16, 4, '#B5462F', '#6E2618', 3);
+  rrC(c, 232, 686, 76, 14, 4, '#3F7A52', '#22503A', 3);
+  rrC(c, 228, 672, 72, 14, 4, '#D9A441', '#8A6420', 3);
+
+  // пол
+  c.fillStyle = linC(c, 0, 820, 0, 960, [[0, '#3A2A1C'], [1, '#221710']]);
+  c.fillRect(0, 820, 540, 140);
+  for (let i = 0; i < 6; i++) lineC(c, 270 + (i - 3) * 70, 820, 270 + (i - 3) * 130, 960, 'rgba(0,0,0,0.35)', 3);
+  lineC(c, 0, 872, 540, 872, 'rgba(0,0,0,0.3)', 3); lineC(c, 0, 922, 540, 922, 'rgba(0,0,0,0.3)', 3);
+  ellC(c, 130, 898, 92, 24, 0, 'rgba(120,60,40,0.35)');
+
+  // предметы
+  drawItem(c, 'labels', 86, 374);
+  drawItem(c, 'fossil', 255, 458);
+  drawItem(c, 'flashlight', 140, 706);
+  drawItem(c, 'key', 441, 602);
+  drawItem(c, 'phone', 448, 792);
+}
+
+// ── Сцена 2: Оранжерея XIX века ──
+function paintGreenhouse(c) {
+  c.fillStyle = linC(c, 0, 0, 0, 960, [[0, '#FBEFCF'], [0.5, '#F6E0AE'], [1, '#E7C58B']]);
+  c.fillRect(0, 0, 540, 960);
+  c.fillStyle = radC(c, 70, 120, 10, 420, [[0, 'rgba(255,250,220,0.95)'], [0.5, 'rgba(255,235,180,0.45)'], [1, 'rgba(255,235,180,0)']]);
+  c.fillRect(0, 0, 540, 640);
+  // дальние растения за стеклом
+  c.save(); c.globalAlpha = 0.3;
+  frondC(c, 140, 700, 60, 520, 40, 330, '#6F8A45', '#7FA050', 1.2);
+  frondC(c, 420, 720, 480, 520, 500, 340, '#6F8A45', '#7FA050', 1.2);
+  c.restore();
+  // стеклянная арка
+  const arch = () => { c.beginPath(); c.moveTo(18, 770); c.lineTo(18, 330); c.quadraticCurveTo(36, 70, 270, 52); c.quadraticCurveTo(504, 70, 522, 330); c.lineTo(522, 770); c.closePath(); };
+  arch(); c.fillStyle = linC(c, 0, 60, 0, 770, [[0, 'rgba(255,252,238,0.5)'], [1, 'rgba(255,244,214,0.12)']]); c.fill();
+  c.save(); arch(); c.clip();
+  for (let x = 18; x <= 522; x += 63) lineC(c, x, 40, x, 780, 'rgba(122,90,58,0.8)', x === 270 ? 9 : 5);
+  for (let y = 160; y <= 760; y += 120) lineC(c, 0, y, 540, y, 'rgba(122,90,58,0.75)', 5);
+  for (const r of [210, 150]) { c.beginPath(); c.arc(270, 330, r, Math.PI, TAU); c.strokeStyle = 'rgba(122,90,58,0.7)'; c.lineWidth = 5; c.stroke(); }
+  c.globalAlpha = 0.2; for (const d of [0, 140, 280]) lineC(c, 60 + d, 430, 190 + d, 230, '#FFFFFF', 12); c.globalAlpha = 1;
+  c.restore();
+  arch(); c.strokeStyle = '#7A5A3A'; c.lineWidth = 12; c.stroke();
+
+  // часы с кукушкой
+  polyC(c, [[100, 322], [120, 294], [140, 322]], '#8A6238', '#5C3E22', 4);
+  circC(c, 120, 352, 34, '#8A6238', '#5C3E22', 5); circC(c, 120, 352, 26, '#FBF1D8', '#5C3E22', 3);
+  lineC(c, 120, 352, 120, 334, '#3E2A1A', 4); lineC(c, 120, 352, 132, 360, '#3E2A1A', 4); circC(c, 120, 352, 4, '#C9963F', '#5C3E22', 2);
+
+  // подвесные корзины
+  hangingBasket(c, 74, 0, 130);
+  hangingBasket(c, 468, 0, 96);
+
+  // пол-плитка
+  c.fillStyle = linC(c, 0, 800, 0, 960, [[0, '#D9A66C'], [1, '#B27B47']]);
+  c.fillRect(0, 800, 540, 160);
+  for (let i = 0; i <= 8; i++) lineC(c, 270 + (i - 4) * 70, 800, 270 + (i - 4) * 130, 960, 'rgba(122,80,40,0.4)', 4);
+  lineC(c, 0, 872, 540, 872, 'rgba(122,80,40,0.4)', 4); lineC(c, 0, 930, 540, 930, 'rgba(122,80,40,0.4)', 4);
+
+  // полки с банками справа
+  rrC(c, 404, 452, 122, 12, 4, '#9A6B3F', '#5A3A1C', 3);
+  const jars = [[414, 404, 30, 48, '#BFE8D8'], [450, 398, 34, 54, '#E8D7A0'], [490, 408, 28, 44, '#D7C1E8']];
+  for (const [jx, jy, jw, jh, jc] of jars) {
+    rrC(c, jx, jy, jw, jh, 8, jc + 'AA', '#7A6A50', 3);
+    rrC(c, jx + 3, jy - 6, jw - 6, 9, 3, '#C9963F', '#7A5418', 2);
+    lineC(c, jx + 6, jy + 8, jx + 6, jy + jh - 8, 'rgba(255,255,255,0.5)', 3);
+  }
+
+  // стол в центре
+  rrC(c, 60, 690, 360, 26, 8, '#8A5A34', '#4E2E14', 4);
+  rrC(c, 78, 716, 18, 116, 4, '#6E4526', '#3E2612', 3);
+  rrC(c, 384, 716, 18, 116, 4, '#6E4526', '#3E2612', 3);
+
+  // кадка с орхидеей на столе? небольшая орхидея справа от лейки
+  polyC(c, [[352, 664], [386, 664], [380, 692], [358, 692]], '#C06A3A', '#8A4422', 3);
+  c.beginPath(); c.moveTo(369, 664); c.quadraticCurveTo(376, 630, 360, 610); c.strokeStyle = '#3E7A3A'; c.lineWidth = 4; c.stroke();
+  [[360, 606, '#E88AC2'], [348, 622, '#D96BB1'], [372, 628, '#F0A6D2']].forEach(([x, y, col]) => { for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5; ellC(c, x + Math.cos(a) * 8, y + Math.sin(a) * 8, 8, 5, a, col); } circC(c, x, y, 3, '#FFE07A'); });
+
+  // большие растения в кадках
+  potFern(c, 110, 812, 104, '#BF6B3A', '#4E8A3E');
+  potFern(c, 468, 806, 96, '#B0603A', '#57934A');
+
+  // предметы
+  drawItem(c, 'herbarium', 116, 668);
+  drawItem(c, 'watering', 206, 668);
+  drawItem(c, 'beacon', 394, 656);
+  drawItem(c, 'key', 81, 502);
+  drawItem(c, 'moss', 262, 786);
+  drawItem(c, 'gear', 352, 772);
+
+  // тёплые лучи
+  c.globalAlpha = 0.14;
+  polyC(c, [[180, 90], [250, 90], [430, 800], [320, 800]], '#FFF8DC');
+  polyC(c, [[420, 90], [460, 90], [540, 620], [470, 620]], '#FFF8DC');
+  c.globalAlpha = 1;
+}
+
+// ── Сцена 3: Лес гигантских грибов ──
+function paintForest(c) {
+  c.fillStyle = linC(c, 0, 0, 0, 960, [[0, '#0B322D'], [0.45, '#11493F'], [0.8, '#1B6352'], [1, '#134538']]);
+  c.fillRect(0, 0, 540, 960);
+  c.fillStyle = linC(c, 0, 520, 0, 760, [[0, 'rgba(140,240,225,0)'], [0.5, 'rgba(140,240,225,0.25)'], [1, 'rgba(140,240,225,0)']]);
+  c.fillRect(0, 520, 540, 240);
+  // дальние силуэты
+  c.save(); c.globalAlpha = 0.5;
+  giantMushroom(c, 420, 250, 190, 90, '#14584F', '#0F463E', '#2A8577', 0.6, 780);
+  giantMushroom(c, 80, 300, 150, 74, '#155E54', '#0F463E', '#2A8577', 0.55, 790);
+  c.restore();
+  // лучи
+  c.globalAlpha = 0.12; polyC(c, [[230, -20], [330, -20], [430, 760], [300, 760]], '#8FF5E6'); polyC(c, [[420, -20], [470, -20], [540, 600], [470, 600]], '#8FF5E6'); c.globalAlpha = 1;
+  // исполины
+  glowC(c, 180, 400, 330, 'rgba(96,232,214,0.3)', 'rgba(96,232,214,0)');
+  giantMushroom(c, 175, 330, 300, 150, '#7DF3E2', '#1C8A7B', '#DBFFFA', 1, 760);
+  glowC(c, 440, 500, 230, 'rgba(96,232,214,0.26)', 'rgba(96,232,214,0)');
+  giantMushroom(c, 440, 470, 210, 110, '#8CF5E6', '#22988A', '#E2FFFB', 1, 830);
+
+  // земля-мох
+  ellC(c, 270, 880, 380, 96, 0, '#165743');
+  ellC(c, 170, 856, 240, 60, 0, '#1E6B52');
+  ellC(c, 430, 892, 220, 54, 0, '#14493A');
+  c.fillStyle = radC(c, 250, 896, 4, 110, [[0, 'rgba(140,240,230,0.55)'], [1, 'rgba(140,240,230,0)']]);
+  c.beginPath(); c.ellipse(250, 896, 100, 18, 0, 0, TAU); c.fill();
+  // малые грибы
+  miniGlowMush(c, 474, 812, 34, '#8FF5E2'); miniGlowMush(c, 508, 842, 26, '#7DF0DC'); miniGlowMush(c, 446, 846, 22, '#A6F8EA');
+  // передние листья
+  frondC(c, 10, 840, 50, 730, 140, 690, '#0B322D', '#0E3D36', 1.0);
+  frondC(c, 540, 880, 490, 770, 420, 750, '#0B322D', '#0E3D36', 1.0);
+  frondC(c, 60, 700, 110, 640, 150, 620, '#14513F', '#1B6350', 0.8);
+  // веточка-лиана для фонарика
+  c.beginPath(); c.moveTo(238, 428); c.quadraticCurveTo(262, 480, 238, 520); c.strokeStyle = '#2E6B52'; c.lineWidth = 4; c.stroke();
+
+  // предметы
+  drawItem(c, 'lantern', 238, 548);
+  drawItem(c, 'mirror', 118, 618);
+  drawItem(c, 'clock', 318, 742);
+  drawItem(c, 'compass', 96, 790);
+  drawItem(c, 'feather', 428, 788);
+
+  // споры-светлячки
+  const rnd = rs(77);
+  for (let i = 0; i < 34; i++) { const x = rnd() * 540, y = 80 + rnd() * 700, s = 1.5 + rnd() * 2.6; glowC(c, x, y, s * 5, rnd() > 0.4 ? 'rgba(170,255,242,0.7)' : 'rgba(255,228,160,0.65)', 'rgba(255,255,255,0)'); circC(c, x, y, s * 0.6, 'rgba(255,255,255,0.9)'); }
+}
+
+const LOCATIONS = [
+  {
+    id: 'archive', title: 'Архивный подвал', epochId: 'archive', paint: paintArchive,
+    enterToast: 'Найди предметы из списка и нажми на них 👆',
+    items: [
+      { id: 'labels',     name: 'Коробка этикеток',   emoji: '🏷️', x: 86,  y: 374, r: 36 },
+      { id: 'fossil',     name: 'Окаменевшая спора',  emoji: '🪨', x: 255, y: 458, r: 36 },
+      { id: 'flashlight', name: 'Фонарик',            emoji: '🔦', x: 140, y: 706, r: 36 },
+      { id: 'key',        name: 'Ключ от оранжереи',  emoji: '🗝️', x: 441, y: 602, r: 34 },
+      { id: 'phone',      name: 'Телефон Марка',      emoji: '📱', x: 448, y: 792, r: 36 },
+    ],
+  },
+  {
+    id: 'greenhouse', title: 'Оранжерея XIX века', epochId: 'greenhouse', paint: paintGreenhouse,
+    enterToast: 'Оранжерея XIX века. Ищи предметы — Тимоша подскажет 💡',
+    items: [
+      { id: 'key',       name: 'Медный ключ',          emoji: '🗝️', x: 81,  y: 502, r: 34, diary: null },
+      { id: 'herbarium', name: 'Гербарий с закладкой', emoji: '📕', x: 116, y: 668, r: 36 },
+      { id: 'watering',  name: 'Лейка с гравировкой',  emoji: '🪣', x: 206, y: 668, r: 38 },
+      { id: 'beacon',    name: 'Спора-маяк',           emoji: '✨', x: 394, y: 656, r: 38, diary: 'spore_beacon' },
+      { id: 'moss',      name: 'Светящийся мох',       emoji: '🌿', x: 262, y: 786, r: 38, diary: 'glow_moss' },
+      { id: 'gear',      name: 'Латунная шестерёнка',  emoji: '⚙️', x: 352, y: 772, r: 32 },
+    ],
+  },
+  {
+    id: 'forest', title: 'Лес гигантских грибов', epochId: 'forest', paint: paintForest,
+    enterToast: 'Эра Спор. Лес гигантских грибов — найди пять предметов',
+    items: [
+      { id: 'lantern', name: 'Спора-фонарик',    emoji: '🏮', x: 238, y: 548, r: 38 },
+      { id: 'mirror',  name: 'Осколок зеркала',  emoji: '🪞', x: 118, y: 618, r: 34 },
+      { id: 'clock',   name: 'Гриб-часы',        emoji: '🕰️', x: 318, y: 742, r: 36, diary: 'clock_fungus' },
+      { id: 'compass', name: 'Моховой компас',   emoji: '🧭', x: 96,  y: 790, r: 36 },
+      { id: 'feather', name: 'Перо чудо-птицы',  emoji: '🪶', x: 428, y: 788, r: 38 },
+    ],
+  },
+];
+
+// ════════════════════════════ СОСТОЯНИЕ И СОХРАНЕНИЕ ════════════════════════════
+const SAVE_KEY = 'era_zabytykh_chasov_save_v1';
+function freshState() {
+  return {
+    started: false, loc: 0, found: { archive: [], greenhouse: [], forest: [] },
+    shards: 0, epUnlocked: 1, chapterDone: false, tut2: false,
+    diary: { fungi: [], epochs: [], notes: [] },
+  };
+}
+let state = freshState();
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {} }
+function loadSave() { try { const s = localStorage.getItem(SAVE_KEY); if (!s) return null; const o = JSON.parse(s); return o && o.started ? o : null; } catch (e) { return null; } }
+function hasSave() { return loadSave() !== null; }
+
+function addDiary(kind, id, silent) {
+  if (!id) return false;
+  if (state.diary[kind].includes(id)) return false;
+  state.diary[kind].push(id);
+  save();
+  if (!silent) {
+    const list = DIARY[kind] || [];
+    const entry = list.find(e => e.id === id);
+    if (entry) toast('📓 Новое в дневнике: ' + entry.name, 2600);
+  }
+  return true;
+}
+
+// ════════════════════════════ ТОСТЫ / ПЕРЕХОДЫ ════════════════════════════
+let toastTimer = null;
+function toast(text, ms = 2600) {
+  const el = $('#toast'); el.textContent = text; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+function fadeTo(fn) {
+  const f = $('#fade'); f.classList.add('on');
+  setTimeout(() => { fn(); setTimeout(() => f.classList.remove('on'), 60); }, 330);
+}
+
+// ════════════════════════════ ЭКРАНЫ ════════════════════════════
+let current = 'title';
+const PANELS = ['#panel-title', '#panel-intro', '#panel-map', '#panel-diary', '#panel-end'];
+const HUDS = ['#hud-loc', '#hud-mini'];
+function showOnly(sel) {
+  PANELS.forEach(p => { const e = $(p); if (!e) return; if (p === sel) show(e); else hide(e); });
+}
+function hideHUDs() { HUDS.forEach(h => hide($(h))); }
+
+// ── заглавная ──
+let introIdx = 0;
+function gotoTitle() {
+  current = 'title'; hideHUDs(); hide($('#dlg')); hide($('#reward')); showOnly('#panel-title');
+  const cont = $('#btn-continue');
+  if (hasSave()) show(cont); else hide(cont);
+  const s = loadSave();
+  if (s && s.started) show($('#btn-title-diary')); else hide($('#btn-title-diary'));
+  renderDiary();
+}
+function newGame() {
+  state = freshState(); state.started = true; state.tut2 = false; save();
+  introIdx = 0; current = 'intro'; showOnly('#panel-intro'); renderIntro();
+}
+function renderIntro() {
+  const s = INTRO[introIdx];
+  $('#intro-emoji').textContent = s.emoji;
+  $('#intro-title').textContent = s.title;
+  $('#intro-text').textContent = s.text;
+  $('#intro-dots').innerHTML = INTRO.map((_, i) => `<i class="${i === introIdx ? 'on' : ''}"></i>`).join('');
+  $('#btn-intro-next').textContent = introIdx === INTRO.length - 1 ? 'Начать приключение ▸' : 'Далее ▸';
+}
+function introNext() {
+  sfxStep();
+  if (introIdx < INTRO.length - 1) { introIdx++; renderIntro(); }
+  else { fadeTo(() => { enterLocation(0); }); }
+}
+
+// ── локация ──
+let fx = { hintItem: null, hintUntil: 0, sparkles: [] };
+const sceneCache = document.createElement('canvas'); sceneCache.width = W; sceneCache.height = H;
+const sc = sceneCache.getContext('2d');
+
+function enterLocation(i) {
+  const L = LOCATIONS[i];
+  state.loc = i; save();
+  addDiary('epochs', L.epochId, true);
+  sc.clearRect(0, 0, W, H);
+  L.paint(sc);
+  fx = { hintItem: null, hintUntil: 0, sparkles: [] };
+  current = 'loc';
+  hide($('#dlg')); hide($('#reward')); hide($('#panel-end')); showOnly(null); hideHUDs(); show($('#hud-loc'));
+  renderLocHUD();
+  toast(L.enterToast, 3000);
+}
+function locItems() { return LOCATIONS[state.loc].items; }
+function isFound(id) { return state.found[LOCATIONS[state.loc].id].includes(id); }
+function renderLocHUD() {
+  const L = LOCATIONS[state.loc];
+  $('#loc-name').textContent = L.title;
+  $('#loc-sub').textContent = `Эпизод 1 • Локация ${state.loc + 1} из ${LOCATIONS.length}`;
+  const foundN = state.found[L.id].length;
+  $('#tray-count').textContent = `Найдено ${foundN} из ${L.items.length}`;
+  $('#tray-items').innerHTML = L.items.map(it =>
+    `<div class="chip ${isFound(it.id) ? 'done' : ''}" data-chip="${it.id}"><span class="chip-emo">${it.emoji}</span><span>${it.name}</span><span class="tick">✓</span></div>`
+  ).join('');
+}
+
+function findItem(it) {
+  const L = LOCATIONS[state.loc];
+  state.found[L.id].push(it.id);
+  fx.sparkles.push({ x: it.x, y: it.y, t0: performance.now() });
+  if (fx.hintItem === it.id) fx.hintItem = null;
+  sfxPick();
+  if (it.diary) addDiary('fungi', it.diary);
+  const f = state.found[L.id];
+  save();
+  renderLocHUD();
+  if (f.length >= L.items.length) {
+    fx.hintItem = null;
+    onAllFound();
+  } else if (state.loc === 0 && f.length === 1 && !state.tut2) {
+    state.tut2 = true; save();
+    toast('Отлично! 💡 Лампочка вверху подскажет, где искать.', 3200);
+  }
+}
+function onAllFound() {
+  setTimeout(() => {
+    if (state.loc === 0) {
+      showDialog(SCRIPTS.archiveFound, () => fadeTo(() => enterLocation(1)));
+    } else if (state.loc === 1) {
+      showDialog(SCRIPTS.greenhouseMeet, () => { addDiary('fungi', 'timosha'); fadeTo(() => startMini('mycelium')); });
+    } else if (state.loc === 2) {
+      showDialog(SCRIPTS.forestCurator, () => fadeTo(() => startMini('caps')));
+    }
+  }, 650);
+}
+function locHint() {
+  const L = LOCATIONS[state.loc];
+  const remaining = L.items.filter(it => !isFound(it.id));
+  if (!remaining.length) return;
+  const pick = remaining[Math.floor(Math.random() * remaining.length)];
+  fx.hintItem = pick.id;
+  fx.hintUntil = performance.now() + 4200;
+  sfxHint();
+  toast('💡 Подсказка: поищи вот здесь!', 1800);
+}
+
+// ── диалоги ──
+let dlg = null;
+function showDialog(lines, onDone) {
+  dlg = { lines, i: 0, onDone };
+  current = 'dialog';
+  $('#btn-loc-hint').disabled = true;
+  renderDialog();
+  show($('#dlg'));
+}
+function renderDialog() {
+  const l = dlg.lines[dlg.i];
+  const ch = l.who ? CHARACTERS[l.who] : null;
+  const av = $('#dlg-avatar');
+  if (ch) {
+    av.style.display = 'flex'; av.textContent = ch.emoji; av.style.background = ch.color + '33'; av.style.borderColor = ch.color;
+    $('#dlg-name').textContent = ch.name; $('#dlg-name').style.color = ch.color;
+    $('#dlg-text').textContent = l.text; $('#dlg-text').classList.remove('dlg-narrator');
+  } else {
+    av.style.display = 'none';
+    $('#dlg-name').textContent = ''; $('#dlg-text').textContent = l.text; $('#dlg-text').classList.add('dlg-narrator');
+  }
+  $('#btn-dlg-next').textContent = dlg.i === dlg.lines.length - 1 ? 'Понятно! ✓' : 'Далее ▸';
+}
+function dialogNext() {
+  sfxStep();
+  if (dlg.i < dlg.lines.length - 1) { dlg.i++; renderDialog(); return; }
+  const done = dlg.onDone; dlg = null;
+  hide($('#dlg'));
+  $('#btn-loc-hint').disabled = false;
+  if (done) done();
+}
+
+// ── награда ──
+let rewardCb = null;
+function showReward(cfg, cb) {
+  rewardCb = cb;
+  $('#reward-icon').textContent = cfg.icon;
+  $('#reward-title').textContent = cfg.title;
+  $('#reward-text').textContent = cfg.text;
+  $('#btn-reward-next').textContent = cfg.btn || 'Дальше ▸';
+  show($('#reward'));
+  sfxWin();
+}
+
+// ── мини-игры ──
+let mini = null;
+function startMini(type) {
+  current = 'mini';
+  hide($('#dlg')); hide($('#reward')); showOnly(null); hideHUDs(); show($('#hud-mini'));
+  if (type === 'mycelium') {
+    mini = { type, cur: 's', path: ['s'], won: false, hintUntil: 0, flash: null, aliveT0: performance.now() };
+    $('#mini-title').textContent = 'Соединить мицелий';
+    $('#mini-sub').textContent = 'Мини-игра • Оранжерея';
+    $('#mini-rule').textContent = 'Нажимай на соседние живые узелки — проведи ниточку от ростка к сердцу леса. Засохшие узелки не трогай!';
+    toast('Тимоша: «Начни с ростка внизу и иди к сердцу леса» 💡', 3000);
+  } else {
+    const pos = [[126, 372], [270, 342], [414, 374], [190, 668], [352, 664]];
+    const cols = [['#FFB74D', '#E08A1E', '#FFF3D6'], ['#4FD8C8', '#1C8A7B', '#DBFFFA'], ['#F28AA8', '#C2547A', '#FFE4EC'], ['#B58BE0', '#7A4EAC', '#F0E2FF'], ['#7FD46A', '#3F8F3A', '#ECFFE4']];
+    const rnd = rs(2027);
+    let caps = pos.map(([x, y], i) => {
+      const target = Math.floor(rnd() * 4);
+      let rot = Math.floor(rnd() * 4);
+      if (rot === target) rot = (rot + 1 + Math.floor(rnd() * 3)) % 4;
+      return { x, y, rot, target, angle: rot * 90, col: cols[i], glow: 0 };
+    });
+    // гарантируем, что хотя бы одна шляпка уже верна — для «разогрева»
+    if (caps.every(c => c.rot !== c.target)) caps[0].rot = caps[0].target;
+    mini = { type, caps, won: false, hintIdx: -1, hintUntil: 0 };
+    $('#mini-title').textContent = 'Шляпки-часы';
+    $('#mini-sub').textContent = 'Мини-игра • Эра Спор';
+    $('#mini-rule').textContent = 'Нажимай на шляпки — они поворачиваются. Светящаяся горошина должна смотреть туда же, куда золотая стрелка.';
+    toast('Тимоша: «Четыре поворота — и вся стрелка твоя!» 💡', 3000);
+  }
+}
+const MYC_NODES = {
+  s: { x: 270, y: 840, alive: true, start: true },
+  a: { x: 146, y: 700, alive: true },
+  b: { x: 398, y: 708, alive: false },
+  c: { x: 126, y: 556, alive: true },
+  d: { x: 330, y: 576, alive: false },
+  e: { x: 250, y: 420, alive: true },
+  f: { x: 430, y: 448, alive: false },
+  h: { x: 270, y: 250, alive: true, heart: true },
+};
+const MYC_EDGES = [['s', 'a'], ['s', 'b'], ['a', 'c'], ['a', 'd'], ['c', 'e'], ['c', 'f'], ['e', 'h']];
+function mycNeighbors(id) { const out = []; for (const [p, q] of MYC_EDGES) { if (p === id) out.push(q); if (q === id) out.push(p); } return out; }
+function miniPointer(x, y) {
+  if (!mini || mini.won) return;
+  if (mini.type === 'mycelium') {
+    let best = null, bd = 46;
+    for (const id of Object.keys(MYC_NODES)) { const n = MYC_NODES[id]; const d = Math.hypot(x - n.x, y - n.y); if (d < bd) { bd = d; best = id; } }
+    if (!best) return;
+    if (best === mini.cur) return;
+    if (!mycNeighbors(mini.cur).includes(best)) return;
+    if (MYC_NODES[best].alive) {
+      mini.path.push(best); mini.cur = best;
+      sfxStep();
+      if (best === 'h') {
+        mini.won = true; sfxWin();
+        setTimeout(onMiniWin, 1000);
+      }
+    } else {
+      mini.flash = { id: best, t0: performance.now() };
+      sfxWrong();
+      toast('Эта ниточка засохла 🌵 Попробуй соседнюю!', 2200);
+    }
+  } else if (mini.type === 'caps') {
+    let best = -1, bd = 64;
+    mini.caps.forEach((m, i) => { const d = Math.hypot(x - m.x, y - (m.y - 62)); if (d < bd) { bd = d; best = i; } });
+    if (best < 0) return;
+    const m = mini.caps[best];
+    m.rot = (m.rot + 1) % 4;
+    m.glow = 1;
+    sfxStep();
+    if (mini.caps.every(c => c.rot === c.target)) {
+      mini.won = true; sfxWin();
+      setTimeout(onMiniWin, 1000);
+    }
+  }
+}
+function miniHint() {
+  if (!mini || mini.won) return;
+  if (mini.type === 'mycelium') {
+    mini.hintUntil = performance.now() + 4200; sfxHint();
+    toast('💡 Нажми на подсвеченный узелок', 1800);
+  } else {
+    const wrong = mini.caps.map((c, i) => c.rot !== c.target ? i : -1).filter(i => i >= 0);
+    if (wrong.length) { mini.hintIdx = wrong[0]; mini.hintUntil = performance.now() + 4200; sfxHint(); }
+  }
+}
+function onMiniWin() {
+  if (mini.type === 'mycelium') {
+    state.shards = Math.max(state.shards, 1); save();
+    addDiary('notes', 'vek1');
+    showReward({
+      icon: '⏳', title: 'Фрагмент Хронографа №1',
+      text: 'Первый осколок древних часов. Внутри что-то тикает — или это Тимоша? На нём гравировка: «…время растёт, как плющ».',
+    }, () => { fadeTo(() => enterLocation(2)); });
+  } else {
+    state.shards = Math.max(state.shards, 2); state.chapterDone = true; state.epUnlocked = 2; save();
+    showReward({
+      icon: '💠', title: 'Эхо Марка',
+      text: '«Не ищи меня. Ищи меня». В помехах — его улыбка. Марк жив и сам что-то удерживает. Новое в дневнике: записки Веха.',
+    }, () => {
+      addDiary('notes', 'vek2'); addDiary('notes', 'vek3');
+      showDialog(SCRIPTS.chapterEnd, () => showChapterEnd());
+    });
+  }
+}
+function showChapterEnd() {
+  current = 'end'; hideHUDs();
+  $('#end-text').textContent = `Собрано фрагментов Хронографа: ${state.shards} из 10. Пройдено локаций: 3. Найдено грибов в дневнике: ${state.diary.fungi.length}.`;
+  show($('#panel-end'));
+}
+
+// ── карта ──
+function gotoMap() {
+  current = 'map'; hideHUDs(); hide($('#dlg')); hide($('#reward')); hide($('#panel-end'));
+  current = 'map';
+  showOnly('#panel-map');
+  renderMap();
+}
+function renderMap() {
+  const wrap = $('#map-path');
+  wrap.innerHTML = EPISODES.map((name, i) => {
+    const ep = i + 1;
+    let cls = 'locked', dot = '🔒', status = 'Закрыто';
+    if (ep === 1) {
+      if (state.chapterDone) { cls = 'done'; dot = '✓'; status = 'Пройдено • 3 локации'; }
+      else { cls = 'active'; dot = '1'; status = state.started ? `В игре • локация ${state.loc + 1} из 3` : 'Доступно'; }
+    } else if (ep === 2 && state.epUnlocked >= 2) { cls = 'soon'; dot = '2'; status = 'Скоро • в полной версии'; }
+    const side = i % 2 === 0 ? 'left' : 'right';
+    return `<div class="map-node ${side} ${cls}" data-ep="${ep}">
+      <div class="map-dot ${cls}" data-ep="${ep}">${dot}</div>
+      <div class="map-info"><div class="map-ep">${ep}. ${name}</div><div class="map-status">${status}</div></div>
+    </div>`;
+  }).join('');
+}
+function mapNodeTap(ep) {
+  if (ep === 1) {
+    if (state.chapterDone) { toast('Глава 1 пройдена! Эпизод 2 — в полной версии 😉', 2600); return; }
+    if (state.started) { fadeTo(() => enterLocation(state.loc)); }
+    else newGame();
+  } else if (ep === 2 && state.epUnlocked >= 2) {
+    toast('Эпизод 2 «Полночный садовник» — в полной версии игры 🌿', 2600);
+  } else {
+    toast('Сначала пройди предыдущий разлом 🔒', 1800);
+  }
+}
+function mapPlay() {
+  if (!state.started) { newGame(); return; }
+  if (state.chapterDone) { toast('Глава 1 пройдена! Ждём тебя в полной версии 😉', 2200); return; }
+  fadeTo(() => enterLocation(state.loc));
+}
+
+// ── дневник ──
+let diaryTab = 'fungi';
+let diaryReturn = 'title';
+function openDiary(from) {
+  diaryReturn = from || current;
+  renderDiary();
+  show($('#panel-diary'));
+}
+function closeDiary() { hide($('#panel-diary')); if (current === 'title') gotoTitle(); else if (current === 'map') { /* карта под ним */ } }
+function renderDiary() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === diaryTab));
+  const body = $('#diary-body');
+  const list = DIARY[diaryTab] || [];
+  const have = state.diary[diaryTab] || [];
+  const cards = list.filter(e => have.includes(e.id)).map(e =>
+    `<div class="diary-card"><div class="diary-emoji">${e.emoji}</div><div><h4>${e.name}</h4><p>${e.desc}</p></div></div>`
+  );
+  if (!cards.length) {
+    const empty = { fungi: 'Пока пусто. Ищи светящиеся грибы и мхи в разломах — они сами попросятся в дневник.', epochs: 'Эпохи откроются, когда Ника шагнёт в разлом.', notes: 'Записки профессора Веха появятся по ходу приключения.' };
+    body.innerHTML = `<div class="diary-empty">${empty[diaryTab]}</div>`;
+  } else {
+    body.innerHTML = cards.join('');
+  }
+}
+
+// ════════════════════════════ РЕНДЕР КАДРОВ ════════════════════════════
+function drawCheckBadge(c, x, y) {
+  c.beginPath(); c.arc(x, y, 15, 0, TAU); c.fillStyle = '#FFFFFF'; c.fill();
+  c.strokeStyle = '#2E9E4F'; c.lineWidth = 3.5; c.stroke();
+  c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x - 1, y + 5); c.lineTo(x + 7, y - 5); c.strokeStyle = '#2E9E4F'; c.lineWidth = 3.5; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
+}
+
+function drawLoc(t) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(sceneCache, 0, 0);
+  const L = LOCATIONS[state.loc];
+  // пульс телефона в подвале
+  if (state.loc === 0 && !isFound('phone')) {
+    const p = 0.5 + 0.5 * Math.sin(t / 280);
+    glowC(ctx, 448, 792, 34 + 8 * p, `rgba(127,232,255,${0.25 + 0.25 * p})`, 'rgba(127,232,255,0)');
+  }
+  // подсказка
+  if (fx.hintItem && t < fx.hintUntil) {
+    const it = L.items.find(i => i.id === fx.hintItem);
+    if (it) {
+      const p = 0.5 + 0.5 * Math.sin(t / 170);
+      ctx.save();
+      ctx.strokeStyle = `rgba(255,209,102,${0.6 + 0.4 * p})`;
+      ctx.lineWidth = 5.5; ctx.setLineDash([11, 8]); ctx.lineDashOffset = -t / 28;
+      ctx.beginPath(); ctx.arc(it.x, it.y, it.r + 8 + p * 7, 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+  }
+  // галочки найденных
+  for (const it of L.items) if (isFound(it.id)) drawCheckBadge(ctx, it.x + 17, it.y - 17);
+  // искры
+  fx.sparkles = fx.sparkles.filter(s => t - s.t0 < 700);
+  for (const s of fx.sparkles) {
+    const k = (t - s.t0) / 700;
+    glowC(ctx, s.x, s.y, 46 * (0.4 + k), `rgba(255,240,180,${(1 - k) * 0.8})`, 'rgba(255,240,180,0)');
+    for (let i = 0; i < 8; i++) {
+      const a = i * TAU / 8 + s.t0;
+      circC(ctx, s.x + Math.cos(a) * 46 * k, s.y + Math.sin(a) * 46 * k, 3.2 * (1 - k), 'rgba(255,246,205,0.95)');
+    }
+  }
+  // лёгкие пылинки/споры
+  const rnd = rs(11);
+  for (let i = 0; i < 16; i++) {
+    const bx = rnd() * W, by = 90 + rnd() * 700, sp = 0.2 + rnd() * 0.5, ph = rnd() * TAU;
+    const x = bx + Math.sin(t / 2400 + ph) * 22, y = by + Math.cos(t / 1800 + ph) * 14;
+    const alpha = 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(t / 900 + ph));
+    circC(ctx, x, y, 1.6 + rnd() * 1.6, `rgba(255,244,210,${alpha})`);
+  }
+}
+
+function drawMini(t) {
+  ctx.clearRect(0, 0, W, H);
+  if (!mini) return;
+  if (mini.type === 'mycelium') drawMycelium(t); else drawCaps(t);
+}
+
+function drawMycelium(t) {
+  // фон
+  ctx.fillStyle = linC(ctx, 0, 0, 0, H, [[0, '#0C3530'], [0.5, '#12473D'], [1, '#0A2A25']]);
+  ctx.fillRect(0, 0, W, H);
+  glowC(ctx, 270, 250, 260, 'rgba(255,190,120,0.28)', 'rgba(255,190,120,0)');
+  glowC(ctx, 270, 840, 200, 'rgba(96,232,214,0.22)', 'rgba(96,232,214,0)');
+  // земля
+  ellC(ctx, 270, 880, 360, 90, 0, '#0E3A33');
+  ellC(ctx, 240, 870, 220, 58, 0, '#154A40');
+  // фоновые споры
+  const rnd = rs(33);
+  for (let i = 0; i < 26; i++) { const x = rnd() * W, y = 100 + rnd() * 760, s = 1.4 + rnd() * 2; glowC(ctx, x, y, s * 5, 'rgba(170,255,242,0.5)', 'rgba(170,255,242,0)'); circC(ctx, x, y, s * 0.6, 'rgba(255,255,255,0.85)'); }
+  // связи (пунктир)
+  for (const [p, q] of MYC_EDGES) {
+    const a = MYC_NODES[p], b = MYC_NODES[q];
+    ctx.save(); ctx.setLineDash([4, 10]); ctx.strokeStyle = 'rgba(160,230,215,0.22)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore();
+  }
+  // проложенная нить
+  if (mini.path.length > 1) {
+    for (const [w, col] of [[16, 'rgba(96,232,214,0.35)'], [7, 'rgba(190,255,246,0.95)']]) {
+      ctx.beginPath();
+      mini.path.forEach((id, i) => { const n = MYC_NODES[id]; if (i === 0) ctx.moveTo(n.x, n.y); else ctx.lineTo(n.x, n.y); });
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+    // бегущие искорки по нити
+    for (let i = 0; i < mini.path.length - 1; i++) {
+      const a = MYC_NODES[mini.path[i]], b = MYC_NODES[mini.path[i + 1]];
+      const k = (t / 700 + i * 0.3) % 1;
+      const px = a.x + (b.x - a.x) * k, py = a.y + (b.y - a.y) * k;
+      glowC(ctx, px, py, 16, 'rgba(230,255,250,0.9)', 'rgba(230,255,250,0)');
+      circC(ctx, px, py, 3.2, '#FFFFFF');
+    }
+  }
+  const curNeighbors = mycNeighbors(mini.cur);
+  // узлы
+  for (const id of Object.keys(MYC_NODES)) {
+    const n = MYC_NODES[id];
+    const isCur = id === mini.cur, isNext = curNeighbors.includes(id) && !n.alive;
+    const flashing = mini.flash && mini.flash.id === id && (t - mini.flash.t0 < 500);
+    const jx = flashing ? Math.sin((t - mini.flash.t0) / 22) * 5 : 0;
+    if (n.heart) {
+      const p = 0.5 + 0.5 * Math.sin(t / 400);
+      glowC(ctx, n.x, n.y, 96 + p * 16, 'rgba(255,170,190,0.55)', 'rgba(255,170,190,0)');
+      // сердце
+      ctx.save(); ctx.translate(n.x + jx, n.y + 4);
+      const s = 1 + p * 0.06 + (mini.won ? 0.25 : 0); ctx.scale(s, s);
+      ctx.beginPath();
+      ctx.moveTo(0, 22); ctx.bezierCurveTo(-30, -2, -22, -26, 0, -10); ctx.bezierCurveTo(22, -26, 30, -2, 0, 22);
+      ctx.fillStyle = linC(ctx, 0, -26, 0, 24, [[0, '#FFE3EA'], [0.5, '#FF8FA8'], [1, '#E0476A']]); ctx.fill();
+      ctx.strokeStyle = '#A82C4C'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.restore();
+      circC(ctx, n.x - 10, n.y - 8, 4.5, 'rgba(255,255,255,0.8)');
+      continue;
+    }
+    if (n.alive) {
+      const p = 0.5 + 0.5 * Math.sin(t / 300 + (id.charCodeAt(0) % 5));
+      glowC(ctx, n.x + jx, n.y, 52 + p * 10, 'rgba(110,245,225,0.55)', 'rgba(110,245,225,0)');
+      circC(ctx, n.x + jx, n.y, 22, radC(ctx, n.x - 6 + jx, n.y - 7, 2, 24, [[0, '#F2FFFC'], [0.5, '#7DF0DC'], [1, '#1FA99A']]), '#0F7A6E', 3.5);
+      circC(ctx, n.x - 6 + jx, n.y - 7, 5, 'rgba(255,255,255,0.85)');
+      // усики-корешки
+      for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + 0.4; lineC(ctx, n.x + Math.cos(a) * 24 + jx, n.y + Math.sin(a) * 24, n.x + Math.cos(a) * 33 + jx, n.y + Math.sin(a) * 33, 'rgba(140,230,215,0.5)', 2.5); }
+    } else {
+      circC(ctx, n.x + jx, n.y, 18, '#4A3B2A', '#2C2116', 3.5);
+      lineC(ctx, n.x - 8 + jx, n.y - 4, n.x + 2 + jx, n.y + 4, '#2C2116', 2.5);
+      lineC(ctx, n.x + 8 + jx, n.y - 4, n.x - 2 + jx, n.y + 4, '#2C2116', 2.5);
+    }
+  }
+  // подсказка
+  if (t < mini.hintUntil) {
+    for (const id of curNeighbors) {
+      const n = MYC_NODES[id]; if (!n.alive) continue;
+      const p = 0.5 + 0.5 * Math.sin(t / 170);
+      ctx.save(); ctx.strokeStyle = `rgba(255,209,102,${0.6 + 0.4 * p})`; ctx.lineWidth = 5; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t / 28;
+      ctx.beginPath(); ctx.arc(n.x, n.y, 30 + p * 6, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+  }
+  // подписи
+  ctx.fillStyle = 'rgba(255,240,200,0.85)'; ctx.font = '700 16px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🌱 росток', 270, 886);
+  // стартовая подсказка-стрелка в начале
+  if (mini.path.length === 1) {
+    const p = 0.5 + 0.5 * Math.sin(t / 260);
+    glowC(ctx, 270, 780, 26 + p * 8, 'rgba(255,230,150,0.35)', 'rgba(255,230,150,0)');
+  }
+}
+
+function drawCaps(t) {
+  // фон
+  ctx.fillStyle = linC(ctx, 0, 0, 0, H, [[0, '#0D3833'], [0.55, '#155648'], [1, '#0C332C']]);
+  ctx.fillRect(0, 0, W, H);
+  glowC(ctx, 270, 300, 320, 'rgba(96,232,214,0.22)', 'rgba(96,232,214,0)');
+  ellC(ctx, 270, 880, 380, 100, 0, '#14473B');
+  ellC(ctx, 170, 850, 220, 50, 0, '#1E6B52');
+  ellC(ctx, 420, 880, 200, 46, 0, '#103B32');
+  const rnd = rs(91);
+  for (let i = 0; i < 24; i++) { const x = rnd() * W, y = 100 + rnd() * 700, s = 1.3 + rnd() * 2; glowC(ctx, x, y, s * 5, 'rgba(170,255,242,0.45)', 'rgba(170,255,242,0)'); circC(ctx, x, y, s * 0.6, 'rgba(255,255,255,0.85)'); }
+
+  mini.caps.forEach((m, i) => {
+    // анимация угла
+    const target = m.rot * 90;
+    let diff = ((target - m.angle + 540) % 360) - 180;
+    m.angle += diff * 0.22;
+    if (m.glow > 0) m.glow = Math.max(0, m.glow - 0.04);
+    const cx = m.x, cy = m.y - 62;
+    glowC(ctx, cx, cy - 14, 108 + m.glow * 30, `rgba(120,240,220,${0.26 + m.glow * 0.3})`, 'rgba(120,240,220,0)');
+    // ножка
+    ctx.beginPath();
+    ctx.moveTo(cx - 22, cy + 6); ctx.quadraticCurveTo(cx - 30, m.y - 26, cx - 36, m.y); ctx.lineTo(cx + 36, m.y); ctx.quadraticCurveTo(cx + 30, m.y - 26, cx + 22, cy + 6); ctx.closePath();
+    ctx.fillStyle = linC(ctx, cx - 36, 0, cx + 36, 0, [[0, '#FFF8E6'], [0.5, '#F2E2BE'], [1, '#CDB68A']]); ctx.fill();
+    ctx.strokeStyle = '#A98A58'; ctx.lineWidth = 3.5; ctx.stroke();
+    // юбочка
+    ellC(ctx, cx, cy + 14, 30, 9, 0, 'rgba(255,255,255,0.6)');
+    // шляпка (вращается)
+    ctx.save();
+    ctx.translate(cx, cy - 12);
+    ctx.rotate(m.angle * Math.PI / 180);
+    const [light, deep, spot] = m.col;
+    ctx.beginPath();
+    ctx.moveTo(-52, 12); ctx.bezierCurveTo(-56, -48, 56, -48, 52, 12); ctx.quadraticCurveTo(0, 26, -52, 12); ctx.closePath();
+    ctx.fillStyle = radC(ctx, -14, -22, 4, 66, [[0, spot], [0.45, light], [1, deep]]); ctx.fill();
+    ctx.strokeStyle = 'rgba(40,30,20,0.55)'; ctx.lineWidth = 4; ctx.stroke();
+    // пятнышки
+    ellC(ctx, -24, -12, 7, 5, -0.3, 'rgba(255,255,255,0.8)');
+    ellC(ctx, 18, -18, 8, 6, 0.3, 'rgba(255,255,255,0.8)');
+    ellC(ctx, 32, -2, 5, 4, 0, 'rgba(255,255,255,0.65)');
+    ellC(ctx, -2, -26, 6, 4.5, 0, 'rgba(255,255,255,0.75)');
+    // светящаяся горошина на краю шляпки
+    glowC(ctx, 0, -34, 22, 'rgba(255,250,200,0.9)', 'rgba(255,250,200,0)');
+    circC(ctx, 0, -34, 8, '#FFFBE0', '#8A6A20', 3);
+    circC(ctx, 0, -34, 3.5, '#FFE066');
+    ctx.restore();
+    // золотая стрелка-цель
+    const ta = m.target * Math.PI / 2;
+    const tx = cx + Math.sin(ta) * 74, ty = cy - 12 - Math.cos(ta) * 74;
+    ctx.save();
+    ctx.translate(tx, ty); ctx.rotate(ta);
+    const matched = m.rot === m.target;
+    if (matched) glowC(ctx, 0, 0, 22, 'rgba(160,255,190,0.8)', 'rgba(160,255,190,0)');
+    polyC(ctx, [[0, -13], [10, 3], [4, 3], [4, 12], [-4, 12], [-4, 3], [-10, 3]], matched ? '#9CF5B4' : '#FFD166', matched ? '#1D6B34' : '#8A5A10', 3);
+    ctx.restore();
+    // подсказка
+    if (t < mini.hintUntil && mini.hintIdx === i) {
+      const p = 0.5 + 0.5 * Math.sin(t / 170);
+      ctx.save(); ctx.strokeStyle = `rgba(255,209,102,${0.6 + 0.4 * p})`; ctx.lineWidth = 5; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t / 28;
+      ctx.beginPath(); ctx.arc(cx, cy - 12, 66 + p * 6, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+  });
+  ctx.fillStyle = 'rgba(255,240,200,0.8)'; ctx.font = '700 16px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Совпало: ' + mini.caps.filter(c => c.rot === c.target).length + ' из ' + mini.caps.length, 270, 940);
+}
+
+let lastT = 0;
+function frame(t) {
+  if (current === 'loc') drawLoc(t);
+  else if (current === 'mini') drawMini(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ════════════════════════════ ВВОД ════════════════════════════
+cv.addEventListener('pointerdown', (e) => {
+  const r = cv.getBoundingClientRect();
+  const x = (e.clientX - r.left) * W / r.width;
+  const y = (e.clientY - r.top) * H / r.height;
+  if (current === 'loc' && !dlg && !$('#reward').classList.contains('hidden')) return;
+  if (current === 'loc' && state.stage !== 'done') {
+    const L = LOCATIONS[state.loc];
+    let hit = null, best = 1e9;
+    for (const it of L.items) { const d = Math.hypot(x - it.x, y - it.y); if (d <= it.r && d < best) { best = d; hit = it; } }
+    if (hit) { if (!isFound(hit.id)) findItem(hit); }
+    else { beep(180, 0.05, 'sine', 0.03); }
+  } else if (current === 'mini') {
+    miniPointer(x, y);
+  }
+});
+
+// кнопки
+$('#btn-play').addEventListener('click', () => { if (hasSave()) { /* новая игра */ } newGame(); });
+$('#btn-continue').addEventListener('click', () => {
+  const s = loadSave(); if (!s) { newGame(); return; }
+  state = Object.assign(freshState(), s);
+  state.diary = Object.assign({ fungi: [], epochs: [], notes: [] }, s.diary || {});
+  state.found = Object.assign({ archive: [], greenhouse: [], forest: [] }, s.found || {});
+  sfxStep();
+  if (state.chapterDone) gotoMap(); else fadeTo(() => enterLocation(state.loc));
+});
+$('#btn-title-diary').addEventListener('click', () => { openDiary('title'); });
+$('#btn-intro-next').addEventListener('click', introNext);
+$('#btn-dlg-next').addEventListener('click', dialogNext);
+$('#btn-reward-next').addEventListener('click', () => {
+  const cb = rewardCb; rewardCb = null;
+  hide($('#reward'));
+  sfxStep();
+  if (cb) cb();
+});
+$('#btn-loc-hint').addEventListener('click', locHint);
+$('#btn-loc-map').addEventListener('click', () => { sfxStep(); gotoMap(); });
+$('#btn-loc-diary').addEventListener('click', () => { sfxStep(); openDiary('loc'); });
+$('#btn-mini-hint').addEventListener('click', miniHint);
+$('#btn-mini-map').addEventListener('click', () => { sfxStep(); mini = null; gotoMap(); });
+$('#btn-map-home').addEventListener('click', () => { sfxStep(); gotoTitle(); });
+$('#btn-map-diary').addEventListener('click', () => { sfxStep(); openDiary('map'); });
+$('#btn-map-play').addEventListener('click', mapPlay);
+$('#map-path').addEventListener('click', (e) => {
+  const el = e.target.closest('[data-ep]'); if (!el) return;
+  sfxStep(); mapNodeTap(parseInt(el.dataset.ep, 10));
+});
+$('#btn-diary-close').addEventListener('click', () => { sfxStep(); closeDiary(); });
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { diaryTab = t.dataset.tab; sfxStep(); renderDiary(); }));
+$('#btn-end-map').addEventListener('click', () => { sfxStep(); gotoMap(); });
+$('#btn-end-diary').addEventListener('click', () => { sfxStep(); diaryTab = 'fungi'; openDiary('end'); });
+$('#panel-end').addEventListener('click', (e) => { if (e.target.id === 'panel-end') { gotoMap(); } });
+
+// ════════════════════════════ ТЕСТОВЫЙ API ════════════════════════════
+function clientOfStage(x, y) {
+  const r = stage.getBoundingClientRect();
+  return { x: r.left + x * r.width / W, y: r.top + y * r.height / H };
+}
+window.__game = {
+  screen: () => current,
+  state: () => JSON.parse(JSON.stringify(state)),
+  locs: () => LOCATIONS.map(l => ({ id: l.id, items: l.items.map(i => ({ id: i.id, name: i.name, x: i.x, y: i.y, r: i.r })) })),
+  itemClientPos: (itemId) => {
+    const it = LOCATIONS[state.loc].items.find(i => i.id === itemId);
+    return clientOfStage(it.x, it.y);
+  },
+  myceliumNodes: () => Object.fromEntries(Object.entries(MYC_NODES).map(([k, v]) => [k, { x: v.x, y: v.y, alive: v.alive }])),
+  myceliumState: () => mini && mini.type === 'mycelium' ? { cur: mini.cur, path: [...mini.path], won: mini.won } : null,
+  myceliumClientPos: (id) => clientOfStage(MYC_NODES[id].x, MYC_NODES[id].y),
+  capsState: () => mini && mini.type === 'caps' ? mini.caps.map(c => ({ rot: c.rot, target: c.target })) : null,
+  capsClientPos: (i) => clientOfStage(mini.caps[i].x, mini.caps[i].y - 62),
+  elemClientPos: (sel) => {
+    const el = document.querySelector(sel); if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  },
+  dialogVisible: () => !$('#dlg').classList.contains('hidden'),
+  rewardVisible: () => !$('#reward').classList.contains('hidden'),
+  visible: (sel) => { const el = document.querySelector(sel); return !!el && !el.classList.contains('hidden'); },
+};
+
+// офлайн-кэш (service worker работает по http(s), при открытии файла просто пропускаем)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// старт
+gotoTitle();
+})();
+</script>
+</body>
+</html>
