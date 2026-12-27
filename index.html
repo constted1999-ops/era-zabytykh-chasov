@@ -428,6 +428,7 @@ function fadeTo(fn) {
 function drawItem(c, id, x, y) {
   c.save();
   c.translate(x, y);
+  if (EXTRA_ART[id]) { EXTRA_ART[id](c); c.restore(); return; }
   switch (id) {
     case 'labels': {
       rrC(c, -27, -26, 54, 46, 6, '#F2D7B0', '#8A6A40', 3);
@@ -1233,12 +1234,1640 @@ function drawProp(c, kind, x, y, s, rot, pal) {
       rrC(c, -8, -6, 16, 16, 4, cl, b, 2); c.beginPath(); c.arc(9, 2, 5, -1.3, 1.3); c.strokeStyle = b; c.lineWidth = 2.5; c.stroke();
       break;
     }
+    // ── предметы-двойники: похожи на цели, но это обманки ──
+    case 'keyOld': {
+      c.rotate(0.4);
+      c.strokeStyle = b; c.lineWidth = 7; c.beginPath(); c.arc(0, -12, 8, 0, TAU); c.stroke();
+      c.strokeStyle = a; c.lineWidth = 4; c.beginPath(); c.arc(0, -12, 8, 0, TAU); c.stroke();
+      lineC(c, 0, -4, 0, 22, b, 7); lineC(c, 0, -4, 0, 22, a, 4);
+      rrC(c, 0, 2, 8, 4, 1.5, a, b, 1.8); rrC(c, 0, 10, 7, 4, 1.5, a, b, 1.8); rrC(c, 0, 17, 6, 4, 1.5, a, b, 1.8);
+      break;
+    }
+    case 'ringOld': {
+      c.beginPath(); c.ellipse(0, 2, 16, 14, 0, 0, TAU); c.strokeStyle = b; c.lineWidth = 8; c.stroke();
+      c.beginPath(); c.ellipse(0, 2, 16, 14, 0, 0, TAU); c.strokeStyle = a; c.lineWidth = 4.4; c.stroke();
+      circC(c, 0, -13, 4.4, cl, b, 2);
+      break;
+    }
+    case 'watchOld': {
+      circC(c, 0, -22, 4.6, null, b, 3.2);
+      c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(-16, -30, -18, -18); c.strokeStyle = b; c.lineWidth = 2.4; c.stroke();
+      circC(c, 0, 2, 22, a, b, 3.6);
+      circC(c, 0, 2, 16, cl, b, 2.4);
+      lineC(c, 0, 2, 0, -9, b, 2.8); lineC(c, 0, 2, 8, 6, b, 2.8); circC(c, 0, 2, 2.4, b);
+      c.beginPath(); c.moveTo(-10, -8); c.lineTo(-2, 2); c.lineTo(-8, 10); c.strokeStyle = b; c.lineWidth = 1.8; c.stroke();
+      break;
+    }
+    case 'bellOld': {
+      c.beginPath(); c.arc(0, -20, 5, 0, TAU); c.strokeStyle = b; c.lineWidth = 3.4; c.stroke();
+      c.beginPath(); c.moveTo(-18, 16); c.quadraticCurveTo(-18, -22, 0, -22); c.quadraticCurveTo(18, -22, 18, 16); c.closePath();
+      c.fillStyle = a; c.fill(); c.strokeStyle = b; c.lineWidth = 3; c.stroke();
+      rrC(c, -21, 14, 42, 7, 3, a, b, 2.6);
+      circC(c, 0, 25, 4.4, cl, b, 2);
+      c.beginPath(); c.moveTo(4, -6); c.lineTo(10, 2); c.lineTo(5, 8); c.lineTo(11, 14); c.strokeStyle = b; c.lineWidth = 2; c.stroke();
+      break;
+    }
+    case 'featherOld': {
+      c.rotate(-0.5);
+      ellC(c, 0, 0, 22, 8, 0, a, b, 2.6);
+      ellC(c, 6, -2, 11, 3.4, 0.15, cl + 'AA');
+      lineC(c, -26, 4, 26, -4, cl, 2.4);
+      lineC(c, -10, 0, -4, -6, b, 1.4); lineC(c, 2, 0, 8, -6, b, 1.4); lineC(c, 10, -1, 15, -6, b, 1.4);
+      break;
+    }
+    case 'orbOld': {
+      circC(c, 0, 0, 18, cl + 'AA', b, 3);
+      ellC(c, -6, -6, 5, 3, -0.5, a + 'AA');
+      circC(c, 6, 6, 3, a + '99');
+      break;
+    }
+    case 'envelopeOld': {
+      c.rotate(0.12);
+      rrC(c, -22, -14, 44, 28, 3, cl, b, 2.6);
+      c.beginPath(); c.moveTo(-22, -14); c.lineTo(0, 3); c.lineTo(22, -14); c.strokeStyle = b; c.lineWidth = 2.2; c.stroke();
+      circC(c, 0, 2, 4.4, a, b, 1.8);
+      break;
+    }
+    case 'hourglassOld': {
+      c.rotate(-0.15);
+      rrC(c, -14, -22, 28, 6, 2.4, a, b, 2.4); rrC(c, -14, 16, 28, 6, 2.4, a, b, 2.4);
+      polyC(c, [[-9, -16], [9, -16], [1, 0], [9, 16], [-9, 16], [-1, 0]], cl + '99', b, 2.4);
+      polyC(c, [[-5, -10], [5, -10], [0, -1]], a); polyC(c, [[-6, 15], [6, 15], [0, 6]], a);
+      c.beginPath(); c.moveTo(2, -6); c.lineTo(-3, 4); c.lineTo(2, 10); c.strokeStyle = b; c.lineWidth = 1.4; c.stroke();
+      break;
+    }
+    case 'maskOld': {
+      c.beginPath(); c.moveTo(-20, -10); c.quadraticCurveTo(-21, 12, -7, 17); c.quadraticCurveTo(0, 10, 7, 17); c.quadraticCurveTo(21, 12, 20, -10); c.quadraticCurveTo(10, -20, 0, -13); c.quadraticCurveTo(-10, -20, -20, -10); c.closePath();
+      c.fillStyle = a; c.fill(); c.strokeStyle = b; c.lineWidth = 2.6; c.stroke();
+      ellC(c, -8, -3, 5, 3, 0.1, b); ellC(c, 8, -3, 5, 3, -0.1, b);
+      break;
+    }
+    case 'crownOld': {
+      polyC(c, [[-18, 12], [-22, -10], [-10, 0], [0, -18], [10, 0], [22, -10], [18, 12]], a, b, 2.8);
+      rrC(c, -19, 10, 38, 8, 3, a, b, 2.4);
+      circC(c, -18, -11, 3, cl, b, 1.6); circC(c, 0, -19, 3.4, cl, b, 1.6); circC(c, 18, -11, 3, cl, b, 1.6);
+      break;
+    }
     default: {
       circC(c, 0, 0, 10, a, b, 2);
     }
   }
   c.restore();
 }
+
+
+// ═══════════════ 12_art_extra.js ═══════════════
+// ════════════════════════════ ДОПОЛНИТЕЛЬНЫЕ ПРЕДМЕТЫ ПОИСКА: РАСТЕНИЯ, ГРИБЫ, КРИСТАЛЛЫ ════════════════════════════
+// EXTRA_ART[id](c) рисует предмет вокруг (0,0), размер ~±30 px. Вызывается из drawItem() (10_art_items.js).
+const EXTRA_ART = {};
+const exReg = (id, fn) => { EXTRA_ART[id] = fn; };
+
+function exStem(c, x0, y0, x1, y1, bend, col, w) {
+  c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2 + (bend || 0), (y0 + y1) / 2, x1, y1);
+  c.strokeStyle = col || '#3E7A3A'; c.lineWidth = w || 4; c.lineCap = 'round'; c.stroke();
+}
+function exLeaf(c, x, y, len, w, rot, col, col2) {
+  c.save(); c.translate(x, y); c.rotate(rot || 0);
+  ellC(c, 0, 0, len, w, 0, col, col2 || 'rgba(0,0,0,0.35)', 1.8);
+  lineC(c, -len + 2, 0, len - 2, 0, col2 || 'rgba(0,0,0,0.3)', 1.5);
+  c.restore();
+}
+
+// ── цветы ──
+function exPetal(id, o) {
+  exReg(id, (c) => {
+    c.save(); c.rotate(o.tilt || 0);
+    const cy = o.cy ?? -4;
+    exStem(c, 0, 27, 0, cy + 6, o.bend ?? 4, o.stemCol || '#3E7A3A', 4);
+    exLeaf(c, -10, 17, 10, 4.4, -0.5, o.leaf || '#4E8A3E');
+    exLeaf(c, 10, 22, 10, 4.4, 0.5, o.leaf2 || o.leaf || '#5E9B45');
+    const R = o.R ?? 14, pw = o.pw ?? 5.5, n = o.n ?? 8;
+    for (let i = 0; i < n; i++) {
+      c.save(); c.translate(0, cy); c.rotate(i * TAU / n + (o.a0 || 0));
+      ellC(c, 0, -R * 0.72, pw, R * 0.72, 0, o.col, o.col2 || 'rgba(0,0,0,0.35)', 2.2);
+      if (o.vein) lineC(c, 0, -R * 0.3, 0, -R * 1.2, o.vein, 1.5);
+      c.restore();
+    }
+    circC(c, 0, cy, o.cr ?? 5, o.center || '#F2C14E', 'rgba(0,0,0,0.35)', 2);
+    if (o.stamen) { lineC(c, 0, cy, 9, cy - 15, o.center || '#F2C14E', 2.6); circC(c, 9, cy - 15, 3, '#FFE06A', '#B8860E', 1.5); }
+    c.restore();
+  });
+}
+exPetal('daisyWhite',    { col: '#FFFFFF', col2: '#B8C4D0', center: '#F2C14E', n: 12, R: 13, pw: 4.2, cr: 5, cy: -4 });
+exPetal('sunflower',     { col: '#F2C230', col2: '#B8860E', center: '#5E3A16', n: 16, R: 15, pw: 4.6, cr: 8, cy: -6, leaf: '#4E8A3E' });
+exPetal('camellia',      { col: '#E85A6A', col2: '#8A2434', center: '#FFD166', n: 6, R: 15, pw: 8.5, cr: 5, cy: -5 });
+exPetal('violetPurple',  { col: '#7A4EC0', col2: '#3E2070', center: '#F2C14E', n: 5, R: 13, pw: 8.5, cr: 3.6, cy: -4, a0: 0.3 });
+exPetal('chrysanthemum', { col: '#F29A3A', col2: '#A85A12', center: '#F2C14E', n: 14, R: 14, pw: 3.4, cr: 4.5, cy: -5 });
+exPetal('peonyPink',     { col: '#F27AA8', col2: '#B03A6A', center: '#FFE06A', n: 8, R: 15, pw: 8.5, cr: 4.5, cy: -5, a0: 0.2 });
+exPetal('aster',         { col: '#9A7AE0', col2: '#4E3A9A', center: '#F2C14E', n: 16, R: 14, pw: 3.4, cr: 4, cy: -5 });
+exPetal('cornflower',    { col: '#4E7AE0', col2: '#223E8A', center: '#2E3A7A', n: 8, R: 14, pw: 5, cr: 4, cy: -5, leaf: '#5E8A6A', stemCol: '#4E8A6A' });
+
+function exRose(id, o) {
+  exReg(id, (c) => {
+    c.save(); c.rotate(o.tilt ?? -0.1);
+    exStem(c, 0, 28, 0, 6, 4, '#3E7A3A', 4.5);
+    exLeaf(c, -11, 18, 12, 5, -0.55, '#3E7A3A');
+    exLeaf(c, 11, 23, 12, 5, 0.55, '#4E8A3E');
+    const cy = -6;
+    if (o.glow) glowC(c, 0, cy, 44, o.glow, 'rgba(0,0,0,0)');
+    circC(c, 0, cy, 20, o.col, o.dark, 3);
+    for (let i = 0; i < 5; i++) { const a = i * 1.26; ellC(c, Math.cos(a) * 9, cy + Math.sin(a) * 8, 11, 7, a + 0.9, i % 2 ? o.col2 : o.col3 || o.col2, o.dark, 1.8); }
+    c.beginPath(); c.arc(0, cy, 9, 0.3, 4.2); c.strokeStyle = o.hi; c.lineWidth = 3; c.stroke();
+    c.beginPath(); c.arc(1, cy, 4, 0.6, 4.6); c.strokeStyle = o.dark; c.lineWidth = 2.2; c.stroke();
+    c.restore();
+  });
+}
+exRose('roseRed',   { col: '#D9303E', col2: '#8A1626', col3: '#E85A66', hi: '#FF9AA4', dark: '#6E1020' });
+exRose('roseCream', { col: '#F6E3C0', col2: '#C9A874', col3: '#FFF3DC', hi: '#FFFFFF', dark: '#A9854E' });
+exRose('dawnRose',  { col: '#FFB347', col2: '#D9762E', col3: '#FFD98A', hi: '#FFF2C8', dark: '#A84E1A', glow: 'rgba(255,200,110,0.6)' });
+
+exReg('tulipYellow', (c) => {
+  c.save(); c.rotate(-0.12);
+  exStem(c, 0, 26, 0, 2, 4, '#3E7A3A', 4.5);
+  exLeaf(c, -11, 16, 13, 4, -1.05, '#4E8A3E');
+  exLeaf(c, 11, 18, 13, 4, 1.05, '#5E9B45');
+  c.beginPath(); c.moveTo(-13, -22); c.quadraticCurveTo(-14, 6, 0, 8); c.quadraticCurveTo(14, 6, 13, -22); c.quadraticCurveTo(6, -10, 0, -18); c.quadraticCurveTo(-6, -10, -13, -22); c.closePath();
+  c.fillStyle = '#F2C230'; c.fill(); c.strokeStyle = '#B8860E'; c.lineWidth = 3; c.stroke();
+  c.beginPath(); c.moveTo(-4, -20); c.quadraticCurveTo(-3, 0, 0, 7); c.quadraticCurveTo(3, 0, 4, -20); c.fillStyle = '#F7DA6A'; c.fill();
+  c.restore();
+});
+
+exReg('snowdrop', (c) => {
+  exStem(c, -4, 28, 2, -14, -10, '#4E8A5A', 3.6);
+  exLeaf(c, -14, 22, 16, 3, -1.15, '#5E9B6A');
+  exLeaf(c, 14, 18, 16, 3, -0.45, '#4E8A5A');
+  [[3, -12, 0.5], [15, -2, 1.05], [-7, -4, 0.15]].forEach(([bx, by, a]) => {
+    c.save(); c.translate(bx, by); c.rotate(a);
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-9, 3, -8, 13); c.quadraticCurveTo(-3, 9, 0, 14); c.quadraticCurveTo(3, 9, 8, 13); c.quadraticCurveTo(9, 3, 0, 0); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#8FA8B8'; c.lineWidth = 2.2; c.stroke();
+    ellC(c, 0, 13, 3.4, 2.4, 0, '#7FB86A');
+    c.restore();
+  });
+});
+
+exReg('orchidPurple', (c) => {
+  exStem(c, 0, 28, 2, -4, 8, '#4E8A5A', 4);
+  exLeaf(c, -10, 22, 12, 4.5, -0.9, '#3E7A4A'); exLeaf(c, 12, 24, 12, 4.5, 0.7, '#4E8A5A');
+  c.save(); c.translate(2, -8);
+  ellC(c, 0, -15, 7, 13, 0, '#B06AE0', '#5E2A8A', 2.4);
+  ellC(c, -15, 0, 13, 7, -0.3, '#C48AF0', '#5E2A8A', 2.4);
+  ellC(c, 15, 0, 13, 7, 0.3, '#C48AF0', '#5E2A8A', 2.4);
+  ellC(c, 0, 4, 8, 10, 0, '#F2D24A', '#8A5E16', 2.2);
+  circC(c, 0, 4, 3.4, '#B0306A');
+  c.restore();
+});
+
+exReg('lilyWhite', (c) => {
+  exStem(c, 0, 28, 0, 2, 3, '#3E7A3A', 4);
+  exLeaf(c, -11, 18, 13, 3.6, -0.7, '#4E8A3E'); exLeaf(c, 11, 22, 13, 3.6, 0.7, '#5E9B45');
+  for (let i = 0; i < 6; i++) {
+    c.save(); c.translate(0, -4); c.rotate(i * TAU / 6 + 0.5);
+    polyC(c, [[0, 0], [7, -11], [0, -23], [-7, -11]], i % 2 ? '#FFFFFF' : '#FFF4EC', '#C9A4A0', 2.2);
+    lineC(c, 0, -3, 0, -19, '#F2C0B0', 1.6);
+    c.restore();
+  }
+  for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + 0.3; const dx = Math.cos(a) * 11, dy = Math.sin(a) * 11; lineC(c, 0, -4, dx, -4 + dy, '#E8A33D', 2.2); circC(c, dx, -4 + dy, 2.6, '#A85A12'); }
+});
+
+exReg('glowLotus', (c) => {
+  glowC(c, 0, -6, 46, 'rgba(255,170,210,0.55)', 'rgba(255,170,210,0)');
+  ellC(c, 0, 22, 26, 7, 0, '#3E8A6A', '#1E5A46', 2.5);
+  for (let i = 0; i < 8; i++) { c.save(); c.translate(0, 4); c.rotate((i - 3.5) * 0.36); polyC(c, [[-6, 0], [0, -28], [6, 0]], i % 2 ? '#FFD0E4' : '#FFF0F8', '#D06A9A', 2.2); c.restore(); }
+  for (let i = 0; i < 5; i++) { c.save(); c.translate(0, 4); c.rotate((i - 2) * 0.4); polyC(c, [[-5, 0], [0, -17], [5, 0]], '#FFE06A', '#C98A3A', 1.8); c.restore(); }
+  circC(c, 0, 6, 4, '#FFD166', '#B8860E', 2);
+});
+
+exReg('hyacinth', (c) => {
+  exStem(c, 0, 28, 0, 4, 3, '#4E8A5A', 4);
+  exLeaf(c, -10, 20, 16, 3.6, -1.15, '#4E8A5A'); exLeaf(c, 11, 22, 16, 3.6, 1.15, '#3E7A4A');
+  for (let i = 0; i < 12; i++) { const yy = -26 + i * 2.5, wd = 12 - i * 0.55, xx = Math.sin(i * 2.1) * wd * 0.55; ellC(c, xx, yy + 12, 5.2, 4.4, 0.4, i % 2 ? '#6A8AE8' : '#8AA8F5', '#2E4A9A', 1.8); }
+  circC(c, 0, -28, 3.6, '#8AA8F5', '#2E4A9A', 1.6);
+});
+
+exReg('lavender', (c) => {
+  for (let s = 0; s < 3; s++) {
+    const dx = (s - 1) * 10, top = -28 + Math.abs(s - 1) * 6;
+    exStem(c, dx * 0.4, 28, dx, top, dx * -0.3, '#5E8A6A', 2.8);
+    for (let i = 0; i < 6; i++) { const t = i / 5, yy = top + t * 18, off = i % 2 ? 2.6 : -2.6; ellC(c, dx + off, yy + 8, 3.2, 4.6, off * 0.12, i % 2 ? '#8A6AD0' : '#A98AE8', '#4E3A8A', 1.6); }
+  }
+});
+
+exReg('dandelion', (c) => {
+  exStem(c, 0, 28, 0, -2, 4, '#5E9B45', 3.4);
+  exLeaf(c, -12, 22, 14, 4, -0.9, '#4E8A3E'); exLeaf(c, 12, 24, 14, 4, 0.8, '#5E9B45');
+  glowC(c, 0, -12, 34, 'rgba(255,255,240,0.45)', 'rgba(255,255,240,0)');
+  circC(c, 0, -12, 15, 'rgba(255,255,245,0.85)', '#C9D4C0', 2.4);
+  for (let i = 0; i < 18; i++) { const a = i * TAU / 18; lineC(c, Math.cos(a) * 15, -12 + Math.sin(a) * 15, Math.cos(a) * 22, -12 + Math.sin(a) * 22, 'rgba(255,255,255,0.9)', 1.8); circC(c, Math.cos(a) * 23, -12 + Math.sin(a) * 23, 1.8, '#FFFFFF'); }
+  circC(c, 0, -12, 4, '#D9D4A8');
+  [0.9, 0.5].forEach((a, k) => { const px = 22 + k * 3, py = -26 + k * 9; lineC(c, px, py, px + Math.cos(a) * 6, py - 6, 'rgba(255,255,255,0.8)', 1.6); circC(c, px, py, 2.2, '#FFFFFF'); });
+});
+
+// ── листья и травы ──
+exReg('ivyLeaf', (c) => {
+  c.save(); c.rotate(-0.2);
+  polyC(c, [[0, -26], [10, -18], [24, -16], [18, -4], [26, 10], [10, 8], [6, 24], [0, 30], [-6, 24], [-10, 8], [-26, 10], [-18, -4], [-24, -16], [-10, -18]], '#2E6A3A', '#123A1E', 3);
+  lineC(c, 0, 30, 0, -18, '#7FC08A', 2.4); lineC(c, 0, 6, -16, 4, '#7FC08A', 1.8); lineC(c, 0, 6, 16, 4, '#7FC08A', 1.8); lineC(c, 0, -8, -12, -14, '#7FC08A', 1.8); lineC(c, 0, -8, 12, -14, '#7FC08A', 1.8);
+  lineC(c, 0, 30, 0, 36, '#6E4E1E', 3);
+  c.restore();
+});
+
+exReg('oakLeaf', (c) => {
+  c.save(); c.rotate(0.15);
+  polyC(c, [[0, -30], [8, -22], [14, -24], [10, -14], [20, -10], [14, -2], [24, 6], [12, 10], [14, 20], [6, 16], [0, 26], [-6, 16], [-14, 20], [-12, 10], [-24, 6], [-14, -2], [-20, -10], [-10, -14], [-14, -24], [-8, -22]], '#B5772A', '#6E4414', 3);
+  lineC(c, 0, 26, 0, -26, '#6E4414', 2.4); lineC(c, 0, -12, -12, -14, '#6E4414', 1.8); lineC(c, 0, -12, 12, -14, '#6E4414', 1.8); lineC(c, 0, 2, -16, 4, '#6E4414', 1.8); lineC(c, 0, 2, 16, 4, '#6E4414', 1.8);
+  lineC(c, 0, 26, 0, 34, '#6E4414', 3.4);
+  c.restore();
+});
+
+exReg('fernLeaf', (c) => {
+  c.save(); c.rotate(-0.3);
+  c.beginPath(); c.moveTo(-4, 32); c.quadraticCurveTo(8, 0, -2, -30); c.strokeStyle = '#2E6A3A'; c.lineWidth = 3.4; c.lineCap = 'round'; c.stroke();
+  for (let i = 0; i < 9; i++) {
+    const t = i / 8, yy = 26 - t * 52, xx = -4 + Math.sin(t * 2.6) * 6 - t * 1;
+    const len = 15 * (1 - t * 0.75) + 3;
+    ellC(c, xx - len, yy, len, 3.4, 0.45 - t * 0.3, i % 2 ? '#4E9A50' : '#5FAE60', '#1E5A2E', 1.6);
+    ellC(c, xx + len, yy - 1, len, 3.4, -0.45 + t * 0.3, i % 2 ? '#5FAE60' : '#4E9A50', '#1E5A2E', 1.6);
+  }
+  c.restore();
+});
+
+exReg('mintSprig', (c) => {
+  exStem(c, 0, 30, 0, -26, 5, '#3E7A4A', 3.4);
+  for (let i = 0; i < 5; i++) {
+    const yy = 22 - i * 11, len = 13 - i * 1.6;
+    ellC(c, -len - 1, yy, len, 5.4, 0.35, '#5FAE60', '#1E5A2E', 1.8);
+    ellC(c, len + 1, yy - 2, len, 5.4, -0.35, '#4E9A50', '#1E5A2E', 1.8);
+  }
+  ellC(c, 0, -30, 6, 9, 0, '#6BBE6A', '#1E5A2E', 1.8);
+});
+
+exReg('monstera', (c) => {
+  c.save(); c.rotate(-0.2);
+  exStem(c, -2, 34, -2, 14, 4, '#3E7A4A', 4);
+  polyC(c, [[-2, 16], [-22, 6], [-26, -8], [-16, -22], [-2, -28], [12, -22], [22, -8], [18, 6]], '#2E7A4A', '#124A2E', 3);
+  [[-14, -4, 0.5], [-13, -16, 0.3], [10, -4, -0.5], [11, -16, -0.3]].forEach(([x, y, r]) => ellC(c, x, y, 7, 2.4, r, '#0F3A24'));
+  lineC(c, -2, 16, -2, -24, '#7FC08A', 2.2); lineC(c, 0, 4, -16, -2, '#7FC08A', 1.6); lineC(c, 0, 4, 14, -2, '#7FC08A', 1.6);
+  c.restore();
+});
+
+function exCloverFn(four) {
+  return (c) => {
+    if (four) glowC(c, 0, -8, 36, 'rgba(150,255,170,0.4)', 'rgba(0,0,0,0)');
+    exStem(c, 0, 30, 0, 2, 4, '#3E8A4A', 3.4);
+    const n = four ? 4 : 3, a0 = four ? Math.PI / 4 : -Math.PI / 2;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + i * TAU / n;
+      c.save(); c.translate(Math.cos(a) * 11, -8 + Math.sin(a) * 11); c.rotate(a + Math.PI / 2);
+      c.beginPath(); c.moveTo(0, 8); c.bezierCurveTo(-13, 2, -12, -12, 0, -10); c.bezierCurveTo(12, -12, 13, 2, 0, 8); c.closePath();
+      c.fillStyle = four ? '#4EC06A' : '#3E9A52'; c.fill(); c.strokeStyle = '#1E5A2E'; c.lineWidth = 2.4; c.stroke();
+      lineC(c, 0, 6, 0, -6, '#1E5A2E', 1.6);
+      c.restore();
+    }
+    circC(c, 0, -8, 2.6, '#7FD88A');
+  };
+}
+exReg('clover', exCloverFn(false));
+exReg('fourLeaf', exCloverFn(true));
+
+exReg('hangingFern', (c) => {
+  lineC(c, -12, -30, -8, -14, '#8A6A40', 2.6); lineC(c, 12, -30, 8, -14, '#8A6A40', 2.6);
+  polyC(c, [[-16, -16], [16, -16], [12, 4], [-12, 4]], '#C06A3A', '#7A3E1E', 3);
+  rrC(c, -19, -19, 38, 7, 3, '#D07A48', '#7A3E1E', 2.4);
+  [[-18, 6, -0.5, 20], [-6, 8, -0.15, 26], [8, 8, 0.2, 24], [18, 6, 0.55, 18]].forEach(([x, y, a, len]) => {
+    c.save(); c.translate(x, y); c.rotate(a);
+    exStem(c, 0, 0, 0, len, -6, '#3E8A4A', 2.6);
+    for (let i = 0; i < 4; i++) { const yy = 4 + i * (len - 4) / 4; ellC(c, -6, yy, 6, 2.6, 0.6, '#5FAE60', '#1E5A2E', 1.4); ellC(c, 6, yy + 2, 6, 2.6, -0.6, '#4E9A50', '#1E5A2E', 1.4); }
+    c.restore();
+  });
+});
+
+exReg('vineCrown', (c) => {
+  c.beginPath(); c.arc(0, 0, 20, 0, TAU); c.strokeStyle = '#3E8A4A'; c.lineWidth = 5; c.stroke();
+  for (let i = 0; i < 10; i++) {
+    const a = i * TAU / 10;
+    c.save(); c.translate(Math.cos(a) * 20, Math.sin(a) * 20); c.rotate(a + 1.2);
+    ellC(c, 0, -6, 4.6, 8, 0, i % 3 ? '#4E9A50' : '#6BBE6A', '#1E5A2E', 1.8);
+    if (i % 4 === 1) circC(c, 2, 4, 3, '#F2A0C0', '#A03A6A', 1.4);
+    c.restore();
+  }
+});
+
+// ── плоды и семена ──
+exReg('acorn', (c) => {
+  c.rotate(0.35);
+  ellC(c, 0, 6, 14, 18, 0, '#C98A3A', '#6E4414', 3);
+  ellC(c, -5, 2, 4, 8, 0.1, 'rgba(255,230,170,0.5)');
+  c.beginPath(); c.moveTo(-16, -4); c.quadraticCurveTo(0, -22, 16, -4); c.quadraticCurveTo(0, -1, -16, -4); c.closePath(); c.fillStyle = '#7A5230'; c.fill(); c.strokeStyle = '#3E2814'; c.lineWidth = 2.6; c.stroke();
+  for (let i = -1; i <= 1; i++) lineC(c, i * 8, -6, i * 6, -13, '#3E2814', 1.8);
+  lineC(c, 0, -15, 2, -24, '#3E2814', 3);
+});
+
+exReg('pinecone', (c) => {
+  c.rotate(0.2);
+  for (let r = 0; r < 5; r++) {
+    const w = 7 - Math.abs(r - 2) * 1.2, n = 3 - Math.abs(r - 2);
+    for (let k = 0; k < n; k++) { const x = (k - (n - 1) / 2) * 11; ellC(c, x, -20 + r * 9.5, w, 5.4, 0, r % 2 ? '#8A5A32' : '#A06E3E', '#4E2E14', 2); }
+  }
+  lineC(c, 0, -26, 0, -34, '#4E2E14', 3.4); ellC(c, 0, -30, 5, 3, 0, '#5E8A45', '#2E4A24', 1.6);
+});
+
+exReg('wildStrawberry', (c) => {
+  exStem(c, 0, 30, 0, -4, 5, '#4E9A50', 3.4);
+  exLeaf(c, -11, 22, 11, 5, -0.6, '#4E9A50'); exLeaf(c, 11, 24, 11, 5, 0.6, '#3E8A4A');
+  c.beginPath(); c.moveTo(0, 8); c.bezierCurveTo(-18, 2, -16, -20, 0, -12); c.bezierCurveTo(16, -20, 18, 2, 0, 8); c.closePath(); c.fillStyle = '#E0303E'; c.fill(); c.strokeStyle = '#8A1626'; c.lineWidth = 2.6; c.stroke();
+  [[-6, -6], [6, -6], [0, -1], [-4, 1], [4, 1], [0, -8]].forEach(([x, y]) => circC(c, x, y, 1.4, '#FFE08A'));
+  polyC(c, [[0, -12], [-12, -20], [-4, -16], [-8, -26], [0, -18], [8, -26], [4, -16], [12, -20]], '#4E9A50', '#1E5A2E', 2);
+});
+
+exReg('appleGreen', (c) => {
+  c.beginPath(); c.moveTo(0, -14); c.bezierCurveTo(-24, -22, -26, 16, -2, 24); c.bezierCurveTo(24, 20, 26, -22, 0, -14); c.closePath();
+  c.fillStyle = '#8FD45A'; c.fill(); c.strokeStyle = '#3E7A24'; c.lineWidth = 3; c.stroke();
+  ellC(c, -10, 2, 4, 9, 0.4, 'rgba(255,255,255,0.45)');
+  lineC(c, 0, -14, 3, -24, '#6E4414', 3);
+  ellC(c, 12, -22, 9, 4.4, -0.5, '#4E9A50', '#1E5A2E', 1.8);
+});
+
+exReg('lemon', (c) => {
+  c.rotate(-0.35);
+  c.beginPath(); c.moveTo(-26, 0); c.bezierCurveTo(-22, -18, 16, -20, 26, 0); c.bezierCurveTo(16, 20, -22, 18, -26, 0); c.closePath();
+  c.fillStyle = '#F7D23A'; c.fill(); c.strokeStyle = '#B88A0E'; c.lineWidth = 3; c.stroke();
+  ellC(c, -6, -6, 9, 3.6, 0.1, 'rgba(255,255,255,0.5)');
+  ellC(c, 0, -15, 8, 3.6, -0.3, '#4E9A50', '#1E5A2E', 1.8);
+});
+
+exReg('honeyJar', (c) => {
+  rrC(c, -16, -16, 32, 40, 10, linC(c, 0, -16, 0, 24, [[0, '#F7C13A'], [1, '#D98A1A']]), '#8A5410', 3);
+  rrC(c, -18, -20, 36, 8, 4, '#E8D9B0', '#8A6A40', 2.4);
+  ellC(c, -9, 2, 4, 12, 0.1, 'rgba(255,255,255,0.4)');
+  rrC(c, -11, 2, 22, 14, 3, '#FFF3D0', '#B98A33', 1.8);
+  [[-4, 9], [2, 7], [6, 11], [0, 12], [-3, 6]].forEach(([x, y]) => circC(c, x, y, 1.8, '#D98A1A'));
+  // ложечка-медогонка
+  lineC(c, 12, -24, 18, -10, '#8A6A40', 3); circC(c, 19, -7, 4.4, '#C98A4A', '#6E4410', 2);
+});
+
+// ── грибы ──
+exReg('chanterelle', (c) => {
+  c.save(); c.rotate(0.15);
+  lineC(c, 0, 12, 0, 28, '#9A5A10', 9); lineC(c, 0, 12, 0, 28, '#F2A030', 5.5);
+  c.beginPath(); c.moveTo(-18, -18); c.quadraticCurveTo(0, -26, 18, -18); c.quadraticCurveTo(22, -10, 10, -4); c.quadraticCurveTo(4, 0, 2, 14); c.lineTo(-2, 14); c.quadraticCurveTo(-4, 0, -10, -4); c.quadraticCurveTo(-24, -10, -18, -18); c.closePath();
+  c.fillStyle = '#F2A030'; c.fill(); c.strokeStyle = '#9A5A10'; c.lineWidth = 3; c.stroke();
+  for (let i = -1; i <= 1; i++) lineC(c, i * 8, -7, i * 4, 0, '#B86A14', 1.8);
+  c.restore();
+});
+
+exReg('boletus', (c) => {
+  rrC(c, -9, -2, 18, 28, 8, linC(c, -9, 0, 9, 0, [[0, '#F2E3C0'], [1, '#C9B080']]), '#7A5A2E', 3);
+  c.beginPath(); c.moveTo(-22, -2); c.bezierCurveTo(-26, -26, 26, -26, 22, -2); c.quadraticCurveTo(0, 4, -22, -2); c.closePath(); c.fillStyle = '#9A5A2A'; c.fill(); c.strokeStyle = '#4E2A10'; c.lineWidth = 3.2; c.stroke();
+  ellC(c, -9, -16, 6, 3, 0.3, 'rgba(255,220,170,0.45)');
+  ellC(c, 0, -2, 15, 3.4, 0, '#E8D4A8');
+});
+
+exReg('flyAgaric', (c) => {
+  rrC(c, -8, -2, 16, 28, 7, '#F2E8D0', '#8A7A5A', 3);
+  rrC(c, -13, 8, 26, 6, 3, '#E8D9B8', '#8A7A5A', 2);
+  c.beginPath(); c.moveTo(-24, 0); c.bezierCurveTo(-26, -28, 26, -28, 24, 0); c.quadraticCurveTo(0, 5, -24, 0); c.closePath(); c.fillStyle = '#D9303A'; c.fill(); c.strokeStyle = '#7A1620'; c.lineWidth = 3.2; c.stroke();
+  [[-12, -12, 4.4], [0, -17, 5], [12, -11, 4.2], [-5, -4, 3], [7, -3, 3]].forEach(([x, y, r]) => circC(c, x, y, r, '#FFF8E0'));
+});
+
+exReg('morel', (c) => {
+  rrC(c, -6, 6, 12, 20, 5, '#EDE0C4', '#8A7A5A', 2.6);
+  polyC(c, [[-11, 8], [-7, -26], [0, -32], [7, -26], [11, 8]], '#7A5A34', '#3E2A14', 3);
+  for (let r = 0; r < 4; r++) { const n = r < 3 ? 3 : 2; for (let k = 0; k < n; k++) ellC(c, (k - (n - 1) / 2) * 5.4, -22 + r * 7, 2.4, 2.2, 0, '#3E2A14'); }
+});
+
+exReg('puffball', (c) => {
+  ellC(c, 0, 22, 14, 5, 0, 'rgba(0,0,0,0.25)');
+  circC(c, 0, 0, 21, linC(c, -14, -20, 14, 20, [[0, '#F2E8CC'], [1, '#C9B88A']]), '#7A6A44', 3);
+  [[-8, -6, 2.4], [6, -10, 2], [10, 4, 2.6], [-4, 8, 2], [0, 0, 1.6], [-12, 4, 1.6]].forEach(([x, y, r]) => circC(c, x, y, r, '#9A8A66'));
+  ellC(c, -8, -10, 6, 3, 0.4, 'rgba(255,255,255,0.4)');
+});
+
+exReg('coralFungus', (c) => {
+  const seg = (x0, y0, x1, y1, w, col) => { lineC(c, x0, y0, x1, y1, '#8A5A1E', w + 3); lineC(c, x0, y0, x1, y1, col, w); };
+  seg(0, 26, 0, 8, 8, '#E8905A');
+  seg(0, 12, -12, -6, 6, '#F2A070'); seg(-12, -4, -20, -18, 4.4, '#F5B488'); seg(-12, -4, -6, -20, 4.4, '#F5B488');
+  seg(0, 12, 12, -4, 6, '#F2A070'); seg(12, -2, 20, -18, 4.4, '#F5B488'); seg(12, -2, 4, -22, 4.4, '#F5B488');
+  seg(0, 10, 0, -22, 5.4, '#F2A070'); seg(0, -20, -8, -30, 3.8, '#F5B488'); seg(0, -20, 8, -30, 3.8, '#F5B488');
+});
+
+exReg('inkCap', (c) => {
+  rrC(c, -5, -4, 10, 30, 4, '#F2EBDC', '#9A8A6A', 2.8);
+  c.beginPath(); c.moveTo(-17, 0); c.bezierCurveTo(-18, -30, 18, -30, 17, 0); c.quadraticCurveTo(0, 6, -17, 0); c.closePath(); c.fillStyle = '#9A9AA8'; c.fill(); c.strokeStyle = '#4E4E5E'; c.lineWidth = 3; c.stroke();
+  [[-8, 22, 4, 7], [6, 20, 3.4, 9], [0, 24, 3, 5]].forEach(([x, y, rx, ry]) => ellC(c, x, y, rx, ry, 0, '#2E2E3A'));
+  lineC(c, -10, -10, -6, -4, '#D9D9E4', 2); lineC(c, 4, -12, 8, -6, '#D9D9E4', 2);
+});
+
+exReg('oysterMush', (c) => {
+  c.rotate(-0.2);
+  [[-10, 6, 22, '#9AA8C0'], [8, -2, 24, '#B0BBD0'], [0, 14, 20, '#8A98B0']].forEach(([x, y, R, col]) => {
+    c.save(); c.translate(x, y);
+    c.beginPath(); c.moveTo(-R * 0.7, 0); c.quadraticCurveTo(0, -R * 1.25, R * 0.8, 0); c.quadraticCurveTo(0, R * 0.5, -R * 0.7, 0); c.closePath();
+    c.fillStyle = col; c.fill(); c.strokeStyle = '#4E5A70'; c.lineWidth = 2.4; c.stroke();
+    for (let i = -2; i <= 2; i++) lineC(c, 0, 4, i * R * 0.26, -R * 0.55, '#4E5A70', 1.4);
+    c.restore();
+  });
+});
+
+exReg('honeyFungus', (c) => {
+  [[-14, 10, 12, 18], [12, 8, 11, 16], [0, -4, 13, 22], [-8, 22, 9, 10], [9, 22, 9, 10]].forEach(([x, y, capW, sh], i) => {
+    lineC(c, x, y + 6, x, y + sh - 2, '#E8D4A8', 5);
+    c.beginPath(); c.moveTo(x - capW, y + 6); c.bezierCurveTo(x - capW, y - 12, x + capW, y - 12, x + capW, y + 6); c.closePath();
+    c.fillStyle = i % 2 ? '#D98A3A' : '#C97A2E'; c.fill(); c.strokeStyle = '#6E3E12'; c.lineWidth = 2.4; c.stroke();
+  });
+});
+
+exReg('russula', (c) => {
+  rrC(c, -8, -2, 16, 28, 7, '#FBF4E4', '#9A8A6A', 3);
+  c.beginPath(); c.moveTo(-22, 0); c.bezierCurveTo(-22, -16, 22, -16, 22, 0); c.closePath(); c.fillStyle = '#E87A9A'; c.fill(); c.strokeStyle = '#8A2E4E'; c.lineWidth = 3; c.stroke();
+  ellC(c, 0, 0, 20, 4, 0, '#F2E3D0');
+  ellC(c, -8, -8, 5, 2.4, 0.2, 'rgba(255,255,255,0.5)');
+});
+
+exReg('parasol', (c) => {
+  lineC(c, 0, 28, 0, -2, '#F2EBDC', 7); lineC(c, 0, 28, 0, -2, '#B8A888', 1.6);
+  rrC(c, -8, 4, 16, 5, 2, '#D9C9A8', '#9A8A6A', 1.8);
+  c.beginPath(); c.moveTo(-24, -2); c.quadraticCurveTo(-14, -18, 0, -18); c.quadraticCurveTo(14, -18, 24, -2); c.quadraticCurveTo(0, 6, -24, -2); c.closePath(); c.fillStyle = '#EDE0C4'; c.fill(); c.strokeStyle = '#8A7A5A'; c.lineWidth = 3; c.stroke();
+  circC(c, 0, -17, 5, '#8A6238', '#4E3216', 2);
+  [[-14, -6], [12, -7], [0, -3]].forEach(([x, y]) => ellC(c, x, y, 4.4, 2.8, 0, '#A9855A'));
+});
+
+exReg('truffle', (c) => {
+  c.beginPath(); for (let i = 0; i <= 20; i++) { const a = i * TAU / 20, r = 22 + Math.sin(a * 5) * 2.6; const px = Math.cos(a) * r, py = Math.sin(a) * r * 0.85; if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.closePath();
+  c.fillStyle = '#4E3A2A'; c.fill(); c.strokeStyle = '#1E140C'; c.lineWidth = 3; c.stroke();
+  [[-8, -6, 3], [6, -10, 2.4], [10, 4, 2.8], [-4, 8, 2.2], [-12, 2, 2]].forEach(([x, y, r]) => circC(c, x, y, r, '#7A6248'));
+  ellC(c, -8, -10, 6, 3, 0.4, 'rgba(255,220,170,0.25)');
+});
+
+exReg('glowShroomBlue', (c) => {
+  glowC(c, 0, -8, 46, 'rgba(110,220,255,0.6)', 'rgba(110,220,255,0)');
+  rrC(c, -6, -2, 12, 26, 5, '#D9F4FF', '#5E9AB8', 2.6);
+  c.beginPath(); c.moveTo(-20, 0); c.bezierCurveTo(-22, -24, 22, -24, 20, 0); c.quadraticCurveTo(0, 5, -20, 0); c.closePath(); c.fillStyle = radC(c, 0, -10, 2, 24, [[0, '#E8FFFF'], [0.6, '#7FD4F5'], [1, '#2E8AC0']]); c.fill(); c.strokeStyle = '#1E5E8A'; c.lineWidth = 3; c.stroke();
+  [[-8, -9, 2.6], [4, -12, 3], [10, -4, 2.2], [-2, -3, 2]].forEach(([x, y, r]) => circC(c, x, y, r, '#FFFFFF'));
+});
+
+// ── кристаллы и минералы ──
+function exCrystal(id, o) {
+  exReg(id, (c) => {
+    glowC(c, 0, 2, 40, o.glow, 'rgba(0,0,0,0)');
+    const sp = o.shards || [[0, 0, 1], [-14, 8, 0.7], [13, 6, 0.75]];
+    sp.forEach(([dx, dy, k], i) => {
+      c.save(); c.translate(dx, dy); c.scale(k, k); c.rotate((i - 1) * 0.28);
+      polyC(c, [[0, -28], [12, -8], [9, 18], [-9, 18], [-12, -8]], linC(c, -12, -28, 12, 18, [[0, o.light], [0.55, o.mid], [1, o.dark]]), o.edge, 2.8);
+      lineC(c, 0, -26, 0, 16, 'rgba(255,255,255,0.6)', 2);
+      c.restore();
+    });
+  });
+}
+exCrystal('crystalAmber',  { light: '#FFF0C0', mid: '#F2A93A', dark: '#9A5A10', edge: '#6E3E0A', glow: 'rgba(255,190,90,0.5)' });
+exCrystal('crystalViolet', { light: '#F0E0FF', mid: '#B07AE8', dark: '#4E2A8A', edge: '#3A1E6A', glow: 'rgba(180,130,255,0.5)' });
+exCrystal('crystalBlue',   { light: '#E0F4FF', mid: '#5AAAE8', dark: '#1A4E8A', edge: '#103A6A', glow: 'rgba(110,180,255,0.5)' });
+exCrystal('crystalRose',   { light: '#FFE8F0', mid: '#F27AA8', dark: '#8A2E56', edge: '#6A1E40', glow: 'rgba(255,150,190,0.5)' });
+exCrystal('dawnCrystal',   { light: '#FFFFE0', mid: '#FFD166', dark: '#D97A2E', edge: '#A84E1A', glow: 'rgba(255,210,120,0.6)', shards: [[0, 0, 1.05], [-15, 10, 0.66], [14, 8, 0.7]] });
+
+exReg('geode', (c) => {
+  c.beginPath(); c.moveTo(-24, -2); c.bezierCurveTo(-26, -22, -6, -26, 2, -22); c.bezierCurveTo(14, -28, 26, -14, 22, -2); c.bezierCurveTo(26, 14, 10, 24, -2, 22); c.bezierCurveTo(-18, 26, -26, 12, -24, -2); c.closePath(); c.fillStyle = '#6E5A4A'; c.fill(); c.strokeStyle = '#3A2C20'; c.lineWidth = 3; c.stroke();
+  c.save(); c.beginPath(); c.ellipse(0, 0, 17, 14, -0.2, 0, TAU); c.clip();
+  c.fillStyle = radC(c, 0, 0, 2, 18, [[0, '#E8F8FF'], [0.5, '#9AD0F0'], [1, '#5A6AA8']]); c.fillRect(-24, -24, 48, 48);
+  [[-8, -4], [6, -8], [10, 4], [-2, 8], [-12, 6], [2, 0]].forEach(([x, y]) => polyC(c, [[x, y - 6], [x + 4, y], [x, y + 6], [x - 4, y]], 'rgba(255,255,255,0.4)', 'rgba(255,255,255,0.7)', 1.2));
+  c.restore();
+  ellC(c, 0, 0, 17, 14, -0.2, null, '#3A2C20', 3);
+});
+
+exReg('heartCrystal', (c) => {
+  glowC(c, 0, 0, 44, 'rgba(255,150,190,0.55)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.moveTo(0, 24); c.bezierCurveTo(-34, 2, -22, -26, 0, -10); c.bezierCurveTo(22, -26, 34, 2, 0, 24); c.closePath();
+  c.fillStyle = linC(c, -24, -24, 24, 24, [[0, '#FFE8F0'], [0.5, '#F47AA8'], [1, '#8A2E56']]); c.fill(); c.strokeStyle = '#5E1A3A'; c.lineWidth = 3; c.stroke();
+  polyC(c, [[0, 24], [0, -10], [-18, -12]], 'rgba(255,255,255,0.25)');
+  lineC(c, -12, -8, -6, -14, 'rgba(255,255,255,0.9)', 3);
+});
+
+exReg('starShard', (c) => {
+  glowC(c, 0, 0, 42, 'rgba(255,240,170,0.6)', 'rgba(0,0,0,0)');
+  c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * TAU / 10 - Math.PI / 2, r = i % 2 ? 11 : 28; if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r); else c.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+  c.closePath(); c.fillStyle = linC(c, -20, -26, 20, 26, [[0, '#FFFBE0'], [0.5, '#FFD45A'], [1, '#D98A1E']]); c.fill(); c.strokeStyle = '#8A5410'; c.lineWidth = 2.8; c.stroke();
+  circC(c, 0, 0, 4, '#FFF8E0');
+});
+
+exReg('sporeBlue', (c) => {
+  glowC(c, 0, 0, 44, 'rgba(120,200,255,0.6)', 'rgba(0,0,0,0)');
+  circC(c, 0, 0, 19, radC(c, -6, -6, 2, 24, [[0, '#F0FAFF'], [0.6, '#7FC8F5'], [1, '#2E6AC0']]), '#1E4A8A', 3);
+  circC(c, -6, -7, 5, 'rgba(255,255,255,0.7)');
+  [[8, 6, 2], [-8, 8, 1.6], [6, -10, 1.4]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(255,255,255,0.55)'));
+});
+
+exReg('pearlSpore', (c) => {
+  glowC(c, 0, 0, 42, 'rgba(230,240,255,0.6)', 'rgba(0,0,0,0)');
+  circC(c, 0, 2, 20, radC(c, -7, -6, 1, 24, [[0, '#FFFFFF'], [0.5, '#E8E0F8'], [1, '#9A8AC8']]), '#5E528A', 3);
+  c.beginPath(); c.arc(0, 2, 14, 3.6, 5.4); c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3; c.stroke();
+  circC(c, -7, -6, 4, 'rgba(255,255,255,0.9)');
+  [[-18, -18, 2], [18, -16, 1.8], [0, -22, 2.2]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(255,255,255,0.8)'));
+});
+
+exReg('orbDawn', (c) => {
+  glowC(c, 0, 0, 44, 'rgba(255,190,130,0.6)', 'rgba(0,0,0,0)');
+  ellC(c, 0, 26, 14, 4.4, 0, '#8A6A40', '#4E3A1E', 2.6);
+  circC(c, 0, 0, 21, radC(c, -6, -7, 2, 26, [[0, '#FFF6D8'], [0.55, '#FFB86A'], [1, '#D9603A']]), '#8A3A1E', 3);
+  ellC(c, -7, -8, 6, 3.4, 0.5, 'rgba(255,255,255,0.65)');
+  [[0, 0, 3], [9, 4, 2], [-8, 8, 2.2]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(255,250,220,0.5)'));
+});
+
+exReg('glowFish', (c) => {
+  glowC(c, 0, 0, 42, 'rgba(130,250,220,0.55)', 'rgba(0,0,0,0)');
+  c.rotate(-0.15);
+  polyC(c, [[-20, 0], [-34, -12], [-30, 0], [-34, 12]], '#5ED8C8', '#1E5A7A', 2.4);
+  ellC(c, -2, 0, 22, 13, 0, linC(c, -22, 0, 20, 0, [[0, '#7FF0D8'], [1, '#2E9AB8']]), '#1E5A7A', 2.8);
+  polyC(c, [[0, -12], [8, -22], [12, -10]], '#5ED8C8', '#1E5A7A', 2.2);
+  circC(c, 12, -3, 3.4, '#FFFFFF', '#1E5A7A', 1.6); circC(c, 13, -3, 1.6, '#12303E');
+  [[-4, 2], [-10, -2], [2, 4]].forEach(([x, y]) => circC(c, x, y, 1.6, 'rgba(255,255,255,0.7)'));
+});
+
+exReg('memoryBead', (c) => {
+  c.beginPath(); c.moveTo(-22, -24); c.quadraticCurveTo(0, -34, 22, -24); c.strokeStyle = '#C9B88A'; c.lineWidth = 3; c.stroke();
+  glowC(c, 0, 4, 40, 'rgba(150,200,255,0.5)', 'rgba(0,0,0,0)');
+  lineC(c, 0, -12, 0, -24, '#8A7A5A', 2.6);
+  circC(c, 0, 4, 17, radC(c, -5, -2, 1, 20, [[0, '#F2F8FF'], [0.5, '#8ABAF5'], [1, '#3A5AB0']]), '#22388A', 3);
+  lineC(c, -10, 0, 10, 4, 'rgba(255,255,255,0.5)', 2.4);
+  circC(c, -6, -2, 3.6, 'rgba(255,255,255,0.85)');
+});
+
+exReg('foxglove', (c) => {
+  exLeaf(c, -15, 24, 15, 5, -0.55, '#4E8A4E', '#1E5A2E'); exLeaf(c, 15, 26, 15, 5, 0.55, '#3E7A44', '#1E5A2E');
+  exStem(c, 0, 30, 1, -28, 2, '#4E8A5A', 4);
+  for (let i = 0; i < 6; i++) {
+    const yy = -26 + i * 7.4, side = i % 2 ? 1 : -1;
+    c.save(); c.translate(side * 6, yy); c.rotate(side * 0.5);
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-8, 4, -6, 13); c.quadraticCurveTo(-2, 9, 0, 14); c.quadraticCurveTo(2, 9, 6, 13); c.quadraticCurveTo(8, 4, 0, 0); c.closePath();
+    c.fillStyle = i < 2 ? '#C86AD8' : '#E08AE8'; c.fill(); c.strokeStyle = '#6E2A8A'; c.lineWidth = 2; c.stroke();
+    ellC(c, 0, 12, 2.4, 1.8, 0, '#FFF0C0');
+    c.restore();
+  }
+  ellC(c, 0, -30, 4, 6, 0, '#E08AE8', '#6E2A8A', 2);
+});
+
+
+// ═══════════════ 13_art_extra2.js ═══════════════
+// ════════════════════════════ ДОПОЛНИТЕЛЬНЫЕ ПРЕДМЕТЫ ПОИСКА: КЛЮЧИ, МЕХАНИЗМЫ, ЭПОХИ ════════════════════════════
+// Продолжение реестра EXTRA_ART (объявлен в 12_art_extra.js).
+
+// ── ключи ──
+function exKey(id, o) {
+  exReg(id, (c) => {
+    c.save(); c.rotate(o.rot ?? 0.35);
+    const m = o.metal, d = o.dark, hi = o.hi || 'rgba(255,255,255,0.5)';
+    if (o.glow) glowC(c, 0, 4, 34, o.glow, 'rgba(0,0,0,0)');
+    const by = -14, br = o.bowR || 9, bow = o.bow || 'ring';
+    if (bow === 'ring') { c.strokeStyle = d; c.lineWidth = 8; c.beginPath(); c.arc(0, by, br, 0, TAU); c.stroke(); c.strokeStyle = m; c.lineWidth = 4.6; c.beginPath(); c.arc(0, by, br, 0, TAU); c.stroke(); }
+    else if (bow === 'heart') { c.beginPath(); c.moveTo(0, by + 12); c.bezierCurveTo(-18, by - 2, -12, by - 16, 0, by - 6); c.bezierCurveTo(12, by - 16, 18, by - 2, 0, by + 12); c.closePath(); c.fillStyle = m; c.fill(); c.strokeStyle = d; c.lineWidth = 3; c.stroke(); circC(c, 0, by - 3, 3.4, d); }
+    else if (bow === 'clover') { [[0, -7], [-6, 2], [6, 2]].forEach(([x, y]) => circC(c, x, by + y, 6.4, m, d, 2.6)); circC(c, 0, by - 1, 2.4, d); }
+    else if (bow === 'crown') { polyC(c, [[-12, by + 8], [-14, by - 10], [-6, by - 2], [0, by - 12], [6, by - 2], [14, by - 10], [12, by + 8]], m, d, 2.8); circC(c, 0, by + 2, 2.4, d); }
+    else if (bow === 'square') { rrC(c, -10, by - 10, 20, 20, 3, m, d, 2.8); rrC(c, -5, by - 5, 10, 10, 2, d); }
+    else if (bow === 'diamond') { polyC(c, [[0, by - 13], [11, by], [0, by + 13], [-11, by]], m, d, 2.8); circC(c, 0, by, 3, d); }
+    lineC(c, 0, by + br + (bow === 'crown' || bow === 'square' || bow === 'clover' || bow === 'heart' ? 6 : 0), 0, 20, d, 8);
+    lineC(c, 0, by + br, 0, 20, m, 4.6);
+    lineC(c, -1.6, by + br + 2, -1.6, 16, hi, 1.6);
+    const teeth = o.teeth || 2;
+    for (let i = 0; i < teeth; i++) rrC(c, 0, 4 + i * 8, 9, 5, 2, m, d, 2);
+    if (o.gem) circC(c, 0, 21, 3.6, o.gem, d, 1.6);
+    c.restore();
+  });
+}
+exKey('keyIron',   { metal: '#9AA0A8', dark: '#3E444C', bow: 'crown', bowR: 9 });
+exKey('keySilver', { metal: '#E0E8F0', dark: '#5E6A78', bow: 'ring' });
+exKey('keyCrown',  { metal: '#F2C84A', dark: '#7A5410', bow: 'crown', bowR: 10, glow: 'rgba(255,220,120,0.4)', gem: '#D9304A' });
+exKey('keyClover', { metal: '#7FD08A', dark: '#2E6A3A', bow: 'clover', bowR: 11, teeth: 1 });
+exKey('keyMetro',  { metal: '#C9A050', dark: '#5E4218', bow: 'square', bowR: 11, teeth: 3 });
+exKey('timeKey',   { metal: '#FFD166', dark: '#A85A10', bow: 'diamond', bowR: 11, glow: 'rgba(255,210,110,0.6)', gem: '#7FD4F5', teeth: 3 });
+
+exReg('windKey', (c) => {
+  c.save(); c.rotate(0.3);
+  glowC(c, 0, 0, 30, 'rgba(255,224,150,0.3)', 'rgba(0,0,0,0)');
+  ellC(c, -13, -14, 13, 7, -0.5, '#E0B04A', '#6E4E1E', 2.8);
+  ellC(c, 13, -14, 13, 7, 0.5, '#E0B04A', '#6E4E1E', 2.8);
+  circC(c, 0, -8, 6, '#E0B04A', '#6E4E1E', 2.6);
+  lineC(c, 0, -2, 0, 20, '#6E4E1E', 8); lineC(c, 0, -2, 0, 20, '#E0B04A', 4.6);
+  polyC(c, [[-7, 20], [7, 20], [4, 30], [-4, 30]], '#E0B04A', '#6E4E1E', 2.6);
+  c.restore();
+});
+
+// ── шестерёнки и механизмы ──
+function exGear(id, o) {
+  exReg(id, (c) => {
+    c.save(); c.rotate(o.rot ?? 0.3);
+    const n = o.teeth || 8, R = o.R || 21, m = o.metal, d = o.dark;
+    glowC(c, 0, 0, R + 12, o.glow || 'rgba(255,224,150,0.25)', 'rgba(0,0,0,0)');
+    for (let i = 0; i < n; i++) { c.save(); c.rotate(i * TAU / n); rrC(c, -4.5, -R - 3, 9, 10, 2, m, d, 2.4); c.restore(); }
+    circC(c, 0, 0, R - 4, m, d, 3.2);
+    circC(c, 0, 0, R - 9, null, d, 2);
+    for (let i = 0; i < 4; i++) { c.save(); c.rotate(i * TAU / 4 + 0.4); ellC(c, R * 0.42, 0, R * 0.24, R * 0.16, 0, d); c.restore(); }
+    circC(c, 0, 0, 5.5, d); circC(c, 0, 0, 2.6, o.metal2 || m);
+    c.restore();
+  });
+}
+exGear('gearSilver', { metal: '#C9D4E0', dark: '#4E5A68', teeth: 10, R: 21 });
+exGear('gearBronze', { metal: '#C98A5A', dark: '#5E3A1E', teeth: 7, R: 22 });
+
+exReg('spring', (c) => {
+  c.rotate(0.25);
+  lineC(c, 0, -32, 0, -28, '#8A96A8', 4); lineC(c, 0, 28, 0, 32, '#8A96A8', 4);
+  c.beginPath();
+  for (let i = 0; i <= 24; i++) { const t = i / 24, yy = -28 + t * 56, xx = Math.sin(t * 6 * TAU) * 12; if (i === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy); }
+  c.strokeStyle = '#3E444C'; c.lineWidth = 8; c.lineCap = 'round'; c.stroke();
+  c.strokeStyle = '#C9D4E0'; c.lineWidth = 4.4; c.stroke();
+});
+
+exReg('pendulum', (c) => {
+  c.rotate(-0.25);
+  rrC(c, -16, -32, 32, 8, 3, '#C9A050', '#6E4410', 2.6);
+  lineC(c, 0, -24, 0, 10, '#C9A050', 4);
+  circC(c, 0, 14, 16, '#C9A050', '#6E4410', 3.2);
+  circC(c, 0, 14, 10, '#E8B84A', '#6E4410', 2.2); circC(c, 0, 14, 3.6, '#6E4410');
+  ellC(c, -5, 8, 4, 5, 0.4, 'rgba(255,255,255,0.4)');
+});
+
+exReg('weight', (c) => {
+  c.beginPath(); c.arc(0, -18, 9, Math.PI, TAU); c.strokeStyle = '#3E444C'; c.lineWidth = 5; c.stroke();
+  c.beginPath(); c.moveTo(-16, -16); c.lineTo(16, -16); c.quadraticCurveTo(24, 0, 22, 24); c.lineTo(-22, 24); c.quadraticCurveTo(-24, 0, -16, -16); c.closePath();
+  c.fillStyle = linC(c, -22, -16, 22, 24, [[0, '#8A96A8'], [0.5, '#C9D4E0'], [1, '#4E5A68']]); c.fill(); c.strokeStyle = '#2E3A48'; c.lineWidth = 3.2; c.stroke();
+  c.fillStyle = '#2E3A48'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('5', 0, 8);
+  ellC(c, -10, -4, 3.6, 10, 0.15, 'rgba(255,255,255,0.35)');
+});
+
+exReg('oilCan', (c) => {
+  circC(c, 0, 8, 18, '#C98A4A', '#5E3A16', 3.2);
+  rrC(c, -14, 4, 28, 10, 3, '#D9A441', '#6E4410', 2.2);
+  polyC(c, [[8, -2], [28, -24], [32, -20], [14, 2]], '#C98A4A', '#5E3A16', 2.8);
+  c.beginPath(); c.arc(-18, 4, 9, -1.2, 1.4); c.strokeStyle = '#8A5A2A'; c.lineWidth = 4; c.stroke();
+  ellC(c, -5, 4, 4, 7, 0.2, 'rgba(255,255,255,0.4)');
+  ellC(c, 34, -24, 2.6, 4.4, 0.6, '#F2C14E');
+});
+
+exReg('telescope', (c) => {
+  c.rotate(-0.45);
+  rrC(c, -30, -8, 44, 16, 4, linC(c, 0, -8, 0, 8, [[0, '#E8C56A'], [0.5, '#C98A3A'], [1, '#7A4E1E']]), '#3E2810', 3.2);
+  rrC(c, -30, -5, 8, 10, 2, '#5E3E1E', '#2E1E0E', 2);
+  rrC(c, -4, -9, 6, 18, 2, '#E8C56A', '#3E2810', 2);
+  rrC(c, 10, -11, 20, 22, 5, '#B8763A', '#3E2810', 3);
+  ellC(c, 30, 0, 3.4, 10, 0, '#8FE0F5', '#2E6A8A', 2.4);
+});
+
+exReg('astrolabe', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(255,224,150,0.3)', 'rgba(0,0,0,0)');
+  circC(c, 0, 0, 24, '#C9A050', '#6E4410', 3.4);
+  circC(c, 0, 0, 19, '#3E4A5A', '#6E4410', 2.4);
+  for (let i = 0; i < 12; i++) { const a = i * TAU / 12; lineC(c, Math.cos(a) * 19, Math.sin(a) * 19, Math.cos(a) * 23, Math.sin(a) * 23, '#6E4410', 2); }
+  c.beginPath(); c.arc(0, 0, 13, 0, TAU); c.strokeStyle = '#E8C56A'; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.ellipse(0, 0, 13, 6, 0.7, 0, TAU); c.strokeStyle = '#E8C56A'; c.lineWidth = 2; c.stroke();
+  lineC(c, -18, -12, 18, 12, '#E8B84A', 3.4);
+  circC(c, -19, -13, 3.6, '#E8C56A', '#6E4410', 1.8); circC(c, 19, 13, 3.6, '#E8C56A', '#6E4410', 1.8);
+  circC(c, 0, 0, 4, '#D9303A', '#7A1620', 2);
+});
+
+exReg('starChart', (c) => {
+  c.rotate(-0.1);
+  rrC(c, -24, -28, 48, 54, 3, '#2E3A6A', '#141E42', 3);
+  rrC(c, -20, -24, 40, 46, 2, null, '#6E7AB8', 1.8);
+  [[-12, -14], [-2, -6], [10, -16], [6, 4], [-8, 8], [14, 14], [-14, 18], [0, 20]].forEach(([x, y], i) => circC(c, x, y, 2.2 + (i % 3) * 0.6, '#FFF0B0'));
+  lineC(c, -12, -14, -2, -6, '#8A96D0', 1.4); lineC(c, -2, -6, 6, 4, '#8A96D0', 1.4); lineC(c, 10, -16, 6, 4, '#8A96D0', 1.4); lineC(c, 6, 4, 14, 14, '#8A96D0', 1.4); lineC(c, -8, 8, 0, 20, '#8A96D0', 1.4);
+});
+
+exReg('globe', (c) => {
+  glowC(c, -2, -6, 34, 'rgba(140,200,255,0.3)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(-2, -6, 20, 0, TAU); c.fillStyle = radC(c, -8, -12, 2, 26, [[0, '#8FD8F5'], [1, '#2E6AB0']]); c.fill(); c.strokeStyle = '#1E3A6A'; c.lineWidth = 3; c.stroke();
+  [[-8, -14, 6, 4], [-2, -4, 8, 5], [-10, 2, 5, 4], [6, 6, 4, 3]].forEach(([x, y, rx, ry]) => ellC(c, x, y, rx, ry, 0.4, '#5EB85A'));
+  c.beginPath(); c.ellipse(-2, -6, 8, 20, 0, 0, TAU); c.strokeStyle = 'rgba(200,240,255,0.6)'; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.arc(4, 18, 16, -0.9, 0.5); c.strokeStyle = '#C9A050'; c.lineWidth = 5; c.stroke();
+  ellC(c, 0, 27, 16, 4.6, 0, '#8A6A40', '#4E3A1E', 2.8);
+});
+
+exReg('lens', (c) => {
+  glowC(c, 0, 0, 40, 'rgba(150,220,255,0.4)', 'rgba(0,0,0,0)');
+  rrC(c, -22, -10, 14, 20, 3, '#5E6A78', '#2E3A48', 2.8);
+  rrC(c, -10, -18, 14, 36, 4, '#8A96A8', '#2E3A48', 3);
+  c.beginPath(); c.ellipse(9, 0, 12, 22, 0, 0, TAU);
+  c.fillStyle = linC(c, 0, -24, 20, 24, [[0, 'rgba(240,252,255,0.95)'], [0.5, 'rgba(140,215,245,0.85)'], [1, 'rgba(60,140,210,0.9)']]); c.fill(); c.strokeStyle = '#2E3A48'; c.lineWidth = 3; c.stroke();
+  lineC(c, 4, -13, 6, -2, 'rgba(255,255,255,0.8)', 3);
+});
+
+exReg('sundial', (c) => {
+  glowC(c, 0, -8, 38, 'rgba(255,224,150,0.45)', 'rgba(0,0,0,0)');
+  ellC(c, 0, 12, 26, 12, 0, '#C9A050', '#6E4410', 3.2);
+  ellC(c, 0, 10, 20, 8.4, 0, '#F2E3B0', '#8A6A2E', 2);
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8; lineC(c, Math.cos(a) * 6, 10 + Math.sin(a) * 2.6, Math.cos(a) * 18, 10 + Math.sin(a) * 7.4, '#8A6A2E', 1.8); }
+  polyC(c, [[0, 10], [0, -22], [16, 6]], '#D9B04A', '#6E4410', 2.8);
+  lineC(c, 0, 10, 0, -22, 'rgba(255,255,255,0.5)', 1.6);
+  circC(c, 0, -24, 3.4, '#FFE06A', '#6E4410', 1.6);
+});
+
+exReg('sextant', (c) => {
+  c.rotate(-0.2);
+  c.beginPath(); c.moveTo(0, 4); c.arc(0, 4, 26, Math.PI * 0.15, Math.PI * 0.85); c.closePath();
+  c.fillStyle = 'rgba(200,220,235,0.45)'; c.fill(); c.strokeStyle = '#3E4A58'; c.lineWidth = 3.4; c.stroke();
+  lineC(c, 0, 4, Math.cos(Math.PI * 0.15) * 26, 4 + Math.sin(Math.PI * 0.15) * 26, '#C9A050', 4.4);
+  lineC(c, 0, 4, Math.cos(Math.PI * 0.85) * 26, 4 + Math.sin(Math.PI * 0.85) * 26, '#C9A050', 4.4);
+  lineC(c, 0, 4, 0, -22, '#8A96A8', 4);
+  rrC(c, -8, -34, 16, 12, 3, '#C9A050', '#6E4410', 2.6); circC(c, 0, -28, 3, '#3E4A58');
+  lineC(c, 0, 4, 14, 18, '#C9A050', 3.4); circC(c, 15, 19, 4, '#D9303A', '#7A1620', 2);
+});
+
+exReg('musicBox', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(255,210,140,0.3)', 'rgba(0,0,0,0)');
+  rrC(c, -24, -4, 48, 28, 5, linC(c, 0, -4, 0, 24, [[0, '#C97A5A'], [1, '#8A4A32']]), '#4E2416', 3.2);
+  rrC(c, -26, -12, 52, 10, 4, '#D98A6A', '#4E2416', 3);
+  lineC(c, -24, 6, 24, 6, '#E8C56A', 2.6);
+  rrC(c, -10, 12, 20, 10, 2, '#E8C56A', '#6E4410', 2);
+  lineC(c, 26, 0, 26, 20, '#C9A050', 3.4); circC(c, 26, 22, 3.4, '#C9A050', '#6E4410', 1.8);
+  [[-6, -20], [0, -26], [6, -20]].forEach(([x, y], i) => { lineC(c, x, y + 6, x, y, '#6E4410', 2.4); ellC(c, x, y, 4, 3, i === 1 ? 0 : (i ? -0.3 : 0.3), '#3E2A1A'); });
+});
+
+function exButterfly(id, o) {
+  exReg(id, (c) => {
+    if (o.glow) glowC(c, 0, 0, 42, o.glow, 'rgba(0,0,0,0)');
+    c.save(); c.rotate(o.rot ?? -0.15);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i) => {
+      c.save(); c.scale(sx, sy);
+      c.beginPath(); c.moveTo(2, 0); c.bezierCurveTo(10, -26, 34, -26, 30, -8); c.bezierCurveTo(28, 2, 12, 4, 2, 2); c.closePath();
+      c.fillStyle = i < 2 ? o.col1 : o.col2; c.fill(); c.strokeStyle = o.dark; c.lineWidth = 2.8; c.stroke();
+      if (o.eye) circC(c, 22, -12, 4.6, o.eye, o.dark, 1.8); else circC(c, 22, -11, 5, 'rgba(255,255,255,0.35)');
+      if (o.gears) { circC(c, 22, -11, 5.4, null, '#FFE08A', 2.4); circC(c, 22, -11, 2, '#FFE08A'); }
+      c.restore();
+    });
+    ellC(c, 0, 0, 3.4, 15, 0, o.body || '#3E2A1A');
+    c.beginPath(); c.moveTo(-2, -14); c.quadraticCurveTo(-8, -26, -12, -28); c.strokeStyle = '#3E2A1A'; c.lineWidth = 2; c.stroke();
+    c.beginPath(); c.moveTo(2, -14); c.quadraticCurveTo(8, -26, 12, -28); c.strokeStyle = '#3E2A1A'; c.lineWidth = 2; c.stroke();
+    circC(c, -12, -28, 2, '#3E2A1A'); circC(c, 12, -28, 2, '#3E2A1A');
+    c.restore();
+  });
+}
+exButterfly('butterflyBlue', { col1: '#5AB0F0', col2: '#3E7AD8', dark: '#123A7A', eye: '#E8F6FF', glow: 'rgba(110,180,255,0.35)' });
+exButterfly('butterflyOrange', { col1: '#F2A030', col2: '#E0742A', dark: '#6E2E10', eye: '#3E2410' });
+exButterfly('butterflyClockwork', { col1: '#E8B84A', col2: '#C98A3A', dark: '#4E3210', body: '#8A6238', gears: true });
+
+exReg('firefly', (c) => {
+  glowC(c, 0, 8, 40, 'rgba(230,255,130,0.65)', 'rgba(0,0,0,0)');
+  ellC(c, -5, -22, 7, 4.4, -0.6, 'rgba(220,240,255,0.5)', '#3E4A58', 1.4);
+  ellC(c, 5, -22, 7, 4.4, 0.6, 'rgba(220,240,255,0.5)', '#3E4A58', 1.4);
+  ellC(c, 0, -14, 9, 7, 0, '#3E3A2A', '#1E1A10', 2.2);
+  ellC(c, 0, 4, 8, 10, 0, radC(c, 0, 2, 1, 11, [[0, '#FBFFC8'], [0.6, '#D9F56A'], [1, '#8AC03A']]), '#4E6A1E', 2.2);
+  lineC(c, -4, -10, -10, -16, '#1E1A10', 2); lineC(c, 4, -10, 10, -16, '#1E1A10', 2);
+  [[-14, 18, 2.6], [16, 12, 2], [10, 26, 2.2]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(230,255,150,0.8)'));
+});
+
+exReg('snail', (c) => {
+  ellC(c, 2, 16, 26, 8, 0, '#D9C49A', '#6E5A3A', 3);
+  c.beginPath(); c.moveTo(18, 10); c.quadraticCurveTo(24, 0, 20, -8); c.strokeStyle = '#D9C49A'; c.lineWidth = 7; c.stroke();
+  lineC(c, 18, -6, 13, -18, '#6E5A3A', 2.4); lineC(c, 22, -6, 28, -16, '#6E5A3A', 2.4); circC(c, 13, -19, 2.6, '#3E2A14'); circC(c, 28, -17, 2.6, '#3E2A14');
+  circC(c, -6, 2, 18, '#C98A4A', '#5E3A16', 3.4);
+  c.beginPath(); for (let a = 0; a < TAU * 2; a += 0.25) { const r = 2 + a * 2.2; const px = -6 + Math.cos(a) * r, py = 2 + Math.sin(a) * r; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.strokeStyle = '#7A4E1E'; c.lineWidth = 2.6; c.stroke();
+});
+
+// ── часы ──
+function exClock(id, o) {
+  exReg(id, (c) => {
+    glowC(c, 0, -4, 38, 'rgba(255,224,150,0.35)', 'rgba(0,0,0,0)');
+    if (o.bells) { circC(c, -15, -22, 9, o.metal, o.dark, 3); circC(c, 15, -22, 9, o.metal, o.dark, 3); rrC(c, -3, -32, 6, 6, 2, o.dark); }
+    else { c.beginPath(); c.arc(0, -22, 8, Math.PI, TAU); c.strokeStyle = o.dark; c.lineWidth = 4; c.stroke(); }
+    circC(c, 0, 0, 24, o.metal, o.dark, 3.4);
+    circC(c, 0, 0, 18, o.face || '#FFF8E6', o.dark, 2.4);
+    for (let i = 0; i < 12; i++) { const a = i * TAU / 12; lineC(c, Math.cos(a) * 14.4, Math.sin(a) * 14.4, Math.cos(a) * 16.6, Math.sin(a) * 16.6, o.dark, 1.8); }
+    lineC(c, 0, 0, 0, -11, o.dark, 3); lineC(c, 0, 0, 8, 4, o.dark, 3); circC(c, 0, 0, 2.6, o.dark);
+    if (o.feet) { polyC(c, [[-12, 22], [-16, 30], [-8, 26]], o.metal, o.dark, 2.4); polyC(c, [[12, 22], [16, 30], [8, 26]], o.metal, o.dark, 2.4); }
+  });
+}
+exClock('alarmClock',   { metal: '#D9B04A', dark: '#5E4210', bells: true, feet: true, face: '#FFF4DC' });
+exClock('clockStation', { metal: '#C9D4E0', dark: '#3E4A58', bells: false, feet: false, face: '#F2F8FF' });
+
+exReg('hourglassBlue', (c) => {
+  rrC(c, -18, -28, 36, 8, 3, '#B8C4D0', '#4E5A68', 3);
+  rrC(c, -18, 20, 36, 8, 3, '#B8C4D0', '#4E5A68', 3);
+  lineC(c, -14, -20, -14, 20, '#8A96A8', 3); lineC(c, 14, -20, 14, 20, '#8A96A8', 3);
+  polyC(c, [[-11, -20], [11, -20], [2, 0], [11, 20], [-11, 20], [-2, 0]], 'rgba(210,240,250,0.5)', '#4E5A68', 2.8);
+  polyC(c, [[-7, -14], [7, -14], [0, -3]], '#5AAEE8');
+  polyC(c, [[-8, 19], [8, 19], [0, 8]], '#5AAEE8');
+  lineC(c, 0, -2, 0, 10, '#5AAEE8', 2.5);
+});
+
+exReg('dialHand', (c) => {
+  glowC(c, 0, 0, 34, 'rgba(255,224,150,0.35)', 'rgba(0,0,0,0)');
+  c.save(); c.rotate(0.5);
+  polyC(c, [[-3.4, 26], [0, 30], [3.4, 26], [2.6, -4], [0, -30], [-2.6, -4]], linC(c, -4, -30, 4, 30, [[0, '#FFF0B0'], [0.5, '#E8B84A'], [1, '#8A5A1E']]), '#4E2E0E', 2.8);
+  circC(c, 0, -6, 7, null, '#4E2E0E', 3); circC(c, 0, -6, 7, null, '#E8B84A', 1.6);
+  polyC(c, [[0, -24], [5, -14], [0, -8], [-5, -14]], '#7FE8D8', '#1E6A64', 2);
+  circC(c, 0, 16, 4, '#E8B84A', '#4E2E0E', 2);
+  c.restore();
+});
+
+exReg('moonDial', (c) => {
+  glowC(c, 0, 0, 40, 'rgba(200,220,255,0.5)', 'rgba(0,0,0,0)');
+  circC(c, 0, 0, 24, linC(c, -20, -20, 20, 20, [[0, '#E8EEF8'], [1, '#7A88A8']]), '#3A4660', 3.4);
+  circC(c, 0, 0, 18, '#1E2A4A', '#3A4660', 2.4);
+  circC(c, -3, -2, 10, '#F2E8A0'); circC(c, 3, -5, 9, '#1E2A4A');
+  [[8, 4, 2], [-8, 6, 1.6], [4, 10, 1.6], [10, -6, 2.2]].forEach(([x, y, r]) => circC(c, x, y, r, '#FFF8D0'));
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8; circC(c, Math.cos(a) * 21.5, Math.sin(a) * 21.5, 1.6, '#3A4660'); }
+});
+
+// ── книги ──
+function exBook(id, o) {
+  exReg(id, (c) => {
+    c.save(); c.rotate(o.rot ?? -0.12);
+    rrC(c, -24, -28, 46, 54, 5, o.col, o.dark, 3.5);
+    rrC(c, -16, -24, 34, 46, 3, '#F2E8D0', '#B99B6C', 2);
+    rrC(c, -26, -28, 10, 54, 4, o.spine, o.dark, 3);
+    c.strokeStyle = o.trim || '#E8C56A'; c.lineWidth = 2.5; c.strokeRect(-10, -16, 22, 30);
+    if (o.emblem === 'leaf') { ellC(c, 1, -2, 5, 9, 0.4, o.trim || '#E8C56A'); lineC(c, 1, 6, 1, -10, o.dark, 1.6); }
+    else if (o.emblem === 'moon') { circC(c, 1, -2, 7, o.trim || '#E8C56A'); circC(c, 4, -4, 6, o.col); }
+    else if (o.emblem === 'gear') { circC(c, 1, -2, 6, null, o.trim || '#E8C56A', 2.6); circC(c, 1, -2, 2, o.trim || '#E8C56A'); }
+    else { starC(c, 1, -2, 7, o.trim || '#E8C56A'); }
+    lineC(c, -9, 26, 10, 26, '#B99B6C', 2);
+    c.restore();
+  });
+}
+exBook('bookBlue',  { col: '#3E5A9A', dark: '#1E2E5E', spine: '#2E4278', emblem: 'moon', trim: '#C9D8F0' });
+exBook('bookRed',   { col: '#9A3A3A', dark: '#5E1A1E', spine: '#7A2A2E', emblem: 'leaf', trim: '#F2D8A0' });
+exBook('bookSpore', { col: '#5E8A6A', dark: '#2A4A36', spine: '#3E6A4E', emblem: 'gear', trim: '#D9F0C8' });
+
+// ── лаборатория ──
+function exFlask(id, o) {
+  exReg(id, (c) => {
+    glowC(c, 0, 4, 40, o.glow, 'rgba(0,0,0,0)');
+    rrC(c, -6, -28, 12, 18, 3, 'rgba(230,245,250,0.7)', '#7A8A96', 2.6);
+    rrC(c, -8, -30, 16, 6, 2, o.cork || '#B88A5A', '#6E4E2E', 2.2);
+    c.beginPath(); c.moveTo(-6, -10); c.lineTo(-6, -2); c.quadraticCurveTo(-24, 4, -20, 18); c.quadraticCurveTo(-14, 28, 0, 28); c.quadraticCurveTo(14, 28, 20, 18); c.quadraticCurveTo(24, 4, 6, -2); c.lineTo(6, -10); c.closePath();
+    c.fillStyle = 'rgba(220,240,250,0.45)'; c.fill(); c.strokeStyle = '#5E7A8A'; c.lineWidth = 3; c.stroke();
+    c.save(); c.beginPath(); c.moveTo(-19, 10); c.lineTo(-20, 18); c.quadraticCurveTo(-14, 27, 0, 27); c.quadraticCurveTo(14, 27, 20, 18); c.lineTo(19, 10); c.quadraticCurveTo(0, 4, -19, 10); c.closePath(); c.fillStyle = o.liq; c.fill(); c.restore();
+    ellC(c, 0, 10, 18, 4, 0, o.top || 'rgba(255,255,255,0.35)');
+    [[-8, 18, 2], [4, 21, 2.6], [10, 14, 1.8]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(255,255,255,0.6)'));
+    lineC(c, -13, 2, -11, -8, 'rgba(255,255,255,0.6)', 2.2);
+  });
+}
+exFlask('flaskBlue',   { liq: '#3E8AE8', top: '#7FB8F5', glow: 'rgba(90,170,255,0.45)' });
+exFlask('flaskRed',    { liq: '#E03A3E', top: '#F57A7A', glow: 'rgba(255,100,100,0.45)' });
+exFlask('flaskGreen',  { liq: '#3EC05A', top: '#7FE08A', glow: 'rgba(100,230,120,0.45)' });
+exFlask('flaskViolet', { liq: '#8A4AD8', top: '#B88AF0', glow: 'rgba(170,110,255,0.45)' });
+exFlask('flaskGold',   { liq: '#F2B43A', top: '#FFD97A', glow: 'rgba(255,200,100,0.45)' });
+
+exReg('testTube', (c) => {
+  c.rotate(0.18);
+  glowC(c, 0, 6, 34, 'rgba(100,230,120,0.35)', 'rgba(0,0,0,0)');
+  rrC(c, -9, -26, 18, 52, 9, 'rgba(225,242,250,0.55)', '#5E7A8A', 3);
+  rrC(c, -6, 0, 12, 22, 6, '#3EC05A');
+  ellC(c, 0, 0, 6, 2.4, 0, '#7FE08A');
+  rrC(c, -11, -28, 22, 5, 2.4, '#8A6A40', '#4E3216', 2);
+  lineC(c, -4, -16, -4, 10, 'rgba(255,255,255,0.6)', 2);
+});
+
+exReg('retort', (c) => {
+  glowC(c, -4, 8, 40, 'rgba(200,120,255,0.35)', 'rgba(0,0,0,0)');
+  rrC(c, 8, -30, 12, 30, 4, 'rgba(225,242,250,0.6)', '#5E7A8A', 2.8);
+  circC(c, -4, 8, 20, 'rgba(225,242,250,0.5)', '#5E7A8A', 3.2);
+  c.beginPath(); c.arc(-4, 8, 16, 0.1, Math.PI - 0.1); c.closePath(); c.fillStyle = '#8A4AD8'; c.fill();
+  lineC(c, -14, -2, -8, -8, 'rgba(255,255,255,0.6)', 2.4);
+  circC(c, 14, -32, 6, '#B88A5A', '#6E4E2E', 2.4);
+});
+
+exReg('apothecaryJar', (c) => {
+  rrC(c, -14, -18, 28, 42, 6, 'rgba(200,235,235,0.65)', '#4E6A6A', 3);
+  rrC(c, -16, -24, 32, 8, 3, '#8A6A40', '#4E3216', 2.6);
+  rrC(c, -10, -14, 20, 16, 2, '#C9A050');
+  circC(c, 0, -6, 5.4, '#F2E3C0', '#6E4410', 1.8);
+  rrC(c, -9, 6, 18, 12, 2, '#F2E8D0', '#9A8A6A', 1.8);
+  lineC(c, -5, 10, 5, 10, '#8A7A5A', 1.8); lineC(c, -5, 14, 3, 14, '#8A7A5A', 1.8);
+});
+
+exReg('jarSpecimen', (c) => {
+  rrC(c, -17, -14, 34, 42, 8, 'rgba(190,230,235,0.55)', '#4E6A7A', 3);
+  rrC(c, -19, -20, 38, 8, 3, '#B88A5A', '#5E4222', 2.6);
+  rrC(c, -3, 4, 6, 14, 2, '#F2EBDC', '#9A8A6A', 1.8);
+  c.beginPath(); c.moveTo(-12, 6); c.quadraticCurveTo(-12, -8, 0, -8); c.quadraticCurveTo(12, -8, 12, 6); c.closePath(); c.fillStyle = '#D9303A'; c.fill(); c.strokeStyle = '#7A1620'; c.lineWidth = 2; c.stroke();
+  circC(c, -4, 0, 1.6, '#FFF8E0'); circC(c, 4, 0, 1.6, '#FFF8E0');
+  ellC(c, 0, 26, 13, 3.4, 0, 'rgba(120,200,200,0.5)');
+  lineC(c, -11, -8, -11, 16, 'rgba(255,255,255,0.55)', 2.4);
+});
+
+exReg('mortar', (c) => {
+  c.save(); c.rotate(0.5); rrC(c, -4, -26, 8, 32, 4, '#C9A07A', '#6E4E2E', 2.6); circC(c, 0, 6, 6, '#C9A07A', '#6E4E2E', 2.4); c.restore();
+  c.beginPath(); c.moveTo(-20, 0); c.quadraticCurveTo(-20, 22, 0, 22); c.quadraticCurveTo(20, 22, 20, 0); c.closePath();
+  c.fillStyle = linC(c, -20, 0, 20, 0, [[0, '#B8C0C8'], [0.5, '#E0E6EC'], [1, '#8A98A8']]); c.fill(); c.strokeStyle = '#4E5A68'; c.lineWidth = 3; c.stroke();
+  ellC(c, 0, 0, 20, 6, 0, '#6E7A88', '#4E5A68', 2.6);
+  ellC(c, 0, 22, 14, 4.4, 0, '#A8B4C0', '#4E5A68', 2.6);
+  circC(c, -8, 2, 1.8, '#8A6AA8'); circC(c, 8, 3, 1.6, '#3E8A5A');
+});
+
+exReg('scales', (c) => {
+  glowC(c, 0, 0, 38, 'rgba(255,224,150,0.25)', 'rgba(0,0,0,0)');
+  lineC(c, 0, -22, 0, 24, '#C9A050', 5); ellC(c, 0, 29, 16, 4.4, 0, '#C9A050', '#6E4410', 2.6);
+  circC(c, 0, -22, 4, '#E8B84A', '#6E4410', 2);
+  lineC(c, -24, -14, 24, -14, '#C9A050', 4.4);
+  [-24, 24].forEach((x, i) => { lineC(c, x, -14, x - 10, 6, '#8A6A40', 1.8); lineC(c, x, -14, x + 10, 6, '#8A6A40', 1.8); c.beginPath(); c.arc(x, 6, 12, 0, Math.PI); c.fillStyle = i ? '#D9C49A' : '#C9B080'; c.fill(); c.strokeStyle = '#6E4410'; c.lineWidth = 2.6; c.stroke(); });
+});
+
+exReg('burner', (c) => {
+  glowC(c, 0, -10, 38, 'rgba(255,190,90,0.6)', 'rgba(0,0,0,0)');
+  ellC(c, 0, 22, 18, 6, 0, '#B8C4D0', '#4E5A68', 2.8);
+  c.beginPath(); c.moveTo(-14, 20); c.quadraticCurveTo(-16, 2, -5, -2); c.lineTo(5, -2); c.quadraticCurveTo(16, 2, 14, 20); c.closePath(); c.fillStyle = 'rgba(200,230,240,0.75)'; c.fill(); c.strokeStyle = '#4E5A68'; c.lineWidth = 2.8; c.stroke();
+  rrC(c, -4, -8, 8, 8, 2, '#8A7A5A'); lineC(c, 0, -8, 0, -12, '#3E2A1A', 3);
+  c.beginPath(); c.moveTo(0, -30); c.quadraticCurveTo(11, -20, 0, -11); c.quadraticCurveTo(-11, -20, 0, -30); c.fillStyle = '#FFB43A'; c.fill();
+  ellC(c, 0, -17, 3.6, 6, 0, '#FFF2B0');
+});
+
+exReg('thermometer', (c) => {
+  c.rotate(-0.2);
+  rrC(c, -6, -30, 12, 42, 6, '#F2F8FA', '#5E7A8A', 2.8);
+  circC(c, 0, 20, 11, '#F2F8FA', '#5E7A8A', 2.8);
+  circC(c, 0, 20, 7, '#D9303A');
+  rrC(c, -2.6, -6, 5.2, 26, 2.4, '#D9303A');
+  for (let i = 0; i < 5; i++) lineC(c, 3, -24 + i * 7, 8, -24 + i * 7, '#4E5A68', 1.8);
+});
+
+exReg('funnel', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(160,220,255,0.3)', 'rgba(0,0,0,0)');
+  polyC(c, [[-24, -24], [24, -24], [5, 6], [5, 28], [-5, 28], [-5, 6]], linC(c, -24, -24, 24, 28, [[0, '#E8F4FA'], [1, '#8AA8C0']]), '#4E6A8A', 3);
+  ellC(c, 0, -24, 24, 6, 0, '#C8E0F0', '#4E6A8A', 2.8);
+  lineC(c, -12, -16, -4, -2, 'rgba(255,255,255,0.6)', 2.6);
+});
+
+exReg('dropper', (c) => {
+  c.rotate(0.3);
+  glowC(c, 0, 26, 24, 'rgba(120,190,255,0.5)', 'rgba(0,0,0,0)');
+  rrC(c, -8, -30, 16, 16, 3, '#D9304A', '#7A1620', 2.6);
+  rrC(c, -5, -16, 10, 34, 4, 'rgba(225,242,250,0.65)', '#5E7A8A', 2.6);
+  rrC(c, -3, 6, 6, 14, 3, '#4EA0E8');
+  polyC(c, [[-4, 18], [4, 18], [0, 30]], 'rgba(225,242,250,0.8)', '#5E7A8A', 2.4);
+  ellC(c, 0, 33, 3.4, 4.4, 0, '#4EA0E8');
+});
+
+exReg('prism', (c) => {
+  glowC(c, 0, 0, 42, 'rgba(200,235,255,0.4)', 'rgba(0,0,0,0)');
+  ['#E0303E', '#F2A030', '#F2D930', '#3EC05A', '#3E6AE8', '#8A4AD8'].forEach((col, i) => lineC(c, 24, 4 + i * 3.4, 40 - i * 1.5, -2 + i * 6, col, 2.6));
+  polyC(c, [[0, -26], [24, 20], [-24, 20]], linC(c, -24, -26, 24, 20, [[0, 'rgba(240,250,255,0.95)'], [0.5, 'rgba(170,215,245,0.85)'], [1, 'rgba(120,170,220,0.9)']]), '#4E6A8A', 3);
+  lineC(c, 0, -26, 0, 20, 'rgba(255,255,255,0.6)', 2);
+});
+
+exReg('magnet', (c) => {
+  c.rotate(0.4);
+  c.beginPath(); c.arc(0, 4, 20, Math.PI, TAU); c.lineTo(20, 16); c.lineTo(10, 16); c.lineTo(10, 4); c.arc(0, 4, 10, 0, Math.PI, true); c.lineTo(-10, 16); c.lineTo(-20, 16); c.closePath();
+  c.fillStyle = '#D9303A'; c.fill(); c.strokeStyle = '#7A1620'; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke();
+  rrC(c, -20, 10, 10, 6.5, 0, '#E8EDF2', '#7A1620', 2.2); rrC(c, 10, 10, 10, 6.5, 0, '#E8EDF2', '#7A1620', 2.2);
+});
+
+exReg('ruler', (c) => {
+  c.rotate(-0.5);
+  rrC(c, -32, -7, 64, 14, 2, linC(c, 0, -7, 0, 7, [[0, '#F2D9A0'], [1, '#C9A05A']]), '#6E4E1E', 2.6);
+  for (let i = 0; i < 11; i++) lineC(c, -28 + i * 5.6, -7, -28 + i * 5.6, i % 5 === 0 ? 2 : -2, '#5E4218', 1.6);
+});
+
+exReg('blueprint', (c) => {
+  c.rotate(-0.2);
+  rrC(c, -28, -14, 56, 28, 5, linC(c, 0, -14, 0, 14, [[0, '#FFF8E6'], [1, '#D9C49A']]), '#8A6A40', 3);
+  circC(c, 32, 0, 6.4, null, '#FFF8E6', 5);
+  rrC(c, -20, -9, 30, 18, 2, '#3E6AB8', '#1E3A6A', 1.8);
+  lineC(c, -16, -4, 4, -4, '#BFD8FF', 1.6); lineC(c, -16, 0, 1, 0, '#BFD8FF', 1.6); lineC(c, -16, 4, 4, 4, '#BFD8FF', 1.6);
+  rrC(c, 12, -11, 5, 22, 2, '#D9304A', '#7A1620', 1.6);
+});
+
+exReg('quill', (c) => {
+  c.rotate(0.5);
+  c.beginPath(); c.moveTo(-6, 30); c.quadraticCurveTo(-2, 0, 10, -28); c.quadraticCurveTo(26, -10, 16, 6); c.quadraticCurveTo(8, 16, -6, 30); c.closePath();
+  c.fillStyle = linC(c, -6, 30, 16, -28, [[0, '#FFFFFF'], [1, '#D9E2EC']]); c.fill(); c.strokeStyle = '#7A8A9A'; c.lineWidth = 2.6; c.stroke();
+  lineC(c, -8, 32, 10, -26, '#5E6A78', 2.4);
+  for (let i = 0; i < 6; i++) lineC(c, -2 + i * 2, 14 - i * 7, 10 + i * 1.6, 8 - i * 6, 'rgba(90,110,130,0.6)', 1.4);
+  ellC(c, -9, 32, 5, 3.4, 0.4, '#3E4A58');
+});
+
+exReg('barometer', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(255,224,150,0.25)', 'rgba(0,0,0,0)');
+  circC(c, 0, -26, 5, '#C9A050', '#6E4410', 2.4);
+  circC(c, 0, 0, 25, '#C9A050', '#6E4410', 3.4);
+  circC(c, 0, 0, 19, '#FFF8E6', '#8A6A40', 2.4);
+  c.beginPath(); c.arc(0, 0, 14, Math.PI * 0.8, Math.PI * 1.4); c.strokeStyle = '#3E8AE8'; c.lineWidth = 4; c.stroke();
+  c.beginPath(); c.arc(0, 0, 14, Math.PI * 1.4, Math.PI * 0.25); c.strokeStyle = '#E8A33D'; c.lineWidth = 4; c.stroke();
+  lineC(c, 0, 0, -8, -10, '#3E2A1A', 3); circC(c, 0, 0, 3, '#6E4410');
+});
+
+exReg('crystalBall', (c) => {
+  glowC(c, 0, -4, 42, 'rgba(180,150,255,0.55)', 'rgba(0,0,0,0)');
+  polyC(c, [[-14, 14], [14, 14], [18, 26], [-18, 26]], '#8A6A40', '#4E3A1E', 2.8);
+  circC(c, 0, -6, 20, radC(c, -6, -12, 2, 25, [[0, '#F6F0FF'], [0.55, '#B89AF0'], [1, '#4E3A9A']]), '#2E2070', 3.2);
+  ellC(c, -8, -12, 6, 3.4, 0.5, 'rgba(255,255,255,0.7)');
+  [[6, -2, 2.4], [-2, 2, 1.8], [8, -12, 1.6]].forEach(([x, y, r]) => circC(c, x, y, r, 'rgba(255,255,255,0.5)'));
+  circC(c, -8, 18, 2.6, '#E8C56A'); circC(c, 8, 18, 2.6, '#E8C56A');
+});
+
+exReg('fogJar', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(170,240,240,0.4)', 'rgba(0,0,0,0)');
+  rrC(c, -16, -14, 32, 42, 8, 'rgba(200,235,240,0.6)', '#4E6A7A', 3);
+  rrC(c, -18, -20, 36, 8, 3, '#8A6A40', '#4E3216', 2.6);
+  ellC(c, -4, 8, 11, 8, 0, 'rgba(255,255,255,0.65)'); ellC(c, 5, 14, 9, 7, 0, 'rgba(255,255,255,0.5)'); ellC(c, 0, 0, 9, 6, 0, 'rgba(255,255,255,0.45)');
+  lineC(c, -11, -8, -11, 16, 'rgba(255,255,255,0.55)', 2.4);
+});
+
+// ── архив, сад ──
+exReg('folderArch', (c) => {
+  c.rotate(-0.08);
+  polyC(c, [[-20, -12], [-14, -26], [-2, -26], [-4, -12]], '#FFFFFF', '#B99B6C', 2);
+  polyC(c, [[-2, -12], [2, -22], [16, -22], [16, -12]], '#FFF6DC', '#B99B6C', 2);
+  rrC(c, -26, -14, 52, 38, 4, '#E8C878', '#8A6A2E', 3);
+  rrC(c, -26, -24, 22, 12, 3, '#D9B45A', '#8A6A2E', 3);
+  rrC(c, -26, -4, 52, 10, 2, '#D9B45A', '#8A6A2E', 2.4);
+  circC(c, 0, 12, 4.4, '#8A6A2E');
+});
+
+exReg('stampArch', (c) => {
+  c.rotate(0.15);
+  rrC(c, -18, 6, 38, 22, 3, '#B86A4A', '#5E3222', 3);
+  c.fillStyle = '#D9304A'; c.fillRect(-13, 12, 26, 10);
+  rrC(c, -6, -8, 12, 14, 3, '#8A5A3A', '#4E2E1A', 2.4);
+  c.beginPath(); c.moveTo(0, -8); c.quadraticCurveTo(-16, -22, 0, -32); c.quadraticCurveTo(16, -22, 0, -8); c.closePath(); c.fillStyle = '#C98A5A'; c.fill(); c.strokeStyle = '#4E2E1A'; c.lineWidth = 2.6; c.stroke();
+  ellC(c, 0, 17, 3, 3, 0, '#FFF0C0', '#D9304A', 1.6);
+  lineC(c, -7, 17, -12, 17, '#FFF0C0', 2); lineC(c, 7, 17, 12, 17, '#FFF0C0', 2);
+});
+
+exReg('relicDisc', (c) => {
+  glowC(c, 0, 0, 38, 'rgba(140,230,230,0.35)', 'rgba(0,0,0,0)');
+  circC(c, 0, 0, 24, linC(c, -20, -20, 20, 20, [[0, '#E0C88A'], [0.5, '#B8964A'], [1, '#6E5426']]), '#3E2E14', 3.4);
+  circC(c, 0, 0, 17, null, '#6E5426', 2);
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.2; lineC(c, Math.cos(a) * 20, Math.sin(a) * 20, Math.cos(a) * 24, Math.sin(a) * 24, '#3E2E14', 2.6); }
+  circC(c, 0, 0, 6, '#3E2E14'); circC(c, 0, 0, 3, '#7FE8D8');
+  c.beginPath(); for (let a = 0; a < TAU * 1.6; a += 0.25) { const r = 7 + a * 1.1; const px = Math.cos(a) * r, py = Math.sin(a) * r; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.strokeStyle = '#7FE8D8'; c.lineWidth = 2; c.stroke();
+});
+
+exReg('ledger', (c) => {
+  c.rotate(-0.1);
+  rrC(c, -22, -28, 46, 56, 4, '#5E7A4A', '#2E4224', 3.4);
+  rrC(c, -14, -24, 34, 48, 2, '#F2EBD0', '#B99B6C', 2);
+  rrC(c, -24, -28, 9, 56, 3, '#425A34', '#2E4224', 3);
+  for (let i = 0; i < 4; i++) lineC(c, -9, -14 + i * 8, 16, -14 + i * 8, '#B99B6C', 1.8);
+  rrC(c, 14, -6, 12, 12, 3, '#D9A441', '#6E4410', 2.4);
+  polyC(c, [[4, 28], [4, 38], [8, 34], [12, 38], [12, 28]], '#D9304A');
+});
+
+exReg('pipe', (c) => {
+  glowC(c, -10, -2, 30, 'rgba(255,200,140,0.25)', 'rgba(0,0,0,0)');
+  [[-24, -26, 5], [-18, -30, 4]].forEach(([x, y, r]) => glowC(c, x, y, r + 6, 'rgba(220,230,240,0.5)', 'rgba(220,230,240,0)'));
+  c.beginPath(); c.moveTo(-22, -10); c.lineTo(20, -2); c.quadraticCurveTo(30, 0, 24, 12); c.lineTo(18, 24); c.lineTo(10, 20); c.lineTo(14, 10); c.quadraticCurveTo(16, 6, 10, 4); c.lineTo(-22, 0); c.closePath();
+  c.fillStyle = '#8A5A34'; c.fill(); c.strokeStyle = '#3E2410'; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke();
+  c.beginPath(); c.moveTo(-22, -16); c.quadraticCurveTo(-36, -8, -22, 2); c.lineTo(-16, 0); c.lineTo(-16, -14); c.closePath(); c.fillStyle = '#A06A3E'; c.fill(); c.strokeStyle = '#3E2410'; c.lineWidth = 2.8; c.stroke();
+  ellC(c, -23, -15, 8, 3, 0, '#4E3A2A');
+  rrC(c, 16, 2, 9, 5, 2, '#D9B04A', '#6E4410', 1.8);
+});
+
+exReg('teaTin', (c) => {
+  rrC(c, -17, -18, 34, 42, 5, linC(c, -17, 0, 17, 0, [[0, '#3E8A7A'], [0.5, '#5EB0A0'], [1, '#2E6A5E']]), '#1E4A44', 3);
+  rrC(c, -19, -24, 38, 9, 3, '#C9A050', '#6E4410', 2.6);
+  rrC(c, -11, -8, 22, 16, 3, '#FFF3D0', '#8A6A2E', 2);
+  ellC(c, 0, 0, 5, 3.4, 0.4, '#4E8A3E'); lineC(c, -4, 4, 4, 4, '#6E4410', 1.6);
+  lineC(c, -12, -14, -12, 20, 'rgba(255,255,255,0.35)', 2.4);
+  rrC(c, -16, 22, 32, 4, 2, '#1E4A44');
+});
+
+exReg('plantPress', (c) => {
+  c.rotate(-0.12);
+  ellC(c, 27, 0, 12, 6, -0.3, '#5E9B45', '#2E5E2A', 2); lineC(c, 18, 5, 34, -3, '#2E5E2A', 1.8);
+  rrC(c, -24, -26, 48, 52, 4, '#C9A05A', '#6E4E1E', 3.2);
+  for (let i = 0; i < 3; i++) lineC(c, -24, -16 + i * 8, 24, -16 + i * 8, '#9A743A', 1.8);
+  rrC(c, -24, -30, 48, 8, 3, '#B8884A', '#6E4E1E', 2.6);
+  rrC(c, -24, 22, 48, 8, 3, '#B8884A', '#6E4E1E', 2.6);
+  lineC(c, -12, -26, -12, 26, '#5E3E1E', 4); lineC(c, 12, -26, 12, 26, '#5E3E1E', 4);
+  rrC(c, -7, -5, 14, 10, 2, '#E8C56A', '#6E4E1E', 2);
+});
+
+exReg('spectacles', (c) => {
+  c.save(); c.rotate(-0.12);
+  lineC(c, -8, -2, 8, -2, '#C9A050', 3.4);
+  circC(c, -15, 2, 12, 'rgba(190,235,250,0.6)', '#8A6A2E', 3.6);
+  circC(c, 15, 2, 12, 'rgba(190,235,250,0.6)', '#8A6A2E', 3.6);
+  lineC(c, -11, -6, -7, -10, 'rgba(255,255,255,0.8)', 3); lineC(c, 19, -6, 23, -10, 'rgba(255,255,255,0.8)', 3);
+  c.beginPath(); c.moveTo(-26, 6); c.quadraticCurveTo(-32, 22, -18, 28); c.strokeStyle = '#C9A050'; c.lineWidth = 2.4; c.stroke();
+  c.restore();
+});
+
+exReg('gardenGnome', (c) => {
+  polyC(c, [[-12, 4], [12, 4], [14, 28], [-14, 28]], '#3E6AC0', '#1E3A7A', 3);
+  rrC(c, -9, 0, 18, 8, 3, '#B8884A', '#5E3E1E', 2.2);
+  circC(c, 0, -8, 10, '#F2C9A0', '#8A5A3A', 2.6);
+  ellC(c, -4, -9, 2.4, 1.8, 0, '#FFF6DC'); ellC(c, 4, -9, 2.4, 1.8, 0, '#FFF6DC');
+  ellC(c, 0, 0, 9, 5, 0, '#F2F0E8', '#9A8A6A', 2.2);
+  polyC(c, [[-13, -10], [0, -38], [13, -10]], '#D9303A', '#7A1620', 3);
+  circC(c, 0, -8, 3.4, '#E8A088');
+});
+
+exReg('trowel', (c) => {
+  c.rotate(0.45);
+  rrC(c, -6, -32, 12, 20, 5, '#C97A3A', '#6E3E14', 2.8);
+  ellC(c, 0, -24, 4.4, 2.6, 0, '#E8C56A');
+  rrC(c, -7, -14, 14, 6, 2, '#8A96A8', '#4E5A68', 2.2);
+  c.beginPath(); c.moveTo(-11, -8); c.lineTo(11, -8); c.quadraticCurveTo(12, 14, 0, 30); c.quadraticCurveTo(-12, 14, -11, -8); c.closePath();
+  c.fillStyle = linC(c, -11, -8, 11, 30, [[0, '#E0E8F0'], [0.5, '#B0BCC8'], [1, '#7A8898']]); c.fill(); c.strokeStyle = '#4E5A68'; c.lineWidth = 2.8; c.stroke();
+  lineC(c, 0, -6, 0, 22, '#8A96A8', 2.4);
+});
+
+// ── метро ──
+exReg('punch', (c) => {
+  c.rotate(0.2);
+  rrC(c, -22, 2, 44, 14, 4, '#8A96A8', '#3E4A58', 3);
+  rrC(c, -18, -16, 36, 14, 5, '#D9B04A', '#6E4410', 3);
+  lineC(c, 14, -10, 26, -24, '#8A96A8', 5); circC(c, 27, -26, 6, '#D9B04A', '#6E4410', 2.4);
+  circC(c, 0, 9, 4, '#3E4A58');
+  polyC(c, [[-8, 16], [8, 16], [10, 26], [-10, 26]], '#E8EDF2', '#3E4A58', 2.2);
+});
+
+exReg('plateSign', (c) => {
+  c.rotate(-0.1);
+  rrC(c, -28, -16, 56, 32, 5, '#2E6AB8', '#123A6E', 3.2);
+  rrC(c, -24, -12, 48, 24, 3, null, '#E8F0FA', 2.6);
+  c.fillStyle = '#FFF8E6'; c.font = 'bold 11px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('ВЧЕРА', 0, 1);
+  circC(c, -27, 0, 2.4, '#E8EDF2'); circC(c, 27, 0, 2.4, '#E8EDF2');
+});
+
+exReg('timetable', (c) => {
+  c.rotate(0.1);
+  rrC(c, -20, -26, 40, 52, 3, '#F2E8D0', '#8A6A40', 3);
+  rrC(c, -20, -26, 40, 12, 3, '#C97A3A', '#8A6A40', 2.4);
+  for (let i = 0; i < 4; i++) { lineC(c, -14, -4 + i * 8, 0, -4 + i * 8, '#8A6A40', 1.8); lineC(c, 6, -4 + i * 8, 14, -4 + i * 8, '#8A6A40', 1.8); }
+  lineC(c, 2, -6, 2, 24, '#D9A441', 1.8);
+  ellC(c, 12, 20, 6, 6, 0, '#D9303A', '#7A1620', 2);
+});
+
+exReg('thermos', (c) => {
+  rrC(c, -12, -22, 24, 48, 7, linC(c, -12, 0, 12, 0, [[0, '#C9D4E0'], [0.5, '#E8EDF2'], [1, '#8A96A8']]), '#3E4A58', 3);
+  rrC(c, -13, -28, 26, 9, 3, '#D9303A', '#7A1620', 2.6);
+  rrC(c, -10, -6, 20, 14, 3, '#D9303A', '#7A1620', 2);
+  rrC(c, 3, 16, 5, 7, 1.5, '#3E4A58');
+  lineC(c, -7, -18, -7, 20, 'rgba(255,255,255,0.5)', 2.4);
+});
+
+exReg('newspaper', (c) => {
+  c.rotate(-0.12);
+  polyC(c, [[18, -24], [28, -14], [28, -24]], '#D9D0B8', '#8A7A5A', 1.8);
+  rrC(c, -26, -20, 48, 40, 3, '#F2EBD8', '#8A7A5A', 2.8);
+  rrC(c, -26, -20, 52, 6, 2, '#D9D0B8', '#8A7A5A', 1.8);
+  rrC(c, -21, -10, 18, 12, 2, '#C9BFA8');
+  for (let i = 0; i < 4; i++) lineC(c, 2, -10 + i * 6, 20, -10 + i * 6, '#8A7A5A', 2);
+  lineC(c, -21, 8, 20, 8, '#8A7A5A', 2.2); lineC(c, -21, 14, 12, 14, '#8A7A5A', 2.2);
+});
+
+exReg('signalLantern', (c) => {
+  glowC(c, 0, 2, 44, 'rgba(255,120,90,0.6)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(0, -26, 8, Math.PI, TAU); c.strokeStyle = '#4E4A44'; c.lineWidth = 4; c.stroke();
+  rrC(c, -14, -18, 28, 36, 10, radC(c, -4, -4, 2, 26, [[0, '#FFE0C8'], [0.5, '#FF7A4A'], [1, '#C9302E']]), '#4E2A22', 3.4);
+  lineC(c, -6, -18, -6, 18, 'rgba(90,40,30,0.7)', 2.4); lineC(c, 6, -18, 6, 18, 'rgba(90,40,30,0.7)', 2.4);
+  rrC(c, -18, -24, 36, 9, 4, '#5E5A52', '#2E2A24', 3); rrC(c, -16, 16, 32, 8, 4, '#5E5A52', '#2E2A24', 3);
+});
+
+exReg('lever', (c) => {
+  rrC(c, -22, 10, 44, 16, 4, '#D9B04A', '#6E4410', 3);
+  c.save(); c.translate(0, 12); c.rotate(-0.5);
+  lineC(c, 0, 0, 0, -34, '#8A96A8', 8); lineC(c, 0, 0, 0, -34, '#C9D4E0', 4.2);
+  circC(c, 0, -38, 8, '#D9303A', '#7A1620', 3);
+  c.restore();
+  circC(c, 0, 12, 4.4, '#5E4A24'); circC(c, -12, 18, 2.6, '#6E4410'); circC(c, 12, 18, 2.6, '#6E4410');
+});
+
+exReg('whistleConductor', (c) => {
+  c.rotate(-0.2);
+  c.beginPath(); c.arc(22, -8, 8, -0.6, 1.4); c.strokeStyle = '#C9A050'; c.lineWidth = 3; c.stroke();
+  c.beginPath(); c.moveTo(-22, -6); c.quadraticCurveTo(-24, 12, -4, 12); c.lineTo(10, 12); c.lineTo(10, 2); c.lineTo(22, 2); c.lineTo(22, -6); c.closePath();
+  c.fillStyle = linC(c, -22, -6, 22, 12, [[0, '#E8EDF2'], [1, '#8A96A8']]); c.fill(); c.strokeStyle = '#3E4A58'; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke();
+  circC(c, -8, 0, 5, '#C9D4E0', '#3E4A58', 2.4); circC(c, -8, 0, 2, '#3E4A58');
+  rrC(c, 10, -2, 12, 5, 2, '#3E4A58');
+});
+
+exReg('insulator', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(130,220,255,0.3)', 'rgba(0,0,0,0)');
+  rrC(c, -5, -28, 10, 14, 3, '#8A96A8', '#3E4A58', 2.4);
+  ellC(c, 0, -10, 20, 8, 0, '#7FD0E8', '#2E6A8A', 3);
+  ellC(c, 0, 2, 17, 7.4, 0, '#8AD8F0', '#2E6A8A', 3);
+  ellC(c, 0, 14, 14, 6.4, 0, '#7FD0E8', '#2E6A8A', 3);
+  rrC(c, -6, 20, 12, 8, 3, '#8A96A8', '#3E4A58', 2.4);
+  ellC(c, -6, -11, 8, 2.6, 0, 'rgba(255,255,255,0.6)');
+});
+
+exReg('signalFlag', (c) => {
+  c.rotate(0.25);
+  lineC(c, -18, 30, -18, -32, '#8A6A40', 4.4);
+  polyC(c, [[-18, -30], [20, -22], [6, -10], [22, 2], [-18, -6]], '#D9303A', '#7A1620', 3);
+  polyC(c, [[-18, -18], [8, -14], [-4, -10], [6, -6], [-18, -6]], 'rgba(255,255,255,0.35)');
+  circC(c, -18, -34, 4.4, '#E8C56A', '#6E4410', 2);
+});
+
+exReg('matchbox', (c) => {
+  c.rotate(-0.15);
+  rrC(c, -20, -12, 40, 26, 3, '#D9B04A', '#6E4410', 3);
+  lineC(c, 6, -14, 22, -26, '#C9A07A', 4); ellC(c, 22, -26, 4.4, 3, 0.6, '#D9303A', '#7A1620', 1.6);
+  rrC(c, -20, 4, 40, 10, 3, '#8A5A3A', '#4E2E1A', 2.6);
+  circC(c, 0, -2, 7, '#D9303A', '#7A1620', 2); circC(c, 0, -2, 3, '#FFE08A');
+});
+
+exReg('suitcase', (c) => {
+  c.beginPath(); c.arc(0, -22, 10, Math.PI, TAU); c.strokeStyle = '#6E4E1E'; c.lineWidth = 4.4; c.stroke();
+  rrC(c, -28, -22, 56, 44, 6, linC(c, 0, -22, 0, 22, [[0, '#C98A4A'], [1, '#8A5A2A']]), '#4E2E14', 3.4);
+  lineC(c, -28, -4, 28, -4, '#4E2E14', 2.6); lineC(c, -28, 4, 28, 4, '#4E2E14', 2.6);
+  rrC(c, -6, -8, 12, 16, 3, '#E8C56A', '#6E4410', 2.4);
+  circC(c, -19, 0, 3, '#E8C56A', '#6E4410', 1.8); circC(c, 19, 0, 3, '#E8C56A', '#6E4410', 1.8);
+});
+
+exReg('gramophone', (c) => {
+  rrC(c, -18, 10, 36, 18, 4, '#8A5A34', '#4E2E14', 3);
+  rrC(c, -22, 6, 44, 8, 3, '#A06A3E', '#4E2E14', 2.6);
+  circC(c, -6, 2, 16, '#2E2A26', '#0E0C0A', 3); circC(c, -6, 2, 4, '#D9B04A', '#6E4410', 2);
+  c.beginPath(); c.moveTo(-2, 0); c.quadraticCurveTo(16, -6, 22, -26); c.lineTo(32, -30); c.quadraticCurveTo(34, -8, 26, 12); c.quadraticCurveTo(14, 2, -2, 0); c.closePath();
+  c.fillStyle = linC(c, 0, -30, 34, 12, [[0, '#FFD166'], [0.5, '#D99A3A'], [1, '#8A5A1E']]); c.fill(); c.strokeStyle = '#4E2E14'; c.lineWidth = 3; c.stroke();
+  c.beginPath(); c.arc(27, -10, 7, 0, TAU); c.fillStyle = '#6E4414'; c.fill();
+});
+
+exReg('camera', (c) => {
+  rrC(c, -12, -24, 22, 10, 3, '#5E6A78', '#1E2630', 2.6);
+  rrC(c, -26, -14, 52, 34, 6, '#3E4A58', '#1E2630', 3.4);
+  rrC(c, -26, -4, 52, 8, 2, '#C9D4E0', '#1E2630', 1.8);
+  circC(c, 0, 4, 13, '#8A96A8', '#1E2630', 3); circC(c, 0, 4, 8, radC(c, -3, 1, 1, 9, [[0, '#8AD8F5'], [1, '#1E4A6A']]), '#1E2630', 2.4);
+  circC(c, -18, -8, 3.4, '#D9303A', '#7A1620', 1.8); rrC(c, 14, -10, 8, 5, 1.5, '#E8EDF2');
+});
+
+exReg('lunchBox', (c) => {
+  c.beginPath(); c.arc(0, -16, 12, Math.PI, TAU); c.strokeStyle = '#8A6A40'; c.lineWidth = 3.6; c.stroke();
+  rrC(c, -26, -14, 52, 36, 6, linC(c, 0, -14, 0, 22, [[0, '#7FB8C9'], [1, '#3E7A8A']]), '#1E4A58', 3.2);
+  lineC(c, -26, -2, 26, -2, '#1E4A58', 2.6);
+  rrC(c, -7, -18, 14, 10, 3, '#E8EDF2', '#3E4A58', 2.2);
+  starC(c, 0, 8, 7, '#E8C56A');
+  circC(c, 0, 8, 2.6, '#D9303A');
+});
+
+exReg('radio', (c) => {
+  lineC(c, 14, -12, 26, -32, '#8A96A8', 2.8); circC(c, 26, -32, 2.6, '#8A96A8');
+  rrC(c, -24, -14, 48, 34, 6, '#C97A3A', '#5E3A16', 3.2);
+  circC(c, -10, 4, 9, '#D9C49A', '#5E3A16', 2.6);
+  for (let i = 0; i < 4; i++) lineC(c, -15, 0 + i * 2.6, -5, 0 + i * 2.6, '#5E3A16', 1.4);
+  for (let i = 0; i < 3; i++) rrC(c, 4, -8 + i * 9, 15, 5, 2, '#F2E3C0', '#5E3A16', 1.8);
+});
+
+exReg('badgeMetro', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(255,224,150,0.25)', 'rgba(0,0,0,0)');
+  circC(c, 0, -26, 4.4, '#E8C56A', '#6E4410', 2);
+  circC(c, 0, 0, 23, '#D9303A', '#7A1620', 3.4);
+  circC(c, 0, 0, 17, '#F2C14E', '#8A5A10', 2.6);
+  c.fillStyle = '#7A1620'; c.font = 'bold 20px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('М', 0, 2);
+});
+
+exReg('coinOld', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(255,224,150,0.25)', 'rgba(0,0,0,0)');
+  circC(c, 0, 0, 23, '#C9A050', '#6E4410', 3.4);
+  circC(c, 0, 0, 18, null, '#8A6A2E', 2);
+  starC(c, 0, 1, 11, '#E8D08A', -Math.PI / 2);
+  circC(c, 0, 0, 3.4, '#8A6A2E');
+  for (let i = 0; i < 12; i++) { const a = i * TAU / 12; circC(c, Math.cos(a) * 20.5, Math.sin(a) * 20.5, 1.2, '#6E4410'); }
+});
+
+exReg('microphone', (c) => {
+  rrC(c, -10, -30, 20, 30, 10, linC(c, -10, 0, 10, 0, [[0, '#C9D4E0'], [1, '#5E6A78']]), '#2E3A48', 3);
+  for (let i = 0; i < 4; i++) lineC(c, -8, -24 + i * 6, 8, -24 + i * 6, '#2E3A48', 1.8);
+  c.beginPath(); c.arc(0, 2, 16, 0.15, Math.PI - 0.15); c.strokeStyle = '#3E4A58'; c.lineWidth = 4; c.stroke();
+  lineC(c, 0, 18, 0, 30, '#3E4A58', 5); ellC(c, 0, 31, 16, 4.4, 0, '#3E4A58', '#1E2630', 2.4);
+  rrC(c, -3, -6, 6, 6, 2, '#D9303A');
+});
+
+
+exReg('umbrella', (c) => {
+  c.save(); c.rotate(0.35);
+  polyC(c, [[0, -30], [9, -14], [11, 10], [0, 14], [-11, 10], [-9, -14]], linC(c, -10, 0, 10, 0, [[0, '#D9304A'], [0.5, '#F25A6A'], [1, '#8A1626']]), '#5E1020', 3);
+  lineC(c, 0, -30, 0, -20, '#5E1020', 3);
+  lineC(c, -5, -14, -3, 10, '#8A1626', 2); lineC(c, 5, -14, 3, 10, '#8A1626', 2);
+  lineC(c, 0, 14, 0, 26, '#6E4E1E', 4);
+  c.beginPath(); c.arc(5, 26, 5, Math.PI, TAU); c.strokeStyle = '#6E4E1E'; c.lineWidth = 4; c.stroke();
+  rrC(c, -8, -12, 6, 6, 1.5, '#E8C56A', '#6E4410', 1.6);
+  c.restore();
+});
+
+// ── Эра Спор и финал ──
+exReg('sporeTablet', (c) => {
+  rrC(c, -20, -26, 40, 52, 6, linC(c, 0, -26, 0, 26, [[0, '#B8C4B0'], [1, '#7A8A78']]), '#3E4E40', 3.4);
+  circC(c, 0, -14, 6, '#8FD8B0'); rrC(c, -2, -14, 4, 8, 2, '#8FD8B0');
+  c.beginPath(); for (let a = 0; a < TAU * 1.4; a += 0.3) { const r = 1 + a * 0.9; const px = Math.cos(a) * r, py = 3 + Math.sin(a) * r; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.strokeStyle = '#8FD8B0'; c.lineWidth = 2.4; c.stroke();
+  lineC(c, -9, 16, 9, 16, '#8FD8B0', 2.4); lineC(c, -9, 20, 5, 20, '#8FD8B0', 2.4);
+});
+
+exReg('loreTablet', (c) => {
+  glowC(c, 0, 0, 40, 'rgba(120,240,210,0.3)', 'rgba(0,0,0,0)');
+  polyC(c, [[-26, -20], [0, -24], [26, -20], [26, 22], [0, 26], [-26, 22]], '#8A9A8A', '#3E4E40', 3);
+  lineC(c, 0, -24, 0, 26, '#3E4E40', 2.6);
+  [[-18, -12, 10], [-18, -4, 12], [-18, 4, 8], [-18, 12, 11], [8, -12, 10], [8, -4, 12], [8, 4, 9], [8, 12, 10]].forEach(([x, y, w]) => lineC(c, x, y, x + w, y, '#8FF0D8', 2.2));
+});
+
+exReg('totem', (c) => {
+  rrC(c, -12, -30, 24, 58, 6, linC(c, -12, 0, 12, 0, [[0, '#C98A4A'], [0.5, '#E8A860'], [1, '#9A5E2E']]), '#5E3A16', 3.2);
+  polyC(c, [[-12, -30], [-22, -22], [-12, -20]], '#7FD8A8', '#2E6A48', 2.2); polyC(c, [[12, -30], [22, -22], [12, -20]], '#7FD8A8', '#2E6A48', 2.2);
+  rrC(c, -18, -14, 36, 8, 3, '#B8743A', '#5E3A16', 2.4);
+  circC(c, 0, -21, 7, '#F2E3C0', '#5E3A16', 2.4); circC(c, -2, -22, 2.4, '#3E2A14'); circC(c, 2, -22, 2.4, '#3E2A14');
+  rrC(c, -6, -8, 12, 5, 2, '#3E2A14');
+  circC(c, 0, 8, 7, '#F2E3C0', '#5E3A16', 2.4); circC(c, -2, 7, 2.4, '#3E2A14'); circC(c, 2, 7, 2.4, '#3E2A14');
+  c.beginPath(); c.arc(0, 20, 5, 0, Math.PI); c.strokeStyle = '#3E2A14'; c.lineWidth = 2.4; c.stroke();
+});
+
+exReg('idol', (c) => {
+  glowC(c, 0, -4, 40, 'rgba(120,240,210,0.35)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.moveTo(0, -26); c.bezierCurveTo(-22, -26, -24, 0, -12, 10); c.bezierCurveTo(-16, 20, -20, 28, -12, 28); c.lineTo(12, 28); c.bezierCurveTo(20, 28, 16, 20, 12, 10); c.bezierCurveTo(24, 0, 22, -26, 0, -26); c.closePath();
+  c.fillStyle = linC(c, -18, -26, 18, 28, [[0, '#7FD8B8'], [1, '#2E7A6A']]); c.fill(); c.strokeStyle = '#124A44'; c.lineWidth = 3; c.stroke();
+  ellC(c, -7, -8, 4, 6, 0, '#124A44'); ellC(c, 7, -8, 4, 6, 0, '#124A44');
+  circC(c, -7, -9, 1.6, '#C8FFF0'); circC(c, 7, -9, 1.6, '#C8FFF0');
+  lineC(c, -5, 2, 5, 2, '#124A44', 2.4);
+  lineC(c, 0, -26, 0, -36, '#124A44', 4); circC(c, 0, -38, 4.4, '#FFE06A', '#8A5A10', 2);
+});
+
+exReg('amphora', (c) => {
+  c.strokeStyle = '#C97A3A'; c.lineWidth = 5; c.beginPath(); c.arc(-16, -12, 8, 0.4, 2.4); c.stroke(); c.beginPath(); c.arc(16, -12, 8, Math.PI - 2.4, Math.PI - 0.4); c.stroke();
+  c.strokeStyle = '#6E3E14'; c.lineWidth = 1.8; c.beginPath(); c.arc(-16, -12, 8, 0.4, 2.4); c.stroke(); c.beginPath(); c.arc(16, -12, 8, Math.PI - 2.4, Math.PI - 0.4); c.stroke();
+  c.beginPath(); c.moveTo(-12, -20); c.quadraticCurveTo(-24, 0, -12, 22); c.quadraticCurveTo(0, 28, 12, 22); c.quadraticCurveTo(24, 0, 12, -20); c.closePath();
+  c.fillStyle = linC(c, -18, 0, 18, 0, [[0, '#D98A4A'], [0.5, '#E8A05A'], [1, '#B86A2E']]); c.fill(); c.strokeStyle = '#6E3E14'; c.lineWidth = 3; c.stroke();
+  rrC(c, -14, -26, 28, 8, 3, '#C97A3A', '#6E3E14', 2.6);
+  lineC(c, -16, 2, 16, 2, '#6E3E14', 2.2); lineC(c, -14, 10, 14, 10, '#6E3E14', 2.2);
+  ellC(c, -6, -4, 2.6, 8, 0.2, 'rgba(255,255,255,0.3)');
+});
+
+exReg('flute', (c) => {
+  c.rotate(-0.6);
+  rrC(c, -30, -4, 60, 9, 4.5, linC(c, 0, -4, 0, 5, [[0, '#F2E8C8'], [1, '#C9B080']]), '#7A5A2E', 2.6);
+  for (let i = 0; i < 4; i++) circC(c, -18 + i * 10, 0, 2.2, '#4E3216');
+  circC(c, 26, 0, 4.4, '#D9C49A', '#7A5A2E', 2);
+});
+
+exReg('drum', (c) => {
+  circC(c, 0, 0, 24, '#C98A4A', '#5E3A16', 3.4);
+  circC(c, 0, 0, 18, '#F2E3C0', '#9A6A3A', 2.4);
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8; lineC(c, Math.cos(a) * 18, Math.sin(a) * 18, Math.cos(a) * 24, Math.sin(a) * 24, '#5E3A16', 2.6); }
+  lineC(c, -12, 8, 10, -10, '#6E4414', 3.4); circC(c, 11, -11, 4.4, '#E8C56A', '#6E4414', 2);
+  lineC(c, -6, 12, 14, -16, '#6E4414', 3.4); circC(c, 15, -17, 4, '#E8C56A', '#6E4414', 2);
+});
+
+exReg('necklace', (c) => {
+  c.beginPath(); c.arc(0, -4, 24, 0.15 * Math.PI, 0.85 * Math.PI); c.strokeStyle = '#C9A050'; c.lineWidth = 3.4; c.stroke();
+  for (let i = 0; i <= 6; i++) {
+    const a = 0.15 * Math.PI + i * (0.7 * Math.PI) / 6, x = Math.cos(a) * 24, y = -4 + Math.sin(a) * 24;
+    if (i === 3) glowC(c, x, y, 16, 'rgba(130,245,225,0.6)', 'rgba(0,0,0,0)');
+    circC(c, x, y, i === 3 ? 5.4 : 3.4, i === 3 ? '#7FE8D8' : '#B0F5EA', '#1E6A64', 1.8);
+  }
+});
+
+exReg('chalice', (c) => {
+  glowC(c, 0, 0, 38, 'rgba(255,224,150,0.35)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.moveTo(-18, -22); c.quadraticCurveTo(-18, 6, 0, 8); c.quadraticCurveTo(18, 6, 18, -22); c.closePath();
+  c.fillStyle = linC(c, -18, -22, 18, 8, [[0, '#FFF0B0'], [0.5, '#E8B84A'], [1, '#A8701E']]); c.fill(); c.strokeStyle = '#6E4410'; c.lineWidth = 3; c.stroke();
+  ellC(c, 0, -22, 18, 5, 0, '#7FD8C0', '#2E7A6A', 2.4);
+  lineC(c, 0, 8, 0, 20, '#6E4410', 8); lineC(c, 0, 8, 0, 20, '#E8B84A', 4.6);
+  ellC(c, 0, 24, 14, 5, 0, '#E8B84A', '#6E4410', 3);
+  circC(c, 11, -8, 3.4, '#7FD8C0', '#2E7A6A', 1.6); circC(c, 13, 2, 2.6, '#7FD8C0', '#2E7A6A', 1.6); circC(c, 9, 10, 2, '#7FD8C0', '#2E7A6A', 1.4);
+});
+
+exReg('maskGold', (c) => {
+  glowC(c, 0, 0, 40, 'rgba(255,210,120,0.45)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.moveTo(-22, -12); c.quadraticCurveTo(-24, 14, -8, 20); c.quadraticCurveTo(0, 12, 8, 20); c.quadraticCurveTo(24, 14, 22, -12); c.quadraticCurveTo(12, -24, 0, -16); c.quadraticCurveTo(-12, -24, -22, -12); c.closePath();
+  c.fillStyle = linC(c, -20, -20, 20, 22, [[0, '#FFF0B0'], [0.5, '#E8B84A'], [1, '#A8701E']]); c.fill(); c.strokeStyle = '#6E4410'; c.lineWidth = 3; c.stroke();
+  ellC(c, -10, -4, 6, 3.6, 0.15, '#3A2408'); ellC(c, 10, -4, 6, 3.6, -0.15, '#3A2408');
+  circC(c, 0, -14, 3, '#B83A4A', '#6E1E2A', 1.6);
+  lineC(c, -4, 10, 4, 10, '#6E4410', 2.2);
+});
+
+exReg('featherPeacock', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(80,220,190,0.35)', 'rgba(0,0,0,0)');
+  c.save(); c.rotate(-0.4);
+  ellC(c, 0, 0, 26, 10, 0, '#2EA88A', '#0E4E4A', 3);
+  ellC(c, 6, -2, 14, 4.4, 0.15, 'rgba(255,255,255,0.3)');
+  circC(c, 4, 0, 5.8, '#F2C14E', '#0E4E4A', 2); circC(c, 4, 0, 3, '#2E4AC0');
+  lineC(c, -28, 4, 28, -4, '#E8FFF8', 2.6);
+  c.restore();
+});
+
+exReg('goldenFeather', (c) => {
+  glowC(c, 0, 0, 38, 'rgba(255,210,110,0.55)', 'rgba(0,0,0,0)');
+  c.save(); c.rotate(-0.5);
+  ellC(c, 0, 0, 26, 10, 0, '#FFD166', '#A8601E', 3);
+  ellC(c, 6, -2, 14, 4.4, 0.15, 'rgba(255,255,255,0.45)');
+  circC(c, 4, 0, 5, '#FFFFFF', '#A8601E', 1.8); circC(c, 4, 0, 2.4, '#E8A33D');
+  lineC(c, -28, 4, 28, -4, '#FFF6C8', 2.6);
+  c.restore();
+});
+
+exReg('crownSpore', (c) => {
+  glowC(c, 0, 0, 42, 'rgba(130,245,225,0.45)', 'rgba(0,0,0,0)');
+  polyC(c, [[-22, 16], [-26, -14], [-12, 0], [0, -24], [12, 0], [26, -14], [22, 16]], linC(c, 0, -24, 0, 16, [[0, '#FFF6C8'], [0.5, '#F2C14E'], [1, '#B8742A']]), '#6E4410', 3.2);
+  rrC(c, -24, 12, 48, 10, 4, '#E8B84A', '#6E4410', 2.8);
+  circC(c, -26, -15, 4.4, '#7FE8D8', '#1E6A64', 2); circC(c, 0, -25, 5, '#7FE8D8', '#1E6A64', 2); circC(c, 26, -15, 4.4, '#7FE8D8', '#1E6A64', 2);
+  circC(c, 0, 17, 3.6, '#D9304A', '#6E1020', 1.6);
+});
+
+exReg('amulet', (c) => {
+  glowC(c, 0, 4, 40, 'rgba(180,120,240,0.5)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.moveTo(-20, -26); c.quadraticCurveTo(0, -12, 20, -26); c.strokeStyle = '#8A6A40'; c.lineWidth = 3; c.stroke();
+  circC(c, 0, 6, 18, '#C9A050', '#6E4410', 3.2);
+  c.beginPath(); c.moveTo(0, -8); c.bezierCurveTo(-16, 0, -10, 16, 0, 10); c.bezierCurveTo(10, 16, 16, 0, 0, -8); c.closePath(); c.fillStyle = radC(c, -2, 0, 1, 14, [[0, '#F0D0FF'], [0.6, '#9A5AD0'], [1, '#4E2A8A']]); c.fill(); c.strokeStyle = '#3A1E6A'; c.lineWidth = 2.4; c.stroke();
+  circC(c, 0, 16, 2.6, '#E8D0FF');
+});
+
+exReg('scepter', (c) => {
+  glowC(c, 0, -16, 36, 'rgba(255,210,120,0.5)', 'rgba(0,0,0,0)');
+  c.rotate(0.35);
+  lineC(c, 0, -10, 0, 30, '#6E4410', 8); lineC(c, 0, -10, 0, 30, '#E8B84A', 4.6);
+  for (let i = 0; i < 3; i++) lineC(c, -5, 6 + i * 8, 5, 6 + i * 8, '#7FD8C0', 2.6);
+  circC(c, 0, -16, 12, '#E8B84A', '#6E4410', 3);
+  circC(c, 0, -16, 6, radC(c, -2, -18, 1, 8, [[0, '#E8FFFC'], [0.6, '#7FE8D8'], [1, '#2E9A8A']]), '#1E6A64', 2.2);
+  circC(c, -12, -10, 4, '#7FE8D8', '#1E6A64', 1.8); circC(c, 12, -10, 4, '#7FE8D8', '#1E6A64', 1.8);
+});
+
+exReg('censer', (c) => {
+  c.beginPath(); c.arc(0, -8, 16, Math.PI, TAU); c.strokeStyle = '#C9A050'; c.lineWidth = 3; c.stroke();
+  lineC(c, 0, -26, 0, -34, '#C9A050', 3.4); circC(c, 0, -36, 3.4, '#C9A050', '#6E4410', 1.8);
+  [[-8, -20, 6], [6, -24, 8], [-2, -30, 5]].forEach(([x, y, r]) => glowC(c, x, y, r + 6, 'rgba(220,240,255,0.55)', 'rgba(220,240,255,0)'));
+  ellC(c, 0, 6, 18, 14, 0, '#C9A050', '#6E4410', 3);
+  ellC(c, 0, -4, 14, 5, 0, '#B88A3A', '#6E4410', 2.4);
+  for (let i = -1; i <= 1; i++) lineC(c, i * 8, -2, i * 8, 16, '#6E4410', 2);
+});
+
+exReg('mirrorObsidian', (c) => {
+  glowC(c, 0, 0, 38, 'rgba(160,120,240,0.4)', 'rgba(0,0,0,0)');
+  polyC(c, [[0, -28], [18, -8], [10, 22], [-12, 16], [-18, -8]], linC(c, -16, -28, 16, 22, [[0, '#5E4A9A'], [0.5, '#2E2452'], [1, '#0E0A1E']]), '#8A7AC8', 3.4);
+  lineC(c, -7, -16, 5, -4, 'rgba(200,170,255,0.7)', 4);
+  circC(c, 2, 10, 2.6, 'rgba(200,170,255,0.8)');
+  circC(c, -3, 2, 8, null, 'rgba(180,140,255,0.35)', 2.4);
+});
+
+exReg('sealCurator', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(180,120,240,0.45)', 'rgba(0,0,0,0)');
+  c.beginPath(); for (let i = 0; i <= 16; i++) { const a = i * TAU / 16, r = 22 + (i % 2 ? 3.5 : -1); if (i === 0) c.moveTo(Math.cos(a) * r, Math.sin(a) * r); else c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath();
+  c.fillStyle = '#6E3AA8'; c.fill(); c.strokeStyle = '#3A1E6A'; c.lineWidth = 2.6; c.stroke();
+  circC(c, 0, 0, 15, '#8A52C8', '#3A1E6A', 2);
+  c.beginPath(); for (let a = 0; a < TAU * 1.9; a += 0.2) { const r = 1.5 + a * 2.2; const px = Math.cos(a) * r, py = Math.sin(a) * r; if (a === 0) c.moveTo(px, py); else c.lineTo(px, py); } c.strokeStyle = '#E8D0FF'; c.lineWidth = 2.4; c.stroke();
+});
+
+exReg('silverBucket', (c) => {
+  glowC(c, 0, 0, 34, 'rgba(200,230,255,0.35)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(0, -10, 20, Math.PI, TAU); c.strokeStyle = '#5E6A78'; c.lineWidth = 3.4; c.stroke();
+  polyC(c, [[-20, -10], [20, -10], [15, 26], [-15, 26]], linC(c, -20, 0, 20, 0, [[0, '#8A96A8'], [0.35, '#E8EEF4'], [0.7, '#B8C4D0'], [1, '#6E7A88']]), '#3E4A58', 3.2);
+  ellC(c, 0, -10, 20, 5.4, 0, '#4E7A9A', '#3E4A58', 2.6);
+  ellC(c, 0, 26, 15, 4.4, 0, null, '#3E4A58', 2.6);
+  lineC(c, -9, -2, -7, 20, 'rgba(255,255,255,0.6)', 2.6);
+  circC(c, -12, -13, 2.2, '#5E6A78'); circC(c, 12, -13, 2.2, '#5E6A78');
+});
+
+exReg('memoryLamp', (c) => {
+  glowC(c, 0, -4, 42, 'rgba(140,200,255,0.6)', 'rgba(140,200,255,0)');
+  c.beginPath(); c.arc(0, -28, 6, Math.PI, TAU); c.strokeStyle = '#C9A050'; c.lineWidth = 3.4; c.stroke();
+  rrC(c, -14, -24, 28, 7, 3, '#C9A050', '#6E4410', 2.6);
+  rrC(c, -12, -18, 24, 32, 9, radC(c, -3, -4, 2, 24, [[0, '#F0FAFF'], [0.5, '#8AC8F5'], [1, '#3E6AB0']]), '#2E3A5A', 3.2);
+  lineC(c, -5, -16, -5, 12, 'rgba(50,80,130,0.6)', 2.2); lineC(c, 5, -16, 5, 12, 'rgba(50,80,130,0.6)', 2.2);
+  ellC(c, 0, 2, 4, 9, 0, '#FFF8D0');
+  rrC(c, -16, 12, 32, 9, 4, '#C9A050', '#6E4410', 3);
+  circC(c, 0, 27, 3.4, '#C9A050', '#6E4410', 1.8);
+});
+
+// ── свадьба ──
+exReg('weddingInvite', (c) => {
+  c.rotate(-0.1);
+  rrC(c, -24, -17, 48, 34, 3, '#FFF6E8', '#B99B6C', 3);
+  c.beginPath(); c.moveTo(-24, -17); c.lineTo(0, 3); c.lineTo(24, -17); c.strokeStyle = '#D9A441'; c.lineWidth = 2.6; c.stroke();
+  circC(c, 0, 3, 6.6, '#D9304A', '#8A1E30', 2.4); starC(c, 0, 3, 3.4, '#FFD166');
+  lineC(c, -16, -10, -4, -1, '#D9A441', 1.8); lineC(c, 16, -10, 4, -1, '#D9A441', 1.8);
+});
+
+exReg('boutonniere', (c) => {
+  exStem(c, 0, 26, 0, 2, 3, '#3E7A3A', 3.6);
+  exLeaf(c, -11, 12, 11, 4.4, -0.7, '#4E8A3E'); exLeaf(c, 11, 14, 11, 4.4, 0.7, '#5E9B45');
+  for (let i = 0; i < 5; i++) { c.save(); c.translate(0, -6); c.rotate(i * TAU / 5); ellC(c, 0, -10, 6, 9, 0, '#FFF0F6', '#C98AA0', 2.2); c.restore(); }
+  circC(c, 0, -6, 4.4, '#F2C14E', '#B8860E', 1.8);
+  polyC(c, [[-8, 16], [8, 16], [6, 24], [-6, 24]], '#D9A441', '#6E4410', 2);
+});
+
+exReg('tiara', (c) => {
+  glowC(c, 0, -4, 40, 'rgba(255,220,150,0.5)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(0, 16, 26, Math.PI * 1.05, Math.PI * 1.95); c.strokeStyle = '#C9A050'; c.lineWidth = 8; c.stroke(); c.strokeStyle = '#F2D98A'; c.lineWidth = 4.4; c.stroke();
+  [[-16, -8, 10], [-8, -16, 13], [0, -22, 16], [8, -16, 13], [16, -8, 10]].forEach(([x, y, h], i) => {
+    polyC(c, [[x - 6, y + h * 0.6], [x, y - h * 0.5], [x + 6, y + h * 0.6]], '#F2D98A', '#8A6A2E', 2.2);
+    circC(c, x, y + h * 0.05, 3, i === 2 ? '#7FE8D8' : '#FFF8E6', '#8A6A2E', 1.6);
+  });
+});
+
+exReg('champagne', (c) => {
+  c.rotate(-0.3);
+  rrC(c, -9, -6, 18, 30, 5, linC(c, -9, 0, 9, 0, [[0, '#2E5A3A'], [0.5, '#4E8A5A'], [1, '#1E3E28']]), '#0E2A18', 3);
+  rrC(c, -6, -20, 12, 16, 3, '#3E6A48', '#0E2A18', 2.8);
+  rrC(c, -7, -26, 14, 8, 2, '#E8C56A', '#6E4410', 2.4);
+  rrC(c, -8, -17, 16, 6, 2, '#E8C56A'); rrC(c, -7, 6, 14, 14, 3, '#F2E3C0', '#B99B6C', 1.8);
+  [[14, -26, 2], [20, -16, 1.6], [10, -32, 1.8]].forEach(([x, y, r]) => circC(c, x, y, r, '#FFF0B0'));
+});
+
+exReg('dove', (c) => {
+  c.rotate(-0.1);
+  polyC(c, [[-18, 4], [-34, 0], [-20, 10]], '#E8EEF4', '#9AA8B8', 2.4);
+  polyC(c, [[-14, 10], [-28, 20], [-10, 14]], '#E8EEF4', '#9AA8B8', 2.2);
+  ellC(c, 0, 4, 20, 12, 0, '#FFFFFF', '#9AA8B8', 3);
+  polyC(c, [[-2, 0], [-22, -16], [-14, -2], [-20, 10]], '#F2F6FA', '#9AA8B8', 2.6);
+  ellC(c, 6, -14, 8.4, 8.4, 0, '#FFFFFF', '#9AA8B8', 3);
+  polyC(c, [[12, -15], [22, -12], [12, -10]], '#F2A030', '#8A5410', 1.8);
+  circC(c, 8, -16, 1.8, '#3E2A14');
+  ellC(c, 11, 0, 3.4, 2.2, 0.5, '#5EB85A', '#2E6A3A', 1.4);
+});
+
+exReg('horseshoe', (c) => {
+  glowC(c, 0, 0, 34, 'rgba(255,224,150,0.3)', 'rgba(0,0,0,0)');
+  c.save(); c.rotate(-0.3);
+  c.beginPath(); c.arc(0, 2, 20, -Math.PI * 0.2, Math.PI * 1.2); c.lineTo(Math.cos(Math.PI * 1.2) * 10, 2 + Math.sin(Math.PI * 1.2) * 10); c.arc(0, 2, 10, Math.PI * 1.2, -Math.PI * 0.2, true); c.closePath();
+  c.fillStyle = linC(c, -20, -18, 20, 22, [[0, '#E8EEF4'], [0.5, '#B8C4D0'], [1, '#6E7A88']]); c.fill(); c.strokeStyle = '#3E4A58'; c.lineWidth = 3.2; c.lineJoin = 'round'; c.stroke();
+  [0.35, 0.5, 0.65].forEach((k) => { const a = Math.PI * k; circC(c, Math.cos(a) * 15, 2 + Math.sin(a) * 15, 2, '#3E4A58'); });
+  c.restore();
+});
+
+exReg('lace', (c) => {
+  c.rotate(0.12);
+  polyC(c, [[-24, -18], [24, -18], [26, 12], [0, 24], [-26, 12]], '#FFF8F0', '#C9A8B8', 2.8);
+  for (let i = 0; i < 6; i++) circC(c, -21 + i * 8.4, 14 + (i % 2 ? 4 : 0), 4, '#FFF8F0', '#C9A8B8', 2);
+  c.beginPath(); c.arc(0, -6, 9, 0, TAU); c.strokeStyle = '#E8B0C0'; c.lineWidth = 2; c.stroke();
+  for (let i = 0; i < 6; i++) { const a = i * TAU / 6; ellC(c, Math.cos(a) * 9, -6 + Math.sin(a) * 9, 4, 2.4, a, '#FFE0EA', '#D99AB0', 1.4); }
+  circC(c, 0, -6, 3, '#E87A9A');
+});
+
+exReg('cakeTopper', (c) => {
+  glowC(c, 0, 0, 36, 'rgba(255,224,160,0.3)', 'rgba(0,0,0,0)');
+  c.beginPath(); c.arc(-9, -16, 6, 0, TAU); c.fillStyle = '#F2C9A0'; c.fill(); c.strokeStyle = '#8A5A3A'; c.lineWidth = 2.2; c.stroke();
+  polyC(c, [[-16, -10], [-2, -10], [-1, 14], [-17, 14]], '#3E4A6A', '#1E2636', 2.4);
+  c.beginPath(); c.arc(9, -16, 6, 0, TAU); c.fillStyle = '#F2C9A0'; c.fill(); c.strokeStyle = '#8A5A3A'; c.lineWidth = 2.2; c.stroke();
+  polyC(c, [[10, -10], [22, -10], [20, 14], [8, 14]], '#FFFFFF', '#9AA8B8', 2.4);
+  polyC(c, [[18, -10], [28, 6], [22, 8]], '#FFFFFF', '#9AA8B8', 2.2);
+  rrC(c, -18, 12, 38, 7, 3, '#E8C56A', '#6E4410', 2.4);
+  circC(c, -9, -22, 4, '#3E2A14'); circC(c, 9, -22, 4, '#D9B04A', '#6E4410', 1.6);
+});
+
+exReg('ringBox', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(255,224,150,0.3)', 'rgba(0,0,0,0)');
+  rrC(c, -20, -8, 40, 28, 5, '#C9405A', '#6E1628', 3.2);
+  c.save(); c.translate(0, -8); c.rotate(-0.5); rrC(c, -20, -16, 40, 16, 5, '#D95A72', '#6E1628', 3); c.restore();
+  ellC(c, 0, -6, 13, 5, 0, '#FFF0F6', '#C98AA0', 2.2);
+  c.beginPath(); c.arc(0, -12, 7, 0, TAU); c.strokeStyle = '#E8C56A'; c.lineWidth = 4.4; c.stroke(); c.strokeStyle = '#B88A3A'; c.lineWidth = 1.6; c.stroke();
+  polyC(c, [[4, -19], [9, -16], [4, -12]], '#7FE8F0', '#1E6A8A', 2);
+  rrC(c, -4, 6, 8, 8, 2, '#E8C56A', '#6E4410', 2);
+});
+
+exReg('topHat', (c) => {
+  c.rotate(0.12);
+  rrC(c, -20, -24, 40, 40, 5, linC(c, -20, 0, 20, 0, [[0, '#2E2A36'], [0.5, '#4E4A5A'], [1, '#1E1A26']]), '#0E0C14', 3.2);
+  rrC(c, -21, 10, 42, 8, 3, '#D9304A', '#7A1620', 2.4);
+  ellC(c, 0, 20, 30, 7, 0, '#3E3A4A', '#0E0C14', 3);
+  ellC(c, -8, -14, 4, 12, 0.1, 'rgba(255,255,255,0.25)');
+  circC(c, 12, 14, 3.6, '#F2C14E', '#8A5A10', 1.6);
+});
+
+exReg('weddingCake', (c) => {
+  rrC(c, -24, 10, 48, 14, 3, '#FFF3E0', '#B99B6C', 2.8);
+  rrC(c, -18, -4, 36, 14, 3, '#FFF8EE', '#B99B6C', 2.8);
+  rrC(c, -12, -16, 24, 12, 3, '#FFFFFF', '#B99B6C', 2.6);
+  c.fillStyle = '#F2A0C0'; c.fillRect(-24, 8, 48, 4); c.fillRect(-18, -6, 36, 4); c.fillRect(-12, -18, 24, 3);
+  [[-14, -2], [0, -1], [14, -2], [-8, -14], [8, -14]].forEach(([x, y]) => circC(c, x, y, 2.6, '#E0304A'));
+  circC(c, 0, -24, 4, '#E0304A', '#6E1020', 1.8); lineC(c, 0, -28, 2, -34, '#3E7A3A', 2.4);
+});
+
+exReg('champagneGlass', (c) => {
+  glowC(c, 0, -6, 34, 'rgba(255,224,150,0.4)', 'rgba(0,0,0,0)');
+  lineC(c, 0, -2, 0, 20, '#8A96A8', 3.4); ellC(c, 0, 22, 13, 4.4, 0, '#C9D4E0', '#4E5A68', 2.6);
+  c.beginPath(); c.moveTo(-12, -26); c.quadraticCurveTo(-12, -4, 0, -2); c.quadraticCurveTo(12, -4, 12, -26); c.closePath();
+  c.fillStyle = 'rgba(235,246,250,0.65)'; c.fill(); c.strokeStyle = '#8A96A8'; c.lineWidth = 2.8; c.stroke();
+  c.save(); c.clip(); rrC(c, -12, -20, 24, 20, 4, '#F2C14E'); [[-4, -16, 1.6], [4, -12, 1.8], [0, -8, 1.4]].forEach(([x, y, r]) => circC(c, x, y, r, '#FFF6C8')); c.restore();
+  lineC(c, -7, -20, -5, -8, 'rgba(255,255,255,0.7)', 2.4);
+});
+
+exReg('confetti', (c) => {
+  [[-14, -16, 0.4, '#E0304A'], [2, -22, -0.5, '#F2C14E'], [16, -12, 0.8, '#3E8AE8'], [-20, 0, -0.3, '#3EC05A'], [-4, -2, 0.6, '#F27AA8'], [12, 2, -0.8, '#8A4AD8'], [-10, 14, 0.2, '#F2A030'], [6, 16, -0.4, '#3E8AE8'], [20, 14, 0.5, '#E0304A'], [-22, -12, 0.9, '#7FE8D8'], [0, 24, 0.1, '#F2C14E'], [22, -2, -0.2, '#3EC05A']].forEach(([x, y, r, col]) => { c.save(); c.translate(x, y); c.rotate(r); rrC(c, -5, -3, 10, 6, 1.6, col, 'rgba(0,0,0,0.3)', 1.4); c.restore(); });
+});
+
+exReg('garter', (c) => {
+  c.beginPath(); c.ellipse(0, 0, 24, 12, -0.25, 0, TAU); c.strokeStyle = '#F2A0C0'; c.lineWidth = 8; c.stroke(); c.strokeStyle = '#B05A7A'; c.lineWidth = 2; c.stroke();
+  c.beginPath(); c.ellipse(0, 0, 24, 12, -0.25, Math.PI * 0.1, Math.PI * 0.9); c.strokeStyle = '#FFF0F6'; c.lineWidth = 4; c.stroke();
+  circC(c, 18, 6, 7, '#7FD8F0', '#1E5A8A', 2.4); circC(c, 16, 4, 2.4, 'rgba(255,255,255,0.8)');
+  for (let i = 0; i < 4; i++) circC(c, -14 + i * 7, 9 + i * 1.2, 2.2, '#FFF0F6');
+});
+
+exReg('ringPillow', (c) => {
+  glowC(c, 0, 0, 32, 'rgba(255,224,150,0.3)', 'rgba(0,0,0,0)');
+  rrC(c, -26, -6, 52, 26, 11, '#F5D0DC', '#A05A74', 3.2);
+  for (let i = 0; i < 5; i++) circC(c, -24 + i * 12, 20, 3, '#F5D0DC', '#A05A74', 1.6);
+  circC(c, -26, 8, 3, '#E8C56A', '#6E4410', 1.6); circC(c, 26, 8, 3, '#E8C56A', '#6E4410', 1.6);
+  c.beginPath(); c.arc(0, -10, 9, 0, TAU); c.strokeStyle = '#E8C56A'; c.lineWidth = 4.6; c.stroke(); c.strokeStyle = '#A87A2E'; c.lineWidth = 1.6; c.stroke();
+  polyC(c, [[5, -21], [12, -17], [5, -12]], '#7FE8F0', '#1E6A8A', 2.2);
+});
+
+exReg('chronographDial', (c) => {
+  glowC(c, 0, 0, 46, 'rgba(255,215,120,0.65)', 'rgba(0,0,0,0)');
+  circC(c, 0, -28, 4.4, '#E8B84A', '#4E2E0E', 2.2);
+  circC(c, 0, 0, 26, linC(c, -24, -24, 24, 24, [[0, '#FFF0B0'], [0.5, '#E8B84A'], [1, '#8A5A1E']]), '#4E2E0E', 3.6);
+  circC(c, 0, 0, 20, radC(c, -6, -6, 2, 24, [[0, '#FFFDF0'], [1, '#F2DFA8']]), '#6E4410', 2.6);
+  for (let i = 0; i < 12; i++) { const a = i * TAU / 12; lineC(c, Math.cos(a) * 15, Math.sin(a) * 15, Math.cos(a) * 18.4, Math.sin(a) * 18.4, '#6E4410', i % 3 ? 1.8 : 3); }
+  circC(c, 0, -12, 3.4, '#D9304A', '#7A1620', 1.6); circC(c, 0, 12, 3.4, '#3E6AE8', '#1E3A8A', 1.6);
+  lineC(c, 0, 0, 0, -13, '#3E2A14', 3.4); lineC(c, 0, 0, 11, 5, '#3E2A14', 3.4); lineC(c, 0, 0, -6, 9, '#D9304A', 2.4); circC(c, 0, 0, 3, '#6E4410');
+});
+
+exReg('eternityRing', (c) => {
+  glowC(c, 0, 0, 40, 'rgba(255,220,150,0.55)', 'rgba(0,0,0,0)');
+  c.save(); c.rotate(-0.2);
+  c.beginPath(); c.ellipse(0, 6, 20, 16, 0, 0, TAU); c.strokeStyle = '#6E4410'; c.lineWidth = 10; c.stroke(); c.strokeStyle = '#F2C84A'; c.lineWidth = 5.6; c.stroke();
+  for (let i = 0; i < 10; i++) { const a = i * TAU / 10; circC(c, Math.cos(a) * 20, 6 + Math.sin(a) * 16, 2.2, '#FFF6C8'); }
+  polyC(c, [[0, -26], [8, -16], [0, -6], [-8, -16]], '#E8FFFC', '#1E6A8A', 2.6);
+  polyC(c, [[0, -26], [4, -16], [0, -6], [-2, -16]], 'rgba(127,232,240,0.6)');
+  c.restore();
+});
 
 
 // ═══════════════ 20_art_bg_arch_gh.js ═══════════════
@@ -3329,7 +4958,7 @@ const EPISODES = [
       {
         id: 'e1l2', title: 'Тёмный коридор архива', bg: 'cellar', v: 'corridor',
         enter: 'Коридор архива. Ищи предметы — подсказка 💡 вверху поможет',
-        items: ['candle', 'lantern', 'mapOld', 'crystal', 'photo', 'compass'],
+        items: ['candle', 'lantern', 'mapOld', 'photo', 'folderArch', 'stampArch'],
         after: {
           dialog: 'ep1_corridor',
           mini: { type: 'mycelium', seed: 101, steps: 4, sub: 'Коридор архива' },
@@ -3340,7 +4969,7 @@ const EPISODES = [
       {
         id: 'e1l3', title: 'Порог разлома', bg: 'cellar', v: 'rift',
         enter: 'Порог разлома. Найди оставшиеся предметы',
-        items: ['beacon', 'compass', 'crystal', 'hourglass', 'spore', 'photo', 'lantern'],
+        items: ['beacon', 'spore', 'crystal', 'hourglass', 'compass', 'relicDisc', 'keyIron'],
         after: {
           dialog: 'ep1_rift',
           reward: { icon: '🍄', title: 'Новый друг — Тимоша', text: 'Тимоша присоединился к Нике! Он светится, когда доволен, и саркастично комментирует всё остальное. В дневнике — первая записка Веха.' },
@@ -3357,7 +4986,7 @@ const EPISODES = [
       {
         id: 'e2l1', title: 'Оранжерея XIX века', bg: 'greenhouse', v: 'day',
         enter: 'Оранжерея XIX века. Ищи предметы — Тимоша подскажет 💡',
-        items: ['keyMed', 'watering', 'herbarium', 'beacon', 'moss', 'gearBrass', 'cup', 'shears'],
+        items: ['keyMed', 'watering', 'herbarium', 'daisyWhite', 'moss', 'gearBrass', 'cup', 'shears'],
         after: {
           dialog: 'ep2_meet',
           mini: { type: 'herbs', seed: 201, rounds: 8, sub: 'Оранжерея XIX века' },
@@ -3368,7 +4997,7 @@ const EPISODES = [
       {
         id: 'e2l2', title: 'Зимний сад', bg: 'greenhouse', v: 'winter',
         enter: 'Зимний сад. Вечер, огоньки и тишина',
-        items: ['cup', 'seedpacket', 'sproutpot', 'lantern', 'shears', 'bell', 'keyMed', 'moss'],
+        items: ['seedpacket', 'sproutpot', 'bell', 'snowdrop', 'camellia', 'ivyLeaf', 'roseRed', 'trowel'],
         after: {
           dialog: 'ep2_garden',
           mini: { type: 'spores', seed: 202, sub: 'Зимний сад' },
@@ -3379,7 +5008,7 @@ const EPISODES = [
       {
         id: 'e2l3', title: 'Кабинет садовника', bg: 'greenhouse', v: 'room',
         enter: 'Кабинет садовника. Последний рывок эпизода',
-        items: ['book', 'letter', 'magnifier', 'hourglass', 'clock', 'cup', 'candle', 'keyMed'],
+        items: ['book', 'letter', 'spectacles', 'ledger', 'pipe', 'teaTin', 'plantPress', 'gardenGnome'],
         after: {
           dialog: 'ep2_room',
           reward: { icon: '⏳', title: 'Фрагмент Хронографа №1', text: 'Первый осколок древних часов. На нём гравировка: «…время растёт, как плющ».' },
@@ -3397,13 +5026,13 @@ const EPISODES = [
       {
         id: 'e3l1', title: 'Поляна духов', bg: 'forest', v: 'glade',
         enter: 'Поляна духов. Лес гигантских грибов',
-        items: ['lantern', 'compass', 'feather', 'mirror', 'basket', 'spore', 'glowcap'],
+        items: ['feather', 'mirror', 'basket', 'glowcap', 'chanterelle', 'butterflyBlue', 'firefly'],
         after: { dialog: 'ep3_glade', then: 'next' },
       },
       {
         id: 'e3l2', title: 'Мост из грибниц', bg: 'forest', v: 'bridge',
         enter: 'Мост из грибниц. Проверь, что под ногами',
-        items: ['basket', 'glowcap', 'mirror', 'feather', 'lantern', 'moss', 'crystal'],
+        items: ['boletus', 'flyAgaric', 'fernLeaf', 'mintSprig', 'oakLeaf', 'foxglove', 'snail'],
         after: {
           dialog: 'ep3_bridge',
           mini: { type: 'mycelium', seed: 303, steps: 6, sub: 'Мост из грибниц' },
@@ -3414,13 +5043,13 @@ const EPISODES = [
       {
         id: 'e3l3', title: 'Дупло-хранилище', bg: 'forest', v: 'hollow',
         enter: 'Дупло-хранилище. Тут точно что-то прячут',
-        items: ['clock', 'scroll', 'lock', 'crystal', 'bell', 'book', 'hourglass'],
+        items: ['clock', 'scroll', 'lock', 'morel', 'puffball', 'truffle', 'acorn'],
         after: { dialog: 'ep3_hollow', then: 'next' },
       },
       {
         id: 'e3l4', title: 'Тропа огней', bg: 'forest', v: 'lights',
         enter: 'Тропа огней. Куратор уже близко',
-        items: ['lantern', 'compass', 'feather', 'mirror', 'spore', 'glowcap', 'basket', 'clock'],
+        items: ['coralFungus', 'inkCap', 'oysterMush', 'honeyFungus', 'russula', 'parasol', 'glowShroomBlue', 'butterflyOrange'],
         after: {
           dialog: 'ep3_lights',
           mini: { type: 'caps', seed: 304, count: 5, sub: 'Тропа огней' },
@@ -3439,7 +5068,7 @@ const EPISODES = [
       {
         id: 'e4l1', title: 'Ретортная', bg: 'lab', v: 'retort',
         enter: 'Ретортная. Лаборатория алхимика',
-        items: ['flask', 'gearMed', 'vial', 'scroll', 'bowkey', 'note', 'candle', 'book'],
+        items: ['flask', 'gearMed', 'vial', 'bowkey', 'note', 'mortar', 'burner', 'bookRed'],
         after: {
           dialog: 'ep4_retort',
           mini: { type: 'mechanism', seed: 401, slots: 5, sub: 'Ретортная' },
@@ -3450,13 +5079,13 @@ const EPISODES = [
       {
         id: 'e4l2', title: 'Кладовая', bg: 'lab', v: 'pantry',
         enter: 'Кладовая. Мешки, банки и очень много полок',
-        items: ['seedpacket', 'cup', 'bell', 'ink', 'book', 'candle', 'note', 'keyMed'],
+        items: ['apothecaryJar', 'wildStrawberry', 'ink', 'candle', 'jarSpecimen', 'honeyJar', 'appleGreen', 'scales'],
         after: { dialog: 'ep4_pantry', then: 'next' },
       },
       {
         id: 'e4l3', title: 'Кабинет с чертежами', bg: 'lab', v: 'drafting',
         enter: 'Кабинет с чертежами. Профессор Вех где-то рядом',
-        items: ['bird', 'magnifier', 'scroll', 'ink', 'flask', 'gearBrass', 'note', 'letter'],
+        items: ['bird', 'magnifier', 'blueprint', 'flaskBlue', 'flaskGreen', 'barometer', 'compass', 'ruler'],
         after: {
           dialog: 'ep4_drafting',
           mini: { type: 'diff', seed: 402, diffs: 5, sub: 'Кабинет с чертежами' },
@@ -3475,7 +5104,7 @@ const EPISODES = [
       {
         id: 'e5l1', title: 'Вестибюль', bg: 'metro', v: 'hall',
         enter: 'Вестибюль метро 2147 года. Поезд следует до «Вчера»',
-        items: ['ticket', 'token', 'watch', 'mapMetro', 'bulb', 'glove', 'cup', 'bell'],
+        items: ['ticket', 'token', 'watch', 'mapMetro', 'bulb', 'glove', 'punch', 'plateSign'],
         after: {
           dialog: 'ep5_hall',
           mini: { type: 'chronograph', seed: 501, dials: 3, sub: 'Вестибюль' },
@@ -3486,19 +5115,19 @@ const EPISODES = [
       {
         id: 'e5l2', title: 'Вагон-оранжерея', bg: 'metro', v: 'car',
         enter: 'Вагон-оранжерея. Плющ, капсулы и окна в тоннель',
-        items: ['ticket', 'glove', 'cup', 'book', 'lantern', 'moss', 'keyMed', 'watch'],
+        items: ['timetable', 'thermos', 'newspaper', 'hangingFern', 'orchidPurple', 'watering', 'lemon', 'tulipYellow'],
         after: { dialog: 'ep5_car', then: 'next' },
       },
       {
         id: 'e5l3', title: 'Тоннель', bg: 'metro', v: 'tunnel',
         enter: 'Тоннель. Рельсы уходят в бирюзовое свечение',
-        items: ['token', 'bulb', 'glove', 'compass', 'crystal', 'spore', 'keyGreen', 'mirror'],
+        items: ['signalLantern', 'lever', 'whistleConductor', 'lantern', 'keyMetro', 'insulator', 'signalFlag', 'matchbox'],
         after: { dialog: 'ep5_tunnel', then: 'next' },
       },
       {
         id: 'e5l4', title: 'Депо', bg: 'metro', v: 'depot',
         enter: 'Депо. Здесь поезда стоят, как забытые эпохи',
-        items: ['watch', 'mapMetro', 'ticket', 'token', 'glove', 'bulb', 'photo', 'letter'],
+        items: ['suitcase', 'gramophone', 'camera', 'lunchBox', 'radio', 'badgeMetro', 'coinOld', 'clockStation'],
         after: {
           dialog: 'ep5_depot',
           mini: { type: 'diff', seed: 502, diffs: 5, sub: 'Депо' },
@@ -3517,13 +5146,13 @@ const EPISODES = [
       {
         id: 'e6l1', title: 'Площадь первых спор', bg: 'spores', v: 'square',
         enter: 'Площадь первых спор. Заря цивилизации грибниц',
-        items: ['mask', 'bell', 'orb', 'spore', 'crystal', 'compass', 'glowcap', 'scroll'],
+        items: ['orb', 'mask', 'spore', 'sporeTablet', 'totem', 'amphora', 'crystalAmber', 'flute'],
         after: { dialog: 'ep6_square', then: 'next' },
       },
       {
         id: 'e6l2', title: 'Жилые грибницы', bg: 'spores', v: 'dwellings',
         enter: 'Жилые грибницы. Дома-грибы светятся окнами',
-        items: ['orb', 'bell', 'scroll', 'sproutpot', 'glowcap', 'mask', 'lantern', 'spore'],
+        items: ['drum', 'necklace', 'pearlSpore', 'idol', 'puffball', 'basket', 'bookSpore', 'glowShroomBlue'],
         after: {
           dialog: 'ep6_dwellings',
           mini: { type: 'memory', seed: 601, pairs: 6, noise: 4, sub: 'Жилые грибницы' },
@@ -3534,13 +5163,13 @@ const EPISODES = [
       {
         id: 'e6l3', title: 'Храм Хронографа', bg: 'spores', v: 'temple',
         enter: 'Храм Хронографа. Стрелки на диске ползут назад',
-        items: ['orb', 'statue', 'mask', 'bell', 'hourglass', 'crystal', 'scroll', 'compass'],
+        items: ['statue', 'crystalViolet', 'crystalBlue', 'geode', 'sporeBlue', 'scroll', 'clock', 'lock'],
         after: { dialog: 'ep6_temple', then: 'next' },
       },
       {
         id: 'e6l4', title: 'Архив памяти', bg: 'spores', v: 'archive',
         enter: 'Архив памяти. Шары воспоминаний светятся, как маленькие луны',
-        items: ['orb', 'spore', 'bell', 'mask', 'scroll', 'statue', 'ring', 'ribbon'],
+        items: ['maskGold', 'loreTablet', 'hourglass', 'crystalRose', 'ring', 'ribbon', 'featherPeacock', 'chalice'],
         after: {
           dialog: 'ep6_archive',
           mini: { type: 'caps', seed: 602, count: 6, sub: 'Архив памяти' },
@@ -3559,7 +5188,7 @@ const EPISODES = [
       {
         id: 'e7l1', title: 'Заросшая оранжерея', bg: 'greenhouse', v: 'heart',
         enter: 'Оранжерея спустя века. Мицелий оплёл стёкла',
-        items: ['moss', 'glowcap', 'keyMed', 'watering', 'herbarium', 'orb', 'crystal', 'spore'],
+        items: ['mintSprig', 'glowcap', 'herbarium', 'fernLeaf', 'ivyLeaf', 'monstera', 'clover', 'fourLeaf'],
         after: {
           dialog: 'ep7_orangery',
           mini: { type: 'mycelium', seed: 701, steps: 7, sub: 'Заросшая оранжерея' },
@@ -3570,7 +5199,7 @@ const EPISODES = [
       {
         id: 'e7l2', title: 'Зимний сад в мицелии', bg: 'greenhouse', v: 'winter',
         enter: 'Зимний сад в мицелии. Травы перепутались',
-        items: ['shears', 'cup', 'seedpacket', 'sproutpot', 'bell', 'lantern', 'moss', 'gearBrass'],
+        items: ['shears', 'sproutpot', 'gardenGnome', 'snowdrop', 'camellia', 'roseCream', 'aster', 'trowel'],
         after: {
           dialog: 'ep7_garden',
           mini: { type: 'herbs', seed: 702, rounds: 8, sub: 'Зимний сад' },
@@ -3581,7 +5210,7 @@ const EPISODES = [
       {
         id: 'e7l3', title: 'Сердце оранжереи', bg: 'greenhouse', v: 'heart',
         enter: 'Сердце оранжереи. Здесь бьётся тёплое свечение',
-        items: ['orb', 'clock', 'crystal', 'beacon', 'moss', 'feather', 'spore', 'ribbon'],
+        items: ['peonyPink', 'crystal', 'bouquet', 'glowLotus', 'feather', 'heartCrystal', 'mirror', 'vineCrown'],
         after: {
           dialog: 'ep7_heart',
           reward: { icon: '🌺', title: 'Фрагмент Хронографа №6', text: 'Шестой осколок тёплый, как ладонь. Тимоша принюхивается к следу.' },
@@ -3599,7 +5228,7 @@ const EPISODES = [
       {
         id: 'e8l1', title: 'Мастерская', bg: 'obs', v: 'workshop',
         enter: 'Часовая мастерская. Всё тикает в обратную сторону',
-        items: ['clock', 'watch', 'gearBrass', 'gearMed', 'hourglass', 'compass', 'magnifier', 'candle'],
+        items: ['alarmClock', 'watch', 'gearMed', 'gearSilver', 'spring', 'oilCan', 'pendulum', 'windKey'],
         after: {
           dialog: 'ep8_workshop',
           mini: { type: 'mechanism', seed: 801, slots: 6, sub: 'Мастерская' },
@@ -3610,13 +5239,13 @@ const EPISODES = [
       {
         id: 'e8l2', title: 'Башня', bg: 'obs', v: 'tower',
         enter: 'Башня. Огромный маятник считает что-то важное',
-        items: ['clock', 'gearBrass', 'hourglass', 'watch', 'compass', 'bell', 'lock', 'candle'],
+        items: ['gearBronze', 'weight', 'telescope', 'astrolabe', 'starChart', 'globe', 'barometer', 'lens'],
         after: { dialog: 'ep8_tower', then: 'next' },
       },
       {
         id: 'e8l3', title: 'Механический сад', bg: 'obs', v: 'garden',
         enter: 'Механический сад. Латунные цветы и стриженые изгороди',
-        items: ['clock', 'compass', 'gearBrass', 'keyGreen', 'bell', 'statue', 'ring', 'orb'],
+        items: ['sunflower', 'horseshoe', 'sundial', 'sextant', 'musicBox', 'butterflyClockwork', 'crystalBall', 'keySilver'],
         after: {
           dialog: 'ep8_garden',
           mini: { type: 'caps', seed: 802, count: 6, sub: 'Механический сад' },
@@ -3627,7 +5256,7 @@ const EPISODES = [
       {
         id: 'e8l4', title: 'Циферблат', bg: 'obs', v: 'dial',
         enter: 'Внутри огромного циферблата. Воздух дрожит',
-        items: ['watch', 'hourglass', 'crystal', 'spore', 'orb', 'compass', 'keyGreen', 'photo'],
+        items: ['photo', 'letter', 'clockStation', 'keyCrown', 'dialHand', 'moonDial', 'starShard', 'hourglassBlue'],
         after: {
           dialog: 'ep8_dial',
           reward: { icon: '🕰️', title: 'Фрагмент Хронографа №7', text: 'Седьмой фрагмент. Эхо Марка звучит яснее: «Не ищи меня. Ищи меня».' },
@@ -3645,7 +5274,7 @@ const EPISODES = [
       {
         id: 'e9l1', title: 'Опытный зал', bg: 'lab', v: 'hall',
         enter: 'Опытный зал. Большой шар светится в центре',
-        items: ['flask', 'vial', 'bell', 'gearMed', 'statue', 'mask', 'brush', 'ink'],
+        items: ['flask', 'vial', 'bell', 'mask', 'brush', 'ink', 'flaskGreen', 'testTube'],
         after: {
           dialog: 'ep9_hall',
           mini: { type: 'herbs', seed: 901, rounds: 9, sub: 'Опытный зал' },
@@ -3656,13 +5285,13 @@ const EPISODES = [
       {
         id: 'e9l2', title: 'Оранжерея туманов', bg: 'lab', v: 'fog',
         enter: 'Оранжерея туманов. Здесь растёт то, чего не бывает',
-        items: ['flask', 'vial', 'sproutpot', 'moss', 'glowcap', 'bulb', 'crystal', 'spore'],
+        items: ['bulb', 'orchidPurple', 'lavender', 'hyacinth', 'violetPurple', 'chrysanthemum', 'dandelion', 'fogJar'],
         after: { dialog: 'ep9_fog', then: 'next' },
       },
       {
         id: 'e9l3', title: 'Архив рецептов', bg: 'lab', v: 'recipes',
         enter: 'Архив рецептов. Высокие стеллажи и стремянка',
-        items: ['scroll', 'book', 'note', 'ink', 'flask', 'vial', 'magnifier', 'letter'],
+        items: ['note', 'bookBlue', 'bookRed', 'blueprint', 'quill', 'mortar', 'apothecaryJar', 'flaskViolet'],
         after: {
           dialog: 'ep9_recipes',
           mini: { type: 'spores', seed: 902, sub: 'Архив рецептов' },
@@ -3673,7 +5302,7 @@ const EPISODES = [
       {
         id: 'e9l4', title: 'Кабинет Веха', bg: 'lab', v: 'drafting',
         enter: 'Кабинет Веха. Профессор наконец-то на связи',
-        items: ['bird', 'ink', 'note', 'flask', 'book', 'magnifier', 'bowkey', 'gearBrass'],
+        items: ['bird', 'flaskRed', 'flaskGold', 'thermometer', 'ruler', 'spectacles', 'pipe', 'retort'],
         after: {
           dialog: 'ep9_cabinet',
           reward: { icon: '🔑', title: 'Фрагмент Хронографа №8', text: 'Восьмой фрагмент. Ключи нашлись в кармане — как и обещал профессор.' },
@@ -3691,7 +5320,7 @@ const EPISODES = [
       {
         id: 'e10l1', title: 'Диспетчерская', bg: 'metro', v: 'control',
         enter: 'Диспетчерская. Табло, пульт и станция «Вчера»',
-        items: ['watch', 'ticket', 'token', 'mapMetro', 'bulb', 'gearBrass', 'clock', 'magnifier'],
+        items: ['mapMetro', 'timetable', 'microphone', 'radio', 'lever', 'whistleConductor', 'signalFlag', 'insulator'],
         after: {
           dialog: 'ep10_control',
           mini: { type: 'chronograph', seed: 1001, dials: 3, sub: 'Диспетчерская' },
@@ -3702,19 +5331,19 @@ const EPISODES = [
       {
         id: 'e10l2', title: 'Платформа-призрак', bg: 'metro', v: 'ghost',
         enter: 'Платформа-призрак. Сквозь туман проступает поезд без номера',
-        items: ['ticket', 'glove', 'lantern', 'watch', 'bell', 'letter', 'photo', 'mirror'],
+        items: ['glove', 'umbrella', 'newspaper', 'plateSign', 'signalLantern', 'thermos', 'lunchBox', 'matchbox'],
         after: { dialog: 'ep10_ghost', then: 'next' },
       },
       {
         id: 'e10l3', title: 'Склад вагонов', bg: 'metro', v: 'storage',
         enter: 'Склад вагонов. Старые поезда стоят рядами',
-        items: ['mapMetro', 'token', 'bulb', 'glove', 'gearBrass', 'lock', 'keyGreen', 'note'],
+        items: ['coinOld', 'badgeMetro', 'camera', 'gramophone', 'punch', 'suitcase', 'keyMetro', 'jarSpecimen'],
         after: { dialog: 'ep10_storage', then: 'next' },
       },
       {
         id: 'e10l4', title: 'Тоннель времени', bg: 'metro', v: 'timeTunnel',
         enter: 'Тоннель времени. Вокруг кружат годы',
-        items: ['watch', 'compass', 'hourglass', 'crystal', 'spore', 'orb', 'token', 'ticket'],
+        items: ['sporeBlue', 'crystalAmber', 'flute', 'bookSpore', 'crystalRose', 'crystalBlue', 'bowkey', 'hangingFern'],
         after: {
           dialog: 'ep10_timeTunnel',
           mini: { type: 'diff', seed: 1002, diffs: 5, sub: 'Тоннель времени' },
@@ -3732,7 +5361,7 @@ const EPISODES = [
       {
         id: 'e11l1', title: 'Храм Хронографа', bg: 'spores', v: 'temple',
         enter: 'Храм Хронографа. Эхо памяти разбрелось по залам',
-        items: ['orb', 'mask', 'bell', 'crystal', 'hourglass', 'scroll', 'statue', 'compass'],
+        items: ['loreTablet', 'maskGold', 'sporeTablet', 'totem', 'idol', 'chalice', 'crystalViolet', 'geode'],
         after: {
           dialog: 'ep11_temple',
           mini: { type: 'memory', seed: 1101, pairs: 7, noise: 5, sub: 'Храм Хронографа' },
@@ -3743,13 +5372,13 @@ const EPISODES = [
       {
         id: 'e11l2', title: 'Сад первых спор', bg: 'spores', v: 'garden',
         enter: 'Сад первых спор. Первые ростки, с которых началось всё',
-        items: ['sproutpot', 'glowcap', 'spore', 'moss', 'bell', 'compass', 'crystal', 'feather'],
+        items: ['daisyWhite', 'sunflower', 'cornflower', 'clover', 'fourLeaf', 'glowLotus', 'butterflyBlue', 'butterflyOrange'],
         after: { dialog: 'ep11_garden', then: 'next' },
       },
       {
         id: 'e11l3', title: 'Колодец памяти', bg: 'spores', v: 'well',
         enter: 'Колодец памяти. Он пересох — но не совсем',
-        items: ['orb', 'bell', 'crystal', 'scroll', 'mask', 'hourglass', 'lantern', 'compass'],
+        items: ['pearlSpore', 'necklace', 'drum', 'memoryLamp', 'keySilver', 'silverBucket', 'glowFish', 'memoryBead'],
         after: {
           dialog: 'ep11_well',
           mini: { type: 'mycelium', seed: 1102, steps: 8, sub: 'Колодец памяти' },
@@ -3760,7 +5389,7 @@ const EPISODES = [
       {
         id: 'e11l4', title: 'Зал Куратора', bg: 'spores', v: 'hall',
         enter: 'Зал Куратора. Занавес из светящихся нитей',
-        items: ['orb', 'statue', 'mask', 'ring', 'ribbon', 'veil', 'crystal', 'spore'],
+        items: ['crownSpore', 'keyClover', 'amulet', 'scepter', 'censer', 'mirrorObsidian', 'heartCrystal', 'sealCurator'],
         after: {
           dialog: 'ep11_hall',
           reward: { icon: '🍄', title: 'Фрагмент Хронографа №10', text: 'Десятый, последний фрагмент. Хронограф готов к финальной сборке.' },
@@ -3778,7 +5407,7 @@ const EPISODES = [
       {
         id: 'e12l1', title: 'Оранжерея на рассвете', bg: 'greenhouse', v: 'dawn',
         enter: 'Оранжерея на рассвете. Всё украшено к свадьбе',
-        items: ['bouquet', 'veil', 'ring', 'ribbon', 'bell', 'herbarium', 'watering', 'spore'],
+        items: ['bouquet', 'weddingInvite', 'boutonniere', 'tiara', 'champagne', 'dove', 'lilyWhite', 'roseRed'],
         after: {
           dialog: 'ep12_gh',
           mini: { type: 'herbs', seed: 1201, rounds: 9, sub: 'Свадебная оранжерея' },
@@ -3789,7 +5418,7 @@ const EPISODES = [
       {
         id: 'e12l2', title: 'Лес на рассвете', bg: 'forest', v: 'dawn',
         enter: 'Лес на рассвете. Золотисто-изумрудное утро',
-        items: ['glowcap', 'feather', 'basket', 'ribbon', 'ring', 'bouquet', 'candle', 'bell'],
+        items: ['horseshoe', 'lace', 'cakeTopper', 'ringBox', 'firefly', 'pinecone', 'wildStrawberry', 'featherPeacock'],
         after: {
           dialog: 'ep12_forest',
           mini: { type: 'caps', seed: 1202, count: 6, sub: 'Лес на рассвете' },
@@ -3800,7 +5429,7 @@ const EPISODES = [
       {
         id: 'e12l3', title: 'Лаборатория на рассвете', bg: 'lab', v: 'dawn',
         enter: 'Лаборатория на рассвете. Последний опыт профессора',
-        items: ['flask', 'vial', 'gearMed', 'gearBrass', 'bowkey', 'ink', 'bird', 'note'],
+        items: ['prism', 'dropper', 'funnel', 'retort', 'thermometer', 'magnet', 'flaskBlue', 'burner'],
         after: {
           dialog: 'ep12_lab',
           mini: { type: 'mechanism', seed: 1203, slots: 7, sub: 'Лаборатория на рассвете' },
@@ -3811,7 +5440,7 @@ const EPISODES = [
       {
         id: 'e12l4', title: 'Метро на рассвете', bg: 'metro', v: 'wedding',
         enter: 'Метро на рассвете. Станция украшена цветами и фонариками',
-        items: ['ticket', 'token', 'watch', 'bouquet', 'ribbon', 'ring', 'veil', 'bell'],
+        items: ['ticket', 'token', 'weddingCake', 'champagneGlass', 'confetti', 'garter', 'ringPillow', 'topHat'],
         after: {
           dialog: 'ep12_metro',
           mini: { type: 'memory', seed: 1204, pairs: 8, noise: 4, sub: 'Метро на рассвете' },
@@ -3822,7 +5451,7 @@ const EPISODES = [
       {
         id: 'e12l5', title: 'Храм Хронографа на рассвете', bg: 'spores', v: 'dawn',
         enter: 'Храм Хронографа. Все фрагменты сходятся в одной точке',
-        items: ['orb', 'ring', 'veil', 'bouquet', 'hourglass', 'crystal', 'spore', 'clock'],
+        items: ['veil', 'chronographDial', 'dawnRose', 'eternityRing', 'timeKey', 'orbDawn', 'dawnCrystal', 'goldenFeather'],
         after: {
           dialog: 'ep12_temple',
           mini: { type: 'chronograph', seed: 1205, dials: 5, final: true, sub: 'Финальная сборка' },
@@ -3840,6 +5469,209 @@ const EPISODES = [
 // быстрый поиск локации по id
 const LOC_BY_ID = {};
 EPISODES.forEach((ep, ei) => ep.locs.forEach((L, li) => { L.epIdx = ei; L.locIdx = li; L.epoch = ep.epoch; L.id = L.id; LOC_BY_ID[L.id] = L; }));
+
+
+// ═══════════════ 34_data_items_extra.js ═══════════════
+// ════════════════════════════ ДОПОЛНИТЕЛЬНЫЕ ПРЕДМЕТЫ ПОИСКА: РЕЕСТР ════════════════════════════
+// Рисунки — в 12_art_extra.js и 13_art_extra2.js (EXTRA_ART).
+const EXTRA_ITEMS = {
+  // архив, порог разлома
+  folderArch:  { name: 'Папка с бумагами',       emoji: '🗂️' },
+  stampArch:   { name: 'Штамп «Секретно»',       emoji: '📮' },
+  relicDisc:   { name: 'Странный диск',          emoji: '💿' },
+  keyIron:     { name: 'Старинный ключ',         emoji: '🗝️' },
+  keyClover:   { name: 'Ключ с трилистником',    emoji: '🗝️' },
+  // оранжерея, сад
+  daisyWhite:  { name: 'Ромашка',                emoji: '🌼' },
+  sunflower:   { name: 'Подсолнух',              emoji: '🌻' },
+  cornflower:  { name: 'Василёк',                emoji: '🪻' },
+  snowdrop:    { name: 'Подснежник',             emoji: '🌸' },
+  camellia:    { name: 'Камелия',                emoji: '🌺' },
+  ivyLeaf:     { name: 'Лист плюща',             emoji: '🍃' },
+  roseRed:     { name: 'Алая роза',              emoji: '🌹' },
+  roseCream:   { name: 'Кремовая роза',          emoji: '🌹' },
+  trowel:      { name: 'Садовый совок',          emoji: '🛠️' },
+  spectacles:  { name: 'Очки садовника',         emoji: '👓' },
+  ledger:      { name: 'Гроссбух садовника',     emoji: '📒' },
+  pipe:        { name: 'Трубка садовника',       emoji: '🪵' },
+  teaTin:      { name: 'Банка чая',              emoji: '🍵' },
+  plantPress:  { name: 'Пресс для гербария',     emoji: '🌿' },
+  gardenGnome: { name: 'Садовый гном',           emoji: '🧙' },
+  aster:       { name: 'Астра',                 emoji: '🌼' },
+  peonyPink:   { name: 'Пион',                  emoji: '🌸' },
+  // лес
+  foxglove:    { name: 'Наперстянка',           emoji: '🌺' },
+  chanterelle:  { name: 'Лисичка',               emoji: '🍄' },
+  butterflyBlue:{ name: 'Голубая бабочка',       emoji: '🦋' },
+  firefly:      { name: 'Светлячок',             emoji: '✨' },
+  boletus:      { name: 'Боровик',               emoji: '🍄' },
+  flyAgaric:    { name: 'Мухомор',               emoji: '🍄' },
+  fernLeaf:     { name: 'Лист папоротника',      emoji: '🌿' },
+  mintSprig:    { name: 'Веточка мяты',          emoji: '🌿' },
+  oakLeaf:      { name: 'Дубовый лист',          emoji: '🍂' },
+  snail:        { name: 'Улитка',                emoji: '🐌' },
+  morel:        { name: 'Сморчок',               emoji: '🍄' },
+  puffball:     { name: 'Дождевик',              emoji: '🍄' },
+  truffle:      { name: 'Трюфель',               emoji: '🍄' },
+  acorn:        { name: 'Жёлудь',                emoji: '🌰' },
+  coralFungus:  { name: 'Гриб-коралл',           emoji: '🪸' },
+  inkCap:       { name: 'Навозник',              emoji: '🍄' },
+  oysterMush:   { name: 'Вешенка',               emoji: '🍄' },
+  honeyFungus:  { name: 'Опята',                 emoji: '🍄' },
+  russula:      { name: 'Сыроежка',              emoji: '🍄' },
+  parasol:      { name: 'Гриб-зонтик',           emoji: '🍄' },
+  glowShroomBlue: { name: 'Лазурный светогриб',  emoji: '🍄' },
+  butterflyOrange: { name: 'Бабочка-крапивница', emoji: '🦋' },
+  crystalRose:  { name: 'Розовый кристалл',      emoji: '💎' },
+  // лаборатория
+  mortar:       { name: 'Ступка с пестиком',     emoji: '🥣' },
+  burner:       { name: 'Спиртовка',             emoji: '🔥' },
+  jarSpecimen:  { name: 'Банка с образцом',      emoji: '🫙' },
+  honeyJar:     { name: 'Банка мёда',            emoji: '🍯' },
+  appleGreen:   { name: 'Зелёное яблоко',        emoji: '🍏' },
+  scales:       { name: 'Аптекарские весы',      emoji: '⚖️' },
+  blueprint:    { name: 'Свёрнутый чертёж',      emoji: '📐' },
+  quill:        { name: 'Гусиное перо',          emoji: '🪶' },
+  flaskBlue:    { name: 'Колба с синей жидкостью',    emoji: '🧪' },
+  flaskRed:     { name: 'Колба с красной жидкостью',  emoji: '🧪' },
+  flaskGreen:   { name: 'Колба с зелёной жидкостью',  emoji: '🧪' },
+  flaskViolet:  { name: 'Колба с фиолетовой жидкостью', emoji: '🧪' },
+  flaskGold:    { name: 'Колба с золотой жидкостью',  emoji: '🧪' },
+  testTube:     { name: 'Пробирка в штативе',    emoji: '🧪' },
+  retort:       { name: 'Реторта',               emoji: '⚗️' },
+  apothecaryJar:{ name: 'Аптекарская банка',     emoji: '🏺' },
+  barometer:    { name: 'Барометр',              emoji: '🌡️' },
+  ruler:        { name: 'Линейка',               emoji: '📏' },
+  fogJar:       { name: 'Банка с туманом',       emoji: '🫙' },
+  bookBlue:     { name: 'Синяя книга рецептов',  emoji: '📘' },
+  bookRed:      { name: 'Красная книга рецептов', emoji: '📕' },
+  // метро
+  punch:          { name: 'Компостер',           emoji: '🎟️' },
+  plateSign:      { name: 'Эмалированная табличка', emoji: '🪧' },
+  timetable:      { name: 'Расписание поездов',  emoji: '🚆' },
+  thermos:        { name: 'Термос',              emoji: '☕' },
+  newspaper:      { name: 'Старая газета',       emoji: '📰' },
+  hangingFern:    { name: 'Подвесной папоротник', emoji: '🪴' },
+  orchidPurple:   { name: 'Орхидея',             emoji: '🌺' },
+  lemon:          { name: 'Лимон',               emoji: '🍋' },
+  tulipYellow:    { name: 'Жёлтый тюльпан',      emoji: '🌷' },
+  signalLantern:  { name: 'Сигнальный фонарь',   emoji: '🚨' },
+  lever:          { name: 'Рукоятка рубильника', emoji: '🎚️' },
+  whistleConductor:{ name: 'Свисток кондуктора', emoji: '📯' },
+  keyMetro:       { name: 'Ключ машиниста',      emoji: '🗝️' },
+  insulator:      { name: 'Фарфоровый изолятор', emoji: '🔌' },
+  signalFlag:     { name: 'Сигнальный флажок',   emoji: '🚩' },
+  matchbox:       { name: 'Коробок спичек',      emoji: '🔥' },
+  suitcase:       { name: 'Старый чемодан',      emoji: '🧳' },
+  gramophone:     { name: 'Патефон',             emoji: '📻' },
+  camera:         { name: 'Плёночный фотоаппарат', emoji: '📷' },
+  lunchBox:       { name: 'Жестяная коробка',    emoji: '🍱' },
+  radio:          { name: 'Карманное радио',     emoji: '📻' },
+  badgeMetro:     { name: 'Значок метрополитена', emoji: '🚇' },
+  coinOld:        { name: 'Монета с гербом',     emoji: '🪙' },
+  clockStation:   { name: 'Станционные часы',    emoji: '🕰️' },
+  microphone:     { name: 'Микрофон диспетчера', emoji: '🎙️' },
+  umbrella:       { name: 'Складной зонтик',      emoji: '☂️' },
+  // Эра Спор
+  sporeTablet:   { name: 'Скрижаль спор',        emoji: '🪨' },
+  loreTablet:    { name: 'Летопись спор',        emoji: '📜' },
+  totem:         { name: 'Грибной тотем',        emoji: '🗿' },
+  idol:          { name: 'Идол-хранитель',       emoji: '🗿' },
+  amphora:       { name: 'Грибная амфора',       emoji: '🏺' },
+  crystalAmber:  { name: 'Янтарный кристалл',    emoji: '💎' },
+  crystalViolet: { name: 'Аметистовый кристалл', emoji: '💜' },
+  crystalBlue:   { name: 'Сапфировый кристалл',  emoji: '💙' },
+  geode:         { name: 'Жеода',                emoji: '🪨' },
+  sporeBlue:     { name: 'Синяя спора',          emoji: '🔵' },
+  maskGold:      { name: 'Золотая маска',        emoji: '🎭' },
+  featherPeacock:{ name: 'Павлинье перо',        emoji: '🪶' },
+  flute:         { name: 'Флейта из грибницы',   emoji: '🪈' },
+  drum:          { name: 'Бубен',                emoji: '🥁' },
+  necklace:      { name: 'Ожерелье из спор',     emoji: '📿' },
+  pearlSpore:    { name: 'Жемчужина спор',       emoji: '⚪' },
+  bookSpore:     { name: 'Книга из спор',        emoji: '📗' },
+  chalice:       { name: 'Чаша из грибницы',     emoji: '🏆' },
+  glowFish:      { name: 'Светящаяся рыбка',     emoji: '🐟' },
+  silverBucket:  { name: 'Серебряное ведёрко',   emoji: '🪣' },
+  memoryBead:    { name: 'Бусина памяти',        emoji: '📿' },
+  memoryLamp:    { name: 'Лампа памяти',         emoji: '🏮' },
+  crownSpore:    { name: 'Венец из спор',        emoji: '👑' },
+  amulet:        { name: 'Амулет Куратора',      emoji: '🧿' },
+  scepter:       { name: 'Жезл Куратора',        emoji: '🪄' },
+  censer:        { name: 'Курильница',           emoji: '🌫️' },
+  mirrorObsidian:{ name: 'Обсидиановое зеркало', emoji: '🪞' },
+  sealCurator:   { name: 'Печать Куратора',      emoji: '🟣' },
+  // сердце оранжереи
+  monstera:    { name: 'Лист монстеры',          emoji: '🌿' },
+  clover:      { name: 'Клевер',                 emoji: '☘️' },
+  fourLeaf:    { name: 'Четырёхлистный клевер',  emoji: '🍀' },
+  glowLotus:   { name: 'Светящийся лотос',       emoji: '🪷' },
+  heartCrystal:{ name: 'Сердце из кристалла',    emoji: '💗' },
+  vineCrown:   { name: 'Венок из плюща',         emoji: '🌿' },
+  // часовая обсерватория
+  alarmClock:   { name: 'Будильник',             emoji: '⏰' },
+  gearSilver:   { name: 'Стальная шестерёнка',   emoji: '⚙️' },
+  gearBronze:   { name: 'Бронзовая шестерёнка',  emoji: '⚙️' },
+  spring:       { name: 'Пружина',               emoji: '🌀' },
+  oilCan:       { name: 'Маслёнка',              emoji: '🛢️' },
+  pendulum:     { name: 'Маятник',               emoji: '🕰️' },
+  windKey:      { name: 'Заводной ключ',         emoji: '🗝️' },
+  weight:       { name: 'Гиря',                  emoji: '🏋️' },
+  telescope:    { name: 'Подзорная труба',       emoji: '🔭' },
+  astrolabe:    { name: 'Астролябия',            emoji: '🧭' },
+  starChart:    { name: 'Звёздная карта',        emoji: '🗺️' },
+  globe:        { name: 'Глобус',                emoji: '🌍' },
+  lens:         { name: 'Линза телескопа',       emoji: '🔍' },
+  sundial:      { name: 'Солнечные часы',        emoji: '🕰️' },
+  sextant:      { name: 'Секстант',              emoji: '📐' },
+  musicBox:     { name: 'Музыкальная шкатулка',  emoji: '🎼' },
+  butterflyClockwork: { name: 'Заводная бабочка', emoji: '🦋' },
+  crystalBall:  { name: 'Хрустальный шар',       emoji: '🔮' },
+  keySilver:    { name: 'Серебряный ключ',       emoji: '🗝️' },
+  keyCrown:     { name: 'Королевский ключ',      emoji: '🗝️' },
+  dialHand:     { name: 'Стрелка циферблата',    emoji: '⏱️' },
+  moonDial:     { name: 'Лунный диск',           emoji: '🌙' },
+  starShard:    { name: 'Осколок звезды',        emoji: '⭐' },
+  hourglassBlue:{ name: 'Песочные часы с синим песком', emoji: '⏳' },
+  // лаванда и прочая флора лаборатории
+  lavender:      { name: 'Лаванда',              emoji: '🪻' },
+  hyacinth:      { name: 'Гиацинт',              emoji: '🪻' },
+  violetPurple:  { name: 'Фиалка',               emoji: '🌸' },
+  chrysanthemum: { name: 'Хризантема',           emoji: '🏵️' },
+  dandelion:     { name: 'Одуванчик',            emoji: '🌼' },
+  // свадьба вне времени
+  weddingInvite: { name: 'Приглашение на свадьбу', emoji: '💌' },
+  boutonniere:   { name: 'Бутоньерка',           emoji: '🌸' },
+  tiara:         { name: 'Диадема',              emoji: '👑' },
+  champagne:     { name: 'Бутылка шампанского',  emoji: '🍾' },
+  dove:          { name: 'Белый голубь',         emoji: '🕊️' },
+  lilyWhite:     { name: 'Белая лилия',          emoji: '🌸' },
+  horseshoe:     { name: 'Подкова',              emoji: '🧲' },
+  lace:          { name: 'Кружевной платок',     emoji: '🧣' },
+  cakeTopper:    { name: 'Фигурки на торт',      emoji: '💒' },
+  ringBox:       { name: 'Коробочка для колец',  emoji: '💍' },
+  wildStrawberry:{ name: 'Лесная земляника',     emoji: '🍓' },
+  pinecone:      { name: 'Шишка',                emoji: '🌲' },
+  prism:         { name: 'Стеклянная призма',    emoji: '🔺' },
+  dropper:       { name: 'Пипетка',              emoji: '💧' },
+  funnel:        { name: 'Воронка',              emoji: '🫗' },
+  thermometer:   { name: 'Термометр',            emoji: '🌡️' },
+  magnet:        { name: 'Магнит',               emoji: '🧲' },
+  topHat:        { name: 'Цилиндр жениха',       emoji: '🎩' },
+  weddingCake:   { name: 'Свадебный торт',       emoji: '🎂' },
+  champagneGlass:{ name: 'Бокал шампанского',    emoji: '🥂' },
+  confetti:      { name: 'Конфетти',             emoji: '🎊' },
+  garter:        { name: 'Подвязка',             emoji: '🎀' },
+  ringPillow:    { name: 'Подушечка для колец',  emoji: '💍' },
+  chronographDial: { name: 'Циферблат Хронографа', emoji: '🕰️' },
+  dawnRose:      { name: 'Роза рассвета',        emoji: '🌹' },
+  eternityRing:  { name: 'Кольцо вечности',      emoji: '💍' },
+  timeKey:       { name: 'Ключ времени',         emoji: '🗝️' },
+  orbDawn:       { name: 'Шар рассвета',         emoji: '🔮' },
+  dawnCrystal:   { name: 'Кристалл рассвета',    emoji: '💎' },
+  goldenFeather: { name: 'Золотое перо зари',    emoji: '🪶' },
+};
+Object.assign(ITEMS, EXTRA_ITEMS);
 
 
 // ═══════════════ 40_scene.js ═══════════════
@@ -3896,6 +5728,18 @@ function clutterProfile(L) {
   if (L.extraPals) return { pals: prof.pals.concat(L.extraPals), kinds: prof.kinds };
   return prof;
 }
+
+// ── предметы-двойники по эпохам: похожи на цели (ключи, кольца, часы, перья…), но найти их нельзя ──
+const LOOKS = {
+  archive:     ['keyOld', 'ringOld', 'watchOld', 'envelopeOld', 'orbOld', 'hourglassOld'],
+  greenhouse:  ['bellOld', 'featherOld', 'ringOld', 'keyOld', 'envelopeOld', 'orbOld'],
+  forest:      ['featherOld', 'orbOld', 'ringOld', 'bellOld', 'envelopeOld', 'keyOld'],
+  lab:         ['hourglassOld', 'orbOld', 'keyOld', 'ringOld', 'envelopeOld', 'watchOld'],
+  metro:       ['watchOld', 'keyOld', 'ringOld', 'envelopeOld', 'orbOld', 'featherOld'],
+  spores:      ['orbOld', 'crownOld', 'maskOld', 'ringOld', 'bellOld', 'keyOld', 'featherOld'],
+  observatory: ['watchOld', 'hourglassOld', 'keyOld', 'ringOld', 'crownOld', 'orbOld'],
+  wedding:     ['ringOld', 'crownOld', 'bellOld', 'featherOld', 'envelopeOld', 'orbOld', 'keyOld'],
+};
 
 // ── цветовой «туман» эпохи, которым тонируются предметы (камуфляж) ──
 const AMBIENT = {
@@ -4054,18 +5898,20 @@ function buildScene(L) {
     return { id: p.id, draw: meta.draw || p.id, name: meta.name || p.id, emoji: meta.emoji || '', diary: meta.diary || null, x: p.x, y: p.y, r: 34, s, rot, tintAlpha: ta };
   });
 
-  // пассивные предметы (обманки)
+  // пассивные предметы (обманки): много реквизита + предметы-двойники, похожие на цели
   const prof = clutterProfile(L);
-  const nClutter = Math.round(30 + epIdx * 2 + (L.extraClutter || 0));
+  const looks = LOOKS[L.epoch] || LOOKS.archive;
+  const nClutter = Math.round(56 + epIdx * 2.2 + (L.extraClutter || 0));
   const clutter = [];
   let guard = 0;
-  while (clutter.length < nClutter && guard++ < nClutter * 30) {
-    const x = 22 + rnd() * (W - 44), y = 92 + rnd() * 720;
-    if (itemsOut.some(it => Math.hypot(x - it.x, y - it.y) < it.r + 12)) continue;
-    if (clutter.some(cl => Math.hypot(x - cl.x, y - cl.y) < 26)) continue;
-    clutter.push({ kind: pickRnd(rnd, prof.kinds), pal: PALS[pickRnd(rnd, prof.pals)], x, y, s: 0.55 + rnd() * 0.6, rot: (rnd() - 0.5) * 0.9 });
+  while (clutter.length < nClutter && guard++ < nClutter * 40) {
+    const x = 20 + rnd() * (W - 40), y = 88 + rnd() * 730;
+    if (itemsOut.some(it => Math.hypot(x - it.x, y - it.y) < it.r + 10)) continue;
+    if (clutter.some(cl => Math.hypot(x - cl.x, y - cl.y) < 24)) continue;
+    const kind = rnd() < 0.24 ? pickRnd(rnd, looks) : pickRnd(rnd, prof.kinds);
+    clutter.push({ kind, pal: PALS[pickRnd(rnd, prof.pals)], x, y, s: 0.58 + rnd() * 0.62, rot: (rnd() - 0.5) * 0.9 });
   }
-  clutter.forEach(cl => { c.save(); c.globalAlpha = 0.78 + rnd() * 0.18; drawProp(c, cl.kind, Math.round(cl.x), Math.round(cl.y), +cl.s.toFixed(2), +cl.rot.toFixed(2), cl.pal); c.restore(); });
+  clutter.forEach(cl => { c.save(); c.globalAlpha = 0.8 + rnd() * 0.16; drawProp(c, cl.kind, Math.round(cl.x), Math.round(cl.y), +cl.s.toFixed(2), +cl.rot.toFixed(2), cl.pal); c.restore(); });
 
   // сами предметы
   itemsOut.forEach(it => {
